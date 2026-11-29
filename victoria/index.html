@@ -435,9 +435,22 @@ table.fverbs{font-size:14px;border-collapse:collapse;width:100%}
 .chipd:hover{border-color:var(--accent)}
 .chipd.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .chipd.used{display:none}
+/* Tema «España» (solo en esta página) */
+body.tema-es::before{content:"";position:fixed;top:0;left:0;right:0;height:5px;z-index:80;background:linear-gradient(#AA151B 0 25%,#F1BF00 25% 75%,#AA151B 75%)}
+.tema-es .brand b::after{content:"";display:block;width:56px;height:7px;margin-top:7px;border-radius:2px;background:linear-gradient(#AA151B 0 25%,#F1BF00 25% 75%,#AA151B 75%)}
+.tema-es .lhead,.tema-es .home{position:relative;padding-right:210px}
+.tema-es .lhead{padding-bottom:34px;background:url(img/azulejo.svg) repeat-x left bottom/18px 18px}
+.tema-es .lhead::after,.tema-es .home::after{content:"";position:absolute;right:0;top:6px;width:190px;height:112px;background:url(img/abanico.svg) no-repeat center/contain;pointer-events:none}
+.tema-es section.blk>h2 .k{color:#AA151B}
+.dato{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border-radius:12px;background:#FFF5D1;border-left:5px solid #AA151B;color:#3B2D05;font-size:15px}
+.dato b{display:block;color:#AA151B;margin-bottom:2px}
+.dato .ic{font-size:26px;line-height:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dato{background:var(--warn-soft);color:var(--ink)} :root:not([data-theme="light"]) .dato b{color:#F28B82}}
+:root[data-theme="dark"] .dato{background:var(--warn-soft);color:var(--ink)} :root[data-theme="dark"] .dato b{color:#F28B82}
+@media (max-width:760px){.tema-es .lhead,.tema-es .home{padding-right:0}.tema-es .lhead::after,.tema-es .home::after{width:96px;height:57px;top:0;right:36px}}
 </style>
 </head>
-<body>
+<body class="tema-es">
 <div class="shell">
   <aside class="side">
     <a class="brand" href="#inicio"><b>Clases de Español</b><span>Lecciones de Victoria</span></a>
@@ -521,7 +534,8 @@ const LESSONS = [
         <tr><td class="term">X x <span class="alt">equis</span></td><td>[кс]; в некоторых названиях Мексики [х]</td><td class="ex">taxi, examen, Álex<br>México</td></tr>
         <tr><td class="term">Y y <span class="alt">ye</span></td><td>[й]; отдельное слово <b>y</b> («и») читается [и]</td><td class="ex">yo, Yalta, playa<br>tú y yo</td></tr>
         <tr><td class="term">Z z <span class="alt">zeta</span></td><td>в Испании межзубный, как англ. <i>th</i> в <i>think</i>; в Латинской Америке [с]</td><td class="ex">Zaragoza, zapato, diez</td></tr>
-      </tbody></table></div>` },
+      </tbody></table></div>
+      <div class="dato"><span class="ic" aria-hidden="true">🇪🇸</span><div><b>¿Sabías que…?</b>Буква <b style="display:inline;color:inherit">ñ</b> — символ испанского языка: её нет в английском или французском, зато она есть в самом слове <i>España</i>. Когда в 1990-е годы обсуждали «европейскую» клавиатуру без ñ, в Испании за неё всерьёз заступились, и клавиша осталась.</div></div>` },
     { id:"numeros", title:"Los números del 0 al 10", html:`
       <div class="gcard">
         <figure class="shot"><img src="img/numeros.png" alt="Los números del 1 al 10" loading="lazy" style="max-width:150px"></figure>
@@ -541,7 +555,8 @@ const LESSONS = [
           </tbody></table></div>
           <p style="margin-top:12px">В <i>cero, cinco, diez</i> в Испании звучит межзубный звук (как англ. <i>th</i>), в Латинской Америке обычное [с].</p>
         </div>
-      </div>` },
+      </div>
+      <div class="dato"><span class="ic" aria-hidden="true">🎄</span><div><b>¿Sabías que…?</b>Испанцы обожают лотерею. Самый известный розыгрыш — <i>El Gordo</i> («Толстяк») 22 декабря. Его показывают по телевизору всё утро: дети из мадридской школы San Ildefonso нараспев объявляют номера билетов и выигрыши.</div></div>` },
     { id:"saludos", title:"Saludos y despedidas", html:`
       <div class="gcard">
         <figure class="shot"><img src="img/saludos.png" alt="Saludos y despedidas" loading="lazy"></figure>
@@ -577,7 +592,8 @@ const LESSONS = [
           </ul>
         </div>
       </div>
-      <div class="note"><b>Tú / usted:</b><span>С друзьями, родными, ровесниками говорят на «ты» (<i>tú</i>): <i>¿Cómo estás? ¿Y tú?</i> С незнакомыми взрослыми, начальством, пожилыми людьми на «вы» (<i>usted</i>): <i>¿Cómo está? ¿Y usted?</i> Подсказка: у формы на «ты» на конце глагола есть <b>-s</b> (<i>estás, te llamas</i>), у формы на «вы» её нет (<i>está, se llama</i>).</span></div>` }
+      <div class="note"><b>Tú / usted:</b><span>С друзьями, родными, ровесниками говорят на «ты» (<i>tú</i>): <i>¿Cómo estás? ¿Y tú?</i> С незнакомыми взрослыми, начальством, пожилыми людьми на «вы» (<i>usted</i>): <i>¿Cómo está? ¿Y usted?</i> Подсказка: у формы на «ты» на конце глагола есть <b>-s</b> (<i>estás, te llamas</i>), у формы на «вы» её нет (<i>está, se llama</i>).</span></div>
+      <div class="dato"><span class="ic" aria-hidden="true">💋</span><div><b>¿Sabías que…?</b>В Испании при встрече со знакомыми и при знакомстве обычно целуются в обе щёки, <i>dos besos</i> (двое мужчин чаще просто жмут руки). И ещё: обедают испанцы поздно, около 14–15 часов, поэтому <i>buenos días</i> там говорят дольше, чем мы привыкли, а <i>buenas tardes</i> начинается только после обеда.</div></div>` }
   ],
   vocab: [
     { term:"cero", ru:"ноль" }, { term:"uno", ru:"один" }, { term:"dos", ru:"два" }, { term:"tres", ru:"три" },
@@ -607,7 +623,7 @@ const LESSONS = [
   exercises: [
     { type:"dialog", title:"Diálogo 1. Por la mañana",
       instr:"Arrastra las frases a los huecos. En el teléfono: toca una frase y después el hueco.",
-      scene:{ time:"9:00", text:"Ana y Laura son amigas. Se encuentran en la universidad." },
+      scene:{ time:"9:00", text:"Ana y Laura son amigas. Se encuentran en la Universidad de Salamanca." },
       lines:[
         ["Ana", "¡{Hola}, Laura! ¿{Qué tal}?"],
         ["Laura", "{Muy bien|Bien}, gracias. ¿{Y tú}?"],
@@ -619,7 +635,7 @@ const LESSONS = [
       extra:["Buenas noches", "Y usted"] },
     { type:"dialog", title:"Diálogo 2. En la oficina",
       instr:"Es una conversación formal: los dos hablan de usted. Arrastra las frases a los huecos.",
-      scene:{ time:"16:00", text:"El señor García y la señora López trabajan en la misma empresa." },
+      scene:{ time:"16:00", text:"El señor García y la señora López trabajan en la misma empresa en Madrid." },
       lines:[
         ["Sr. García", "{Buenas tardes}, señora López. ¿{Cómo está} usted?"],
         ["Sra. López", "{Muy bien}, gracias. ¿{Y usted}?"],
@@ -631,7 +647,7 @@ const LESSONS = [
       extra:["Cómo estás", "Y tú", "Buenos días"] },
     { type:"dialog", title:"Diálogo 3. En una fiesta",
       instr:"Pablo y Lucía se conocen. Arrastra las frases a los huecos.",
-      scene:{ time:"21:00", text:"Una fiesta en casa de unos amigos." },
+      scene:{ time:"21:00", text:"Una fiesta en casa de unos amigos en Sevilla." },
       lines:[
         ["Pablo", "¡{Buenas noches}! {Me llamo} Pablo. ¿Y tú? ¿{Cómo te llamas}?"],
         ["Lucía", "{Me llamo} Lucía."],
