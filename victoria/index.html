@@ -54,7 +54,7 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:
 .nav .n{font-family:var(--f-mono);font-size:12px;color:var(--muted);padding-top:2px}
 
 main{padding-block:32px 80px;padding-left:max(16px, 4vw);padding-right:max(16px, env(safe-area-inset-right,0px), 4vw);min-width:0}
-.wrap{max-width:780px}
+.wrap{max-width:1180px}
 
 .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .lead{font-size:18px;color:var(--muted);max-width:62ch}
@@ -435,6 +435,11 @@ table.fverbs{font-size:14px;border-collapse:collapse;width:100%}
 .chipd:hover{border-color:var(--accent)}
 .chipd.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .chipd.used{display:none}
+/* Banco de palabras arriba, y se queda a la vista al bajar por las frases */
+.ex-block:has(> .bank),.mbox:has(> .bank){display:flex;flex-direction:column}
+.ex-block:has(> .bank)>h3,.ex-block:has(> .bank)>.instr,.ex-block:has(> .bank)>.mband,.ex-block:has(> .bank)>.dlg-scene{order:-2}
+.ex-block>.bank,.mbox>.bank{order:-1;margin-bottom:16px}
+@media (min-width:700px){.ex-block:has(.bank){overflow:clip!important}.ex-block>.bank,.mbox>.bank{position:sticky;top:64px;z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.08)}}
 /* Tema «España» (solo en esta página) */
 body.tema-es::before{content:"";position:fixed;top:0;left:0;right:0;height:5px;z-index:80;background:linear-gradient(#AA151B 0 25%,#F1BF00 25% 75%,#AA151B 75%)}
 .tema-es .brand b::after{content:"";display:block;width:56px;height:7px;margin-top:7px;border-radius:2px;background:linear-gradient(#AA151B 0 25%,#F1BF00 25% 75%,#AA151B 75%)}
