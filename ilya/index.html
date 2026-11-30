@@ -54,7 +54,7 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:
 .nav .n{font-family:var(--f-mono);font-size:12px;color:var(--muted);padding-top:2px}
 
 main{padding-block:32px 80px;padding-left:max(16px, 4vw);padding-right:max(16px, env(safe-area-inset-right,0px), 4vw);min-width:0}
-.wrap{max-width:780px}
+.wrap{max-width:1180px}
 
 .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .lead{font-size:18px;color:var(--muted);max-width:62ch}
@@ -377,6 +377,11 @@ table.fverbs{font-size:14px;border-collapse:collapse;width:100%}
 .cronica .csrc{text-align:right;font-size:12px}
 /* Más ejercicios */
 /* Ejercicios de diálogo: número y estilo «campus» */
+/* Banco de palabras arriba, y se queda a la vista al bajar por las frases */
+.ex-block:has(> .bank),.mbox:has(> .bank){display:flex;flex-direction:column}
+.ex-block:has(> .bank)>h3,.ex-block:has(> .bank)>.instr,.ex-block:has(> .bank)>.mband,.ex-block:has(> .bank)>.dlg-scene{order:-2}
+.ex-block>.bank,.mbox>.bank{order:-1;margin-bottom:16px}
+@media (min-width:700px){.ex-block:has(.bank){overflow:clip!important}.ex-block>.bank,.mbox>.bank{position:sticky;top:64px;z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.08)}}
 .dlg .dn{font-weight:700;color:var(--accent);margin-right:8px}
 .mas .dlg .dn{color:var(--m-red)}
 .ex-block.campus{background:#fff;color:#2b2b2b;border:0;border-left:7px solid #7E97E2;border-radius:0;color-scheme:light;font-family:"Inter",var(--f-body);padding:20px clamp(16px,3vw,28px) 22px;display:flex;flex-direction:column}
@@ -387,7 +392,7 @@ table.fverbs{font-size:14px;border-collapse:collapse;width:100%}
 .campus .dlg li{line-height:2.2}
 .campus .dlg .dn{color:#2F55C8;min-width:22px;display:inline-block}
 .campus .dlg .ln{display:block;padding-left:30px}
-.campus .bank{border:0;background:transparent;padding:0;margin:0 0 18px;order:-1}
+.campus .bank{border:0;background:#fff;padding:8px 0;margin:0 0 18px;order:-1}
 .campus .chipd{border-radius:2px;border:1px solid #cfcfcf;box-shadow:0 1px 2px rgba(0,0,0,.12);background:#fff;color:#2b2b2b;font-weight:400;padding:9px 16px}
 .campus .chipd::before{display:none}
 .campus .slot{border:1px solid #bdbdbd;border-radius:2px;background:#fff;min-width:96px;min-height:40px}
