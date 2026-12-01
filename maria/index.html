@@ -127,6 +127,7 @@ td.ex{color:var(--muted);font-style:italic;min-width:220px}
 .gap{font:inherit;font-size:15px;width:9.5em;max-width:100%;padding:2px 8px;border:0;border-bottom:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px 4px 0 0}
 .gap:focus{border-bottom-color:var(--accent);outline:none}
 .gap.ok{border-bottom-color:var(--ok)}
+.mas .gap.wr.ok{background:#E8F5E9}.mas .gap.wr.bad{background:#FDECEA}.mas .gap.wr.warn{background:#FFF6DA}
 .gap.bad{border-bottom-color:var(--bad)}
 .gap.warn{border-bottom-color:var(--warn)}
 .fb{display:block;font-size:13px;margin-top:4px}
@@ -165,6 +166,14 @@ tr.drag{cursor:grab}
 tr.drag:active{cursor:grabbing}
 .emptybox{display:flex;flex-direction:column;gap:6px;margin-top:28px;padding:24px;border:2px dashed var(--line);border-radius:12px;color:var(--muted);max-width:62ch}
 .emptybox b{color:var(--ink);font-family:var(--f-display);font-size:20px}
+.drb{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;font-style:normal;font-size:10px;font-family:var(--f-mono);letter-spacing:.04em;text-transform:uppercase;background:#FBE7A6;color:#6b5200;vertical-align:middle}
+.drbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0 4px;padding:12px 16px;border-radius:10px;background:#FFF4CC;color:#5a4500;border:1px solid #EBD58A;font-size:15px}
+.drbar.open{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.drbar span{margin-right:auto}
+.profe{max-width:520px}
+.profe form{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.profe input{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);flex:1;min-width:0}
+.profe ul{padding-left:18px}
 .navempty{font-size:14px;color:var(--muted);padding:6px 10px}
 .story p{margin:0 0 14px;line-height:2.3;max-width:70ch}
 .story .tm{color:var(--es);font-weight:600}
@@ -191,6 +200,32 @@ details.txt{margin:0 0 14px}
 details.txt summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px;padding:6px 0}
 details.txt .reading{margin-top:8px}
 
+/* Variante verde (Aula, unidades con portada verde) */
+.ex-block.aula.verde{--au-red:#3B8C86;--au-bg:#FFFFFF;--au-line:#E3E3E3;border:1px solid #E4E4E4}
+.ex-block.aula.verde .band{clip-path:none;font-weight:300}
+.ex-block.aula.verde .ah{border-bottom-color:#9a9a9a}
+.ex-block.aula.verde .pill{display:inline;background:none;color:var(--au-ink);min-width:0;height:auto;font-size:18px;font-weight:700}
+.ex-block.aula.verde .pill::after{content:"."}
+.ex-block.aula.verde .let{color:#3E86B8}
+.ex-block.aula.verde .gap.wr{border:1px solid #c9c9c9;border-radius:2px;background:#fff;color:#2b2b2b;padding:4px 8px}
+.ex-block.aula.verde .gap.wr.ok{border-color:#2e7d32;background:#E8F5E9;box-shadow:inset 0 -3px 0 #2e7d32}
+.ex-block.aula.verde .gap.wr.bad{border-color:#c62828;background:#FDECEA;box-shadow:inset 0 -3px 0 #c62828}
+.ex-block.aula.verde .gap.wr.warn{border-color:#b07800;background:#FFF6DA;box-shadow:inset 0 -3px 0 #b07800}
+.ex-block.aula.verde .items.wr>li{line-height:2.3}
+.ex-block.aula.verde .wbank span{background:#FBE3A6;border-color:#EBCB7E;box-shadow:none}
+.ex-block.aula.verde b.vb{font-weight:800}
+.ex-block.aula.ptab .items>li{border:0!important;padding:0!important}
+.ex-block.aula.ptab .items>li::before{content:none!important}
+.ex-block.aula.ptab table{border-collapse:separate;border-spacing:2px;background:#fff;font-size:14.5px;line-height:1.3;table-layout:fixed;width:100%;min-width:760px}
+.ex-block.aula.ptab .tscroll{border:0;border-radius:0;background:transparent}
+.ex-block.aula.ptab th,.ex-block.aula.ptab td{background:#FBE3A6;padding:5px 6px;text-align:left;font-weight:400;border:0;vertical-align:middle}
+.ex-block.aula.ptab tr>:first-child{width:118px;font-size:13px}
+.ex-block.aula.ptab thead th{font-family:"Fira Sans Condensed","Fira Sans",var(--f-body);font-weight:700;font-size:13px;text-transform:uppercase}
+.ex-block.aula.ptab thead tr:first-child th{font-weight:700;font-size:12px}
+.ex-block.aula.ptab td:first-child{color:#555}
+.ex-block.aula.ptab .gap.wr{font-size:14px;padding:2px 5px;margin:0;width:100%!important;min-width:0;box-sizing:border-box}
+.ex-block.aula.ptab .items>li{display:block}
+.ex-block.aula.ptab .items>li>div{width:100%}
 /* Aula: Intenciones y acciones interrumpidas */
 .ex-block.aula{--au-red:#D52B26;--au-bg:#EAE5E1;--au-ink:#2B2B2B;--au-line:#C9BFB8;background:var(--au-bg);color:var(--au-ink);border:0;border-radius:4px;font-family:"Fira Sans",var(--f-body);padding:0 clamp(16px,3vw,28px) 22px;overflow:hidden;color-scheme:light}
 .ex-block.aula:not(:has(.band)){padding-top:18px}
@@ -368,11 +403,38 @@ table.fverbs{font-size:14px;border-collapse:collapse;width:100%}
 .cronica .cdrop::first-letter{float:left;font-family:"Fira Sans",var(--f-body);font-weight:300;font-size:64px;line-height:.8;padding:4px 6px 0 0}
 .cronica .csrc{text-align:right;font-size:12px}
 /* Más ejercicios */
+/* Ejercicios de diálogo: número y estilo «campus» */
+.campus h3 .ct{display:block;color:#2F55C8;font-size:19px;font-weight:400;margin-bottom:6px}
+.campus .instr{color:#666;font-size:15.5px;margin:-8px 0 18px;line-height:1.5}
+.campus .items>li::before{color:#2F55C8;font-weight:700;font-family:inherit;font-size:15px}
+.campus .items.wr>li{line-height:2.3}
+.gap.wr{width:auto;min-width:6ch;max-width:100%;font-size:15px;line-height:1.4;margin:2px 4px;vertical-align:baseline}
+.campus .gap.wr{border:1px solid #bdbdbd;border-radius:2px;background:#fff;color:#2b2b2b;padding:5px 8px}
+.campus .gap.wr.ok{border-color:#2e7d32;background:#E8F5E9;box-shadow:inset 0 -3px 0 #2e7d32}.campus .gap.wr.bad{border-color:#c62828;background:#FDECEA;box-shadow:inset 0 -3px 0 #c62828}.campus .gap.wr.warn{border-color:#b07800;background:#FFF6DA;box-shadow:inset 0 -3px 0 #e0a000}
+.wbank{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.wbank span{border:1px solid #cfcfcf;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.12);background:#fff;padding:8px 14px}
+.wnote{font-size:13px;color:#777}
 /* Banco de palabras arriba, y se queda a la vista al bajar por las frases */
 .ex-block:has(> .bank),.mbox:has(> .bank){display:flex;flex-direction:column}
 .ex-block:has(> .bank)>h3,.ex-block:has(> .bank)>.instr,.ex-block:has(> .bank)>.mband,.ex-block:has(> .bank)>.dlg-scene{order:-2}
 .ex-block>.bank,.mbox>.bank{order:-1;margin-bottom:16px}
 @media (min-width:700px){.ex-block:has(.bank){overflow:clip!important}.ex-block>.bank,.mbox>.bank{position:sticky;top:64px;z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.08)}}
+.dlg .dn{font-weight:700;color:var(--accent);margin-right:8px}
+.mas .dlg .dn{color:var(--m-red)}
+.ex-block.campus{background:#fff;color:#2b2b2b;border:0;border-left:7px solid #7E97E2;border-radius:0;color-scheme:light;font-family:"Inter",var(--f-body);padding:20px clamp(16px,3vw,28px) 22px;display:flex;flex-direction:column}
+.campus h3{order:-2;font-size:16px;font-weight:400;color:#555;margin:0 0 16px}
+.campus h3 b{color:#A6372B;font-weight:700}
+.campus .instr:empty{display:none}
+.campus .dlg{gap:14px}
+.campus .dlg li{line-height:2.2}
+.campus .dlg .dn{color:#2F55C8;min-width:22px;display:inline-block}
+.campus .dlg .ln{display:block;padding-left:30px}
+.campus .bank{border:0;background:#fff;padding:8px 0;margin:0 0 18px;order:-1}
+.campus .chipd{border-radius:2px;border:1px solid #cfcfcf;box-shadow:0 1px 2px rgba(0,0,0,.12);background:#fff;color:#2b2b2b;font-weight:400;padding:9px 16px}
+.campus .chipd::before{display:none}
+.campus .slot{border:1px solid #bdbdbd;border-radius:2px;background:#fff;min-width:96px;min-height:40px}
+.campus .btn{background:#2F55C8;border-color:#2F55C8;color:#fff;border-radius:999px}
+.campus .btn.ghost{background:#fff;color:#2b2b2b;border-color:#2b2b2b}
 .ex-block.mas{--m-br:#7B3A2D;--m-red:#8a3324;--m-box:#E8DDD5;--m-dark:#D2BBAF;background:#fff;color:#2b2b2b;border:0;border-radius:2px;font-family:"Nunito",var(--f-body);padding:16px clamp(14px,3vw,24px) 22px;overflow:hidden;color-scheme:light}
 .mas .mband{background:var(--m-br);color:#fff;font-family:"Nunito",var(--f-body);font-weight:300;font-size:clamp(28px,5vw,40px);padding:14px clamp(14px,3vw,24px);margin:-16px calc(-1 * clamp(14px,3vw,24px)) 22px}
 .mas h3{font-family:"Nunito",var(--f-body);font-weight:600;font-size:18px;line-height:1.35;color:#222;margin:0 0 12px}
@@ -421,6 +483,25 @@ table.fverbs{font-size:14px;border-collapse:collapse;width:100%}
 }
 @media (max-width:600px){td.term{white-space:normal}th,td{padding:10px}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Diálogos: arrastrar frases a los huecos */
+.dlg-scene{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:0 0 14px}
+.dlg-scene .time{font-family:var(--f-mono);font-size:13px;font-weight:600;background:var(--accent);color:var(--surface);padding:2px 8px;border-radius:6px}
+.dlg{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-direction:column;gap:8px;font-size:16px}
+.dlg li{line-height:2.3}
+.dlg .who{font-weight:700;margin-right:6px}
+.dlg .sep{color:var(--muted);font-size:14px;font-family:var(--f-mono);margin-top:4px}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:118px;min-height:34px;padding:0 10px;margin:0 2px;border:1.5px dashed var(--muted);border-radius:8px;background:var(--bg);vertical-align:middle;line-height:1.3;cursor:pointer;color:var(--ink)}
+.slot.filled{border-style:solid;border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.slot.over{border-color:var(--accent);border-style:solid}
+.slot.ok{border-color:var(--ok);background:var(--la-soft);color:var(--ok)}
+.slot.bad{border-color:var(--bad);background:var(--es-soft);color:var(--bad)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:58px}
+.bank.over{border-color:var(--accent)}
+.chipd{font:inherit;font-size:15px;font-weight:600;padding:6px 12px 6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);cursor:grab;display:inline-flex;gap:7px;align-items:center}
+.chipd::before{content:"⠿";color:var(--muted);font-weight:400}
+.chipd:hover{border-color:var(--accent)}
+.chipd.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.chipd.used{display:none}
 </style>
 </head>
 <body>
@@ -440,6 +521,7 @@ table.fverbs{font-size:14px;border-collapse:collapse;width:100%}
 </div>
 
 <script src="../common/sync.js"></script>
+<script src="../common/borradores.js"></script>
 <script>
 /* =====================================================================
    LECCIONES
@@ -448,7 +530,948 @@ table.fverbs{font-size:14px;border-collapse:collapse;width:100%}
    Regiones: "all" (general), "es" (España), "la" (Latinoamérica);
    en "label" se puede precisar el país: { r:"la", label:"MX" }.
    ===================================================================== */
-const LESSONS = [];
+const LESSONS = [
+{
+ "id": "leccion-2026-12-01",
+ "num": 1,
+ "date": "2026-12-01",
+ "title": "1 de diciembre",
+ "topic": "El presente de subjuntivo: querer / pedir / exigir que… y cuando",
+ "subtitle": "Querer, pedir, exigir, necesitar… + que + subjuntivo (cuando cambia la persona). Cuando + subjuntivo para hablar del futuro. Repaso de las formas: cambios en la raíz y verbos irregulares.",
+ "sections": [
+  {
+   "id": "deseos",
+   "title": "Querer, pedir, exigir… + que",
+   "html": "\n      <div class=\"gcard\">\n        <figure class=\"shot\"><img src=\"img/subj-deseos.png\" alt=\"Expresar deseos y reclamaciones. Expresar necesidad\" loading=\"lazy\"></figure>\n        <div class=\"expl\">\n          <h3>Querer / pedir / exigir… + que + subjuntivo</h3>\n          <p>После глаголов желания, просьбы и требования (<i>querer, esperar, pedir, exigir, necesitar, preferir…</i>) всё зависит от того, <b>один человек или разные</b>.</p>\n          <div class=\"rule\"><b>Один и тот же человек → инфинитив</b><span>Хочу я, и делаю тоже я.</span><span class=\"ex\">Quiero cambiar de trabajo. · ¡Necesitamos trabajar para vivir!</span></div>\n          <div class=\"rule\"><b>Разные люди → que + presente de subjuntivo</b><span>Хочу я, а делает другой человек. Здесь <b>меняется лицо</b>: после <i>que</i> появляется новое подлежащее, и глагол получает окончание субхунтива.</span><span class=\"ex\">(Yo) quiero que (tú) vengas. · Los vecinos exigen que el ayuntamiento ponga más bancos. · Te pido que me ayudes.</span></div>\n          <p>Сравни: <i>Quiero <b>ir</b></i> — хочу пойти (иду я сам). <i>Quiero que <b>vayas</b></i> — хочу, чтобы пошёл ты. В русском конструкция тоже меняется: «хочу пойти» → «хочу, <b>чтобы</b> ты пошёл».</p>\n          <p>Пожелание без глагола: <i>¡Que</i> + субхунтив и <i>Ojalá</i> + субхунтив: <i>¡Que se acaben las guerras! ¡Ojalá consiga este trabajo!</i></p>\n        </div>\n      </div>"
+  },
+  {
+   "id": "cuando",
+   "title": "Cuando + subjuntivo",
+   "html": "\n      <div class=\"gcard\">\n        <figure class=\"shot\"><img src=\"img/subj-cuando.png\" alt=\"Cuando + subjuntivo\" loading=\"lazy\"></figure>\n        <div class=\"expl\">\n          <h3>Cuando: индикатив или субхунтив</h3>\n          <p>После <b>cuando</b> никогда не ставим будущее время (<i>futuro</i>). Выбор зависит от смысла:</p>\n          <div class=\"rule\"><b>Cuando + presente de indicativo → обычное действие</b><span>То, что происходит всегда, каждый раз.</span><span class=\"ex\">Cuando mis hijos salen de noche, estoy preocupada. · Cuando llego a casa, me ducho.</span></div>\n          <div class=\"rule\"><b>Cuando + presente de subjuntivo → будущее</b><span>Действие ещё не случилось. Во второй части обычно будущее время, <i>ir a</i> или повелительное наклонение.</span><span class=\"ex\">Volveré cuando termine (а не <s>cuando terminaré</s>). · Cuando sea mayor, no habrá pensiones. · Llámame cuando llegues.</span></div>\n          <div class=\"rule\"><b>¿Cuándo…? → будущее</b><span>В вопросе с <i>cuándo</i> будущее время нужно.</span><span class=\"ex\">¿Cuándo volverás? — Cuando termine.</span></div>\n          <p>По-русски в обоих случаях говорим «когда»: «когда я <b>прихожу</b> домой» (обычно) и «когда я <b>приду</b> домой» (в будущем). Во втором случае по-испански нужен субхунтив.</p>\n        </div>\n      </div>"
+  },
+  {
+   "id": "formas",
+   "title": "Las formas",
+   "html": "\n      <div class=\"gcard\">\n        <figure class=\"shot\"><img src=\"img/subj-formas.png\" alt=\"Presente de subjuntivo: verbos regulares e irregulares\" loading=\"lazy\"></figure>\n        <div class=\"expl\">\n          <h3>Напоминание: формы presente de subjuntivo</h3>\n          <div class=\"rule\"><b>Окончания</b><span>Гласная окончания «меняется»: у глаголов на <b>-ar</b> появляется <b>-e</b>, у глаголов на <b>-er / -ir</b> появляется <b>-a</b>.</span><span class=\"ex\">estudiar → estudie, estudies… · comer → coma, comas… · escribir → escriba, escribas…</span></div>\n          <div class=\"rule\"><b>Основа = форма yo настоящего времени</b><span>Берём <i>yo</i> из presente de indicativo, убираем <i>-o</i> и добавляем окончание.</span><span class=\"ex\">hablo → hable · hago → haga · tengo → tenga · conozco → conozca</span></div>\n          <div class=\"rule\"><b>e > ie, o > ue: то же отклонение, что в настоящем</b><span>Корень меняется в тех же лицах: во всех, <b>кроме nosotros и vosotros</b>.</span><span class=\"ex\">quiera, quieras, quiera, queramos, queráis, quieran · pueda, puedas, pueda, podamos, podáis, puedan</span></div>\n          <div class=\"rule\"><b>e > i (pedir, seguir, reír, servir…)</b><span>Здесь изменение во <b>всех</b> лицах, и в nosotros / vosotros тоже.</span><span class=\"ex\">pida, pidas, pida, pidamos, pidáis, pidan</span></div>\n          <div class=\"rule\"><b>Неправильная форма yo → во всех лицах</b><span>Если у <i>yo</i> в настоящем есть отклонение, оно остаётся во всём субхунтиве.</span><span class=\"ex\">hacer → haga · tener → tenga · poner → ponga · salir → salga · venir → venga · decir → diga · oír → oiga · conocer → conozca · reducir → reduzca · construir → construya</span></div>\n          <div class=\"rule\"><b>Совсем неправильные</b><span>Их надо просто запомнить.</span><span class=\"ex\">ser → sea · ir → vaya · saber → sepa · estar → esté · dar → dé · ver → vea · haber → haya</span></div>\n        </div>\n      </div>",
+   "ex": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "practica",
+   "title": "Práctica",
+   "html": "<p>Впиши ответы и нажми <b>Comprobar</b>. Зелёный — верно, красный — ошибка, жёлтый — почти (проверь ударение).</p>",
+   "ex": [
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "variant": "verde",
+   "band": "Lo que quieren en Castillar",
+   "num": 5,
+   "title": "LO QUE QUIEREN EN CASTILLAR",
+   "letter": "A–B",
+   "instr": "Castillar es una pequeña ciudad. Los/as vecinos/as quieren que algunas cosas cambien. Los verbos en negrita están en subjuntivo y tienen algún tipo de irregularidad. Escribe a qué infinitivos corresponden.",
+   "w": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "type": "write",
+   "theme": "aula",
+   "lines": [
+    "Los/as vecinos/as del barrio de La Cruz quieren que el ayuntamiento <b>ponga</b> más bancos en las calles. → ___",
+    "Los/as estudiantes quieren que la biblioteca municipal <b>cierre</b> a medianoche. → ___",
+    "Los padres y las madres quieren que la escuela infantil <b>sea</b> gratuita. → ___",
+    "Los/as vecinos/as del centro quieren que se <b>construya</b> un parque. → ___",
+    "Todo el mundo quiere que la ciudad <b>esté</b> más limpia. → ___",
+    "Las personas que trabajan en el centro quieren que <b>se pueda</b> aparcar gratis. → ___",
+    "Mucha gente quiere que <b>se reduzcan</b> los impuestos municipales. → ___",
+    "Muchas personas quieren que el ayuntamiento <b>pida</b> una nueva estación de tren al Gobierno. → ___",
+    "Los/as jóvenes quieren que <b>haya</b> wifi gratuito en toda la ciudad. → ___"
+   ],
+   "h": [
+    [
+     "1a9d63931c0421a2"
+    ],
+    [
+     "47f0eb1aa0a1b25f"
+    ],
+    [
+     "ffe242d5d6bccc41"
+    ],
+    [
+     "e247ad184b085a72"
+    ],
+    [
+     "2318fc0b3f50a462"
+    ],
+    [
+     "31def6b98dcd8d1b",
+     "dc2564fa9eff2aa2"
+    ],
+    [
+     "8fc6e3eee0752dbe",
+     "8fa666dc0a31bc1b"
+    ],
+    [
+     "d229fe36095bb7f3"
+    ],
+    [
+     "dceb90d07c665e2e"
+    ]
+   ],
+   "hp": [
+    [
+     "db2bd3870bd500ef"
+    ],
+    [
+     "f27f4708d451b103"
+    ],
+    [
+     "e17ffa7f5d2e29c2"
+    ],
+    [
+     "f89ff67274762a71"
+    ],
+    [
+     "87a9f9af712bb4a1"
+    ],
+    [
+     "243671b8a647f28f",
+     "fdc3744b5fe6738d"
+    ],
+    [
+     "ae1a3dcdf66d565b",
+     "e8fcd82dfe283ac0"
+    ],
+    [
+     "d9001db26ba4e740"
+    ],
+    [
+     "e5b99c88e27a2d18"
+    ]
+   ]
+  },
+  {
+   "variant": "verde ptab",
+   "num": 5,
+   "title": "LO QUE QUIEREN EN CASTILLAR",
+   "letter": "C",
+   "instr": "Ahora observa cómo se conjugan estos verbos y completa los paradigmas. La primera fila ya está hecha.",
+   "w": [
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11
+   ],
+   "type": "write",
+   "theme": "aula",
+   "lines": [
+    "<div class=\"tscroll\"><table><thead><tr><th></th><th>E > IE</th><th>O > UE</th><th>E > I</th><th>G</th><th>ZC</th><th>Y</th></tr>\n  <tr><th></th><th>cerrar</th><th>poder</th><th>pedir</th><th>poner</th><th>reducir</th><th>construir</th></tr></thead><tbody><tr><td>(yo)</td><td><b>cierre</b></td><td><b>pueda</b></td><td><b>pida</b></td><td><b>ponga</b></td><td><b>reduzca</b></td><td><b>construya</b></td></tr><tr><td>(tú)</td><td>___</td><td>___</td><td>___</td><td>___</td><td>___</td><td>___</td></tr><tr><td>(él / ella, usted)</td><td>___</td><td>___</td><td>___</td><td>___</td><td>___</td><td>___</td></tr><tr><td>(nosotros/as)</td><td>___</td><td>___</td><td>___</td><td>___</td><td>___</td><td>___</td></tr><tr><td>(vosotros/as)</td><td>___</td><td>___</td><td>___</td><td>___</td><td>___</td><td>___</td></tr><tr><td>(ellos / ellas, ustedes)</td><td>___</td><td>___</td><td>___</td><td>___</td><td>___</td><td>___</td></tr></tbody></table></div>"
+   ],
+   "h": [
+    [
+     "e906f6bea2b903e7"
+    ],
+    [
+     "a65b27c4f3c77c95"
+    ],
+    [
+     "0cfe76f25d6c51ec"
+    ],
+    [
+     "d4be691d16424eff"
+    ],
+    [
+     "91d66f12ccc3c4d1"
+    ],
+    [
+     "49f5c2748b26aedd"
+    ],
+    [
+     "004e963d322e1616"
+    ],
+    [
+     "23f37977cd1ed9ff"
+    ],
+    [
+     "b6c3da543547d8a3"
+    ],
+    [
+     "089d616ce4e25a3f"
+    ],
+    [
+     "226d85a3d155b37d"
+    ],
+    [
+     "dce3c50ccde9088f"
+    ],
+    [
+     "70a33b4659c9b0b7"
+    ],
+    [
+     "59aea33dea80df35"
+    ],
+    [
+     "95c98ea2ce243021"
+    ],
+    [
+     "06b6599344eaf920"
+    ],
+    [
+     "54e91941cec182aa"
+    ],
+    [
+     "e01706a8999cfb11"
+    ],
+    [
+     "564a1c9b874c81d4"
+    ],
+    [
+     "ec919635a15572b9"
+    ],
+    [
+     "15c2545fb5a1d07b"
+    ],
+    [
+     "365d32249ea49aeb"
+    ],
+    [
+     "1af54240e4bfa953"
+    ],
+    [
+     "25aa989cf1452f1f"
+    ],
+    [
+     "79bee2daa95fc6ab"
+    ],
+    [
+     "554484706a8554ea"
+    ],
+    [
+     "db2c8081d223af41"
+    ],
+    [
+     "beef1745f55c5abf"
+    ],
+    [
+     "4cc34d0517deb593"
+    ],
+    [
+     "41f094c5b45c4f55"
+    ]
+   ],
+   "hp": [
+    [
+     "d828613b4111837f"
+    ],
+    [
+     "ebb5f31606084b19"
+    ],
+    [
+     "551da17a35380911"
+    ],
+    [
+     "f752151695131a0c"
+    ],
+    [
+     "571d4b410d4d9618"
+    ],
+    [
+     "807d2e7a37500f98"
+    ],
+    [
+     "d31623700495a20b"
+    ],
+    [
+     "6b97fc7731bfa8df"
+    ],
+    [
+     "2f47fc61e4034dab"
+    ],
+    [
+     "b1cc7b783ee088c3"
+    ],
+    [
+     "17fb666e42815a62"
+    ],
+    [
+     "7ab840dff91076f3"
+    ],
+    [
+     "7bd0718f1f658315"
+    ],
+    [
+     "daf98c05a243bc74"
+    ],
+    [
+     "156a9875e32f7873"
+    ],
+    [
+     "a5f5670f52e75a7c"
+    ],
+    [
+     "71a3d8d78a2a8fe9"
+    ],
+    [
+     "c948b0e772c0b821"
+    ],
+    [
+     "39e58bfb062f07b7"
+    ],
+    [
+     "63cb4718a3fc8d0e"
+    ],
+    [
+     "31be996ce27bbb07"
+    ],
+    [
+     "080d359b23ecfc2c"
+    ],
+    [
+     "5e8bcc45e361ba7e"
+    ],
+    [
+     "bdd6b9d00aa45396"
+    ],
+    [
+     "eb6dd78cebbf813e"
+    ],
+    [
+     "88049cd5e9831ad2"
+    ],
+    [
+     "6310b8d5a7e1a871"
+    ],
+    [
+     "b3ea01a338ac5989"
+    ],
+    [
+     "9915f7d93aa20ab2"
+    ],
+    [
+     "c372063673502223"
+    ]
+   ]
+  },
+  {
+   "variant": "verde",
+   "num": 5,
+   "title": "LO QUE QUIEREN EN CASTILLAR",
+   "letter": "D",
+   "instr": "Conjuga estos verbos en presente de subjuntivo. El número es la forma que te ha tocado con el dado: <b>1.</b> yo; <b>2.</b> tú; <b>3.</b> él, ella / usted; <b>4.</b> nosotros/as; <b>5.</b> vosotros/as; <b>6.</b> ellos/as, ustedes.",
+   "opts": [
+    "pensar",
+    "volver",
+    "servir",
+    "tener",
+    "conducir",
+    "huir"
+   ],
+   "type": "write",
+   "theme": "aula",
+   "lines": [
+    "pensar · ⚀ 1 → ___",
+    "pensar · ⚃ 4 → ___",
+    "volver · ⚁ 2 → ___",
+    "volver · ⚄ 5 → ___",
+    "servir · ⚂ 3 → ___",
+    "servir · ⚃ 4 → ___",
+    "tener · ⚀ 1 → ___",
+    "tener · ⚅ 6 → ___",
+    "conducir · ⚁ 2 → ___",
+    "conducir · ⚄ 5 → ___",
+    "huir · ⚂ 3 → ___",
+    "huir · ⚅ 6 → ___"
+   ],
+   "h": [
+    [
+     "c0f573ce1d24d344"
+    ],
+    [
+     "bb24f4b142917f35"
+    ],
+    [
+     "7399ef0ad213e617"
+    ],
+    [
+     "72b232e5da62789e"
+    ],
+    [
+     "cdbec463b820e37b"
+    ],
+    [
+     "c56052bb93675908"
+    ],
+    [
+     "69705b97aaca4068"
+    ],
+    [
+     "bbd2b57a1950096b"
+    ],
+    [
+     "7cb86403c97f960c"
+    ],
+    [
+     "cc2cb713f0e29c63"
+    ],
+    [
+     "cdc3c2fe9db382fa"
+    ],
+    [
+     "811012465414539b"
+    ]
+   ],
+   "hp": [
+    [
+     "9d3c2df6ba96acbe"
+    ],
+    [
+     "53a132e30b1626cf"
+    ],
+    [
+     "6293a4bb9de4ddbf"
+    ],
+    [
+     "095a6c38cafd0d16"
+    ],
+    [
+     "6e1a5aff571017d3"
+    ],
+    [
+     "ca04c304024e49a3"
+    ],
+    [
+     "c90c3ffd3476ff43"
+    ],
+    [
+     "18249c487e8717ad"
+    ],
+    [
+     "5a5f363437c2e60e"
+    ],
+    [
+     "9d2036041cae99e0"
+    ],
+    [
+     "d8297f306bb5fd08"
+    ],
+    [
+     "1ac07b247815b515"
+    ]
+   ],
+   "w": [
+    8,
+    10,
+    9,
+    9,
+    8,
+    10,
+    8,
+    8,
+    11,
+    12,
+    8,
+    8
+   ]
+  },
+  {
+   "variant": "verde",
+   "title": "Verbos irregulares",
+   "instr": "Escribe la forma del presente de subjuntivo.",
+   "type": "write",
+   "theme": "aula",
+   "lines": [
+    "hacer (yo) → ___",
+    "conocer (tú) → ___",
+    "decir (nosotros) → ___",
+    "salir (ellos) → ___",
+    "oír (él) → ___",
+    "venir (vosotros) → ___",
+    "traer (yo) → ___",
+    "seguir (tú) → ___",
+    "querer (ellos) → ___",
+    "querer (nosotros) → ___",
+    "saber (yo) → ___",
+    "ser (nosotros) → ___",
+    "ir (tú) → ___",
+    "estar (ellas) → ___",
+    "dar (usted) → ___",
+    "ver (vosotros) → ___",
+    "haber (él) → ___"
+   ],
+   "h": [
+    [
+     "54a4cb2468151d1a"
+    ],
+    [
+     "214555fbf2bb73fa"
+    ],
+    [
+     "42ba3903d58298a0"
+    ],
+    [
+     "de29d809d3b7b8e0"
+    ],
+    [
+     "b0ddd2b5f8ab221d"
+    ],
+    [
+     "9631690b5b1eb65f"
+    ],
+    [
+     "4eca56a69a5278db"
+    ],
+    [
+     "88207bcc641c2018"
+    ],
+    [
+     "37ce4a7594057804"
+    ],
+    [
+     "c45bde20d320071f"
+    ],
+    [
+     "ca3f103ca954f73a"
+    ],
+    [
+     "2d52f16a64baf083"
+    ],
+    [
+     "e793d586eb8d3c63"
+    ],
+    [
+     "a82110da4e02aa8a"
+    ],
+    [
+     "595dd7425b92a703"
+    ],
+    [
+     "644816782913f5e5"
+    ],
+    [
+     "15eb5cfdb04931c2"
+    ]
+   ],
+   "hp": [
+    [
+     "e1f6441ff0cd0759"
+    ],
+    [
+     "2ce2cb6309b935bd"
+    ],
+    [
+     "0abadd86a272a882"
+    ],
+    [
+     "00395033df5d8437"
+    ],
+    [
+     "13393a94ff37522e"
+    ],
+    [
+     "cc65213555de1989"
+    ],
+    [
+     "eb299ce7ddabc991"
+    ],
+    [
+     "33a2b8e310bfb13c"
+    ],
+    [
+     "892dedfd95ea2b42"
+    ],
+    [
+     "36ce2f9cb5514613"
+    ],
+    [
+     "e052e70970bacc81"
+    ],
+    [
+     "5a9ce44a6f44f74a"
+    ],
+    [
+     "051b18c34b8257b7"
+    ],
+    [
+     "7595af4eff2fb26e"
+    ],
+    [
+     "d1a66430d0b5efb2"
+    ],
+    [
+     "b85193005b49936f"
+    ],
+    [
+     "531198591fded1d6"
+    ]
+   ],
+   "w": [
+    8,
+    10,
+    9,
+    8,
+    8,
+    9,
+    8,
+    8,
+    9,
+    10,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ]
+  },
+  {
+   "variant": "verde",
+   "title": "¿Infinitivo o que + subjuntivo?",
+   "instr": "Completa con la forma correcta del verbo: infinitivo (la misma persona) o presente de subjuntivo (personas distintas).",
+   "type": "write",
+   "theme": "aula",
+   "lines": [
+    "Quiero ___ (cambiar) de trabajo.",
+    "Quiero que mi jefe me ___ (subir) el sueldo.",
+    "Mis padres quieren que yo ___ (estudiar) Medicina.",
+    "Te pido que no ___ (llegar) tarde.",
+    "Los vecinos exigen que el ayuntamiento ___ (limpiar) las calles.",
+    "Necesito ___ (dormir) más.",
+    "Necesitamos que nos ___ (ayudar, vosotros).",
+    "La profesora nos pide que ___ (hacer) los deberes.",
+    "Queremos ___ (vivir) cerca del mar.",
+    "¿Quieres que te ___ (decir, yo) la verdad?",
+    "Exijo que me ___ (devolver, ustedes) el dinero.",
+    "¡Ojalá ___ (venir, tú) a la fiesta!"
+   ],
+   "h": [
+    [
+     "ab2c5ca258cdade1"
+    ],
+    [
+     "114fc044987abc30"
+    ],
+    [
+     "261b38d499e17d8f"
+    ],
+    [
+     "7ef817b3766d4600"
+    ],
+    [
+     "5f4467fb7d5ff3ff"
+    ],
+    [
+     "907a7244e0d4742b"
+    ],
+    [
+     "3044f44f6714be64"
+    ],
+    [
+     "2c1ba763b3916679"
+    ],
+    [
+     "0fcb317298ed119f"
+    ],
+    [
+     "8ed5675a01488a6d"
+    ],
+    [
+     "cdf8e4b53f2305b7"
+    ],
+    [
+     "ca1d94f2c77e3307"
+    ]
+   ],
+   "hp": [
+    [
+     "c9d8f240e380d670"
+    ],
+    [
+     "396543da3d0a99b2"
+    ],
+    [
+     "5f5ae4bed0518610"
+    ],
+    [
+     "b7d04c6ac1c6e5d5"
+    ],
+    [
+     "6b9b12feeb0a00cd"
+    ],
+    [
+     "1732624c0df9a444"
+    ],
+    [
+     "1c60a3f5f686cd43"
+    ],
+    [
+     "eca0a296bed3ad2c"
+    ],
+    [
+     "c6d2093467b41146"
+    ],
+    [
+     "10beed20886b34c9"
+    ],
+    [
+     "839d7374ad803c2f"
+    ],
+    [
+     "787f1c545b347409"
+    ]
+   ],
+   "w": [
+    9,
+    8,
+    9,
+    9,
+    8,
+    8,
+    9,
+    9,
+    8,
+    8,
+    11,
+    8
+   ]
+  },
+  {
+   "variant": "verde",
+   "band": "Temas que preocupan",
+   "num": 6,
+   "title": "TEMAS QUE PREOCUPAN",
+   "letter": "A–C",
+   "instr": "Lee lo que dicen estas personas. Fíjate en las frases que contienen <b>cuando</b> + verbo. ¿Se refieren a acciones habituales o repetidas, o al futuro?",
+   "context": "<figure class=\"orig\" style=\"max-width:720px\"><img src=\"img/temas-personas.jpg\" alt=\"Eva, Lucas, Tomás, María Elena, Ernesto y Mar hablan de sus preocupaciones\" loading=\"lazy\"></figure>",
+   "items": [
+    {
+     "q": "Eva: «…cuando <b>sea</b> mayor no habrá pensiones…»",
+     "options": [
+      "acción habitual",
+      "futuro"
+     ],
+     "correct": 1
+    },
+    {
+     "q": "Lucas: «Cuando <b>termine</b> la carrera, no sé si voy a encontrar trabajo.»",
+     "options": [
+      "acción habitual",
+      "futuro"
+     ],
+     "correct": 1
+    },
+    {
+     "q": "Tomás: «No sé adónde vamos a ir a vivir cuando <b>nazca</b> mi hija.»",
+     "options": [
+      "acción habitual",
+      "futuro"
+     ],
+     "correct": 1
+    },
+    {
+     "q": "María Elena: «Cuando mis hijos <b>salen</b> de noche estoy preocupada…»",
+     "options": [
+      "acción habitual",
+      "futuro"
+     ],
+     "correct": 0
+    },
+    {
+     "q": "Ernesto: «…cuando <b>necesito</b> ir al dermatólogo siempre tengo que esperar varios meses.»",
+     "options": [
+      "acción habitual",
+      "futuro"
+     ],
+     "correct": 0
+    },
+    {
+     "q": "Mar: «Me enfado muchísimo cuando los políticos <b>roban</b>.»",
+     "options": [
+      "acción habitual",
+      "futuro"
+     ],
+     "correct": 0
+    }
+   ],
+   "type": "choice",
+   "theme": "aula"
+  },
+  {
+   "variant": "verde",
+   "title": "Cuando: ¿indicativo o subjuntivo?",
+   "instr": "Completa con el presente de indicativo (acción habitual), el presente de subjuntivo (futuro) o, en las preguntas con <b>¿cuándo?</b>, el futuro.",
+   "type": "write",
+   "theme": "aula",
+   "lines": [
+    "Cuando ___ (terminar, yo) la carrera, buscaré trabajo.",
+    "Cuando ___ (llegar, yo) a casa, siempre me ducho.",
+    "Te llamaré cuando ___ (saber, yo) algo.",
+    "Cuando ___ (hacer) buen tiempo, vamos a la playa.",
+    "Cuando ___ (tener, nosotros) dinero, viajaremos a Japón.",
+    "¿Cuándo ___ (volver, tú)?",
+    "Cuando mis hijos ___ (ser) mayores, me iré a vivir al campo.",
+    "Cuando ___ (estar, ella) cansada, no sale de casa.",
+    "Cuando ___ (ir, tú) a Madrid, visita el Museo del Prado.",
+    "Cuando ___ (poder, ustedes), mándenme el informe."
+   ],
+   "h": [
+    [
+     "54318c463f35c9a8"
+    ],
+    [
+     "8776dc7a1aa67cc8"
+    ],
+    [
+     "96afc72fc432ec08"
+    ],
+    [
+     "9f5b4dab58855759"
+    ],
+    [
+     "8a2d698650664b59"
+    ],
+    [
+     "f6cfefe1ece5af8a"
+    ],
+    [
+     "5bcfaa024b22bd95"
+    ],
+    [
+     "a014d1b20c2a40f2"
+    ],
+    [
+     "d2cf97c78953d25f"
+    ],
+    [
+     "ad9bafde0018edb3"
+    ]
+   ],
+   "hp": [
+    [
+     "122617a5fc83d5bd"
+    ],
+    [
+     "9acd519d631cfb3c"
+    ],
+    [
+     "1c763452dbf86415"
+    ],
+    [
+     "9d3c626faab35bcf"
+    ],
+    [
+     "f46d8cf94389c00c"
+    ],
+    [
+     "c7b067d647fa8dcf"
+    ],
+    [
+     "89e8698464da50b1"
+    ],
+    [
+     "41b26f9b818367ba"
+    ],
+    [
+     "08de27819be24e97"
+    ],
+    [
+     "ebbf51493f488938"
+    ]
+   ],
+   "w": [
+    9,
+    8,
+    8,
+    8,
+    10,
+    10,
+    8,
+    8,
+    8,
+    8
+   ]
+  },
+  {
+   "variant": "verde",
+   "num": 6,
+   "title": "TEMAS QUE PREOCUPAN",
+   "letter": "E",
+   "instr": "Escribe una continuación posible para las siguientes frases.",
+   "items": [
+    {
+     "q": "José, 35 años (habla sobre el medioambiente): «Cuando mis hijos sean mayores, …»"
+    },
+    {
+     "q": "Pablo, 28 años (habla sobre empleo): «Cuando busco trabajo, …»"
+    },
+    {
+     "q": "Miguel, 50 años (habla de problemas económicos): «Cuando se acabe mi contrato, …»"
+    },
+    {
+     "q": "Victoria, 21 años (habla de vivienda): «Cuando me vaya de casa de mis padres, …»"
+    },
+    {
+     "q": "Rita, 18 años (habla de inseguridad ciudadana): «Cuando salgo por la noche, …»"
+    },
+    {
+     "q": "Julia, 15 años (habla de educación): «Cuando estudie en la universidad, …»"
+    },
+    {
+     "q": "Irene, médica, 46 años (habla de sanidad): «Cuando tengo muchos pacientes, …»"
+    },
+    {
+     "q": "Pedro, 28 años (habla de violencia de género): «Cuando mi hija sea mayor, …»"
+    }
+   ],
+   "type": "open",
+   "theme": "aula"
+  }
+ ]
+}
+];
 
 /* ===================================================================== */
 const REG = { all:{cls:"all", label:"General"}, es:{cls:"es", label:"España"}, la:{cls:"la", label:"Latinoamérica"} };
@@ -464,11 +1487,11 @@ const sorted = () => [...LESSONS].sort((a,b)=>b.date.localeCompare(a.date));
 function renderNav(active){
   $("#nav-lessons").innerHTML = LESSONS.length ? "" : `<li class="navempty">Aún no hay lecciones</li>`;
   if(LESSONS.length) $("#nav-lessons").innerHTML = sorted().map(l =>
-    `<li><a href="#${l.id}" ${active===l.id?'aria-current="page"':''}><span class="n">${l.date.slice(8,10)}</span><span>${l.title}${l.topic?`<small class="nt">${l.topic}</small>`:""}</span></a></li>`).join("");
+    `<li><a href="#${l.id}" ${active===l.id?'aria-current="page"':''}><span class="n">${l.date.slice(8,10)}</span><span>${l.title}${l._dr==="hidden"?'<em class="drb">черновик</em>':""}${l.topic?`<small class="nt">${l.topic}</small>`:""}</span></a></li>`).join("");
   document.querySelectorAll('[data-route]').forEach(a => a.toggleAttribute("aria-current", a.dataset.route===active));
   if(active==="glosario") $('[data-route="glosario"]').setAttribute("aria-current","page");
   $("#nav-deberes").innerHTML = DEBERES.length ? debSorted().map(d =>
-    `<li><a href="#${d.id}" ${active===d.id?'aria-current="page"':''}><span class="n">${d.date.slice(8,10)}</span><span>${dayLabel(d.date)}<small class="nt">${d.topic}</small></span></a></li>`).join("") : `<li class="navempty">Aún no hay deberes</li>`;
+    `<li><a href="#${d.id}" ${active===d.id?'aria-current="page"':''}><span class="n">${d.date.slice(8,10)}</span><span>${dayLabel(d.date)}${d._dr==="hidden"?'<em class="drb">черновик</em>':""}<small class="nt">${d.topic}</small></span></a></li>`).join("") : `<li class="navempty">Aún no hay deberes</li>`;
 }
 
 function renderHome(){
@@ -493,13 +1516,13 @@ function renderHome(){
 function renderLesson(l){
   const S = [];  // [id, title, html]
   const readings0 = l.readings || (l.reading ? [l.reading] : []);
-  const inRead = new Set(readings0.flatMap(r=>r.ex||[]));
+  const inRead = new Set([...readings0, ...(l.sections||[])].flatMap(r=>r.ex||[]));
   const ex = (l.exercises||[]).map((e,ei) => inRead.has(ei) ? "" : renderExercise(l,e,ei)).join("");
   if(l.goals && l.goals.length) S.push(["objetivos","Objetivos",`<ul class="goals">${l.goals.map(g=>`<li>${g}</li>`).join("")}</ul>`]);
   if(l.grammar) S.push(["gramatica","Gramática",`${l.grammar.intro?`<p>${l.grammar.intro}</p>`:""}
       ${(l.grammar.rules||[]).map(r=>`<div class="rule"><b>${r.h}</b><span>${r.t}</span>${r.ex?`<span class="ex">${r.ex}</span>`:""}</div>`).join("")}
       ${l.grammar.regionNote?`<div class="note"><b>Variantes:</b><span>${l.grammar.regionNote}</span></div>`:""}`, "gram"]);
-  (l.sections||[]).forEach(x=>S.push([x.id, x.title, x.html]));
+  (l.sections||[]).forEach(x=>S.push([x.id, x.title, x.html + (x.ex||[]).map(ei=>renderExercise(l,l.exercises[ei],ei)).join("")]));
   if(l.cheat) S.push(["chuleta", l.cheat.title, l.cheat.html]);
   if(l.story){ const d = DEBERES.find(x=>x.id===l.story), r = renderDeber(d, l.noAnswers); l._gaps = r.gaps;
     S.push(["leyenda", "Leyenda", r.html.replace(/^[\s\S]*?(?=<div class="ex-block story sheet">)/,"").replace(/\s*<\/article>\s*$/,"")]); }
@@ -534,11 +1557,36 @@ function renderLesson(l){
       <p class="lead">${l.subtitle}</p>
       ${l.themes && l.themes.length ? `<div class="meta"><span><b>Temas:</b> ${l.themes.join(", ")}</span></div>` : ""}
     </header>
+    ${l._dr ? draftBar(l) : ""}
     <nav class="toc" aria-label="Secciones de la lección">${S.map(([id,t])=>`<a href="#${l.id}" data-sec="${id}">${t}</a>`).join("")}</nav>
     ${S.map(([id,t,h,cls],i)=>`<section class="blk ${cls||""}" id="s-${id}"><h2><span class="k">${String(i+1).padStart(2,"0")}</span>${t}</h2>${h}</section>`).join("\n")}
   </article>`;
 }
 
+/* Diálogo con huecos: lines = [[quién, "texto con {respuesta|otra válida}"], ...]; quién null = separador */
+function dlgData(l,e,ei){
+  if(e._d) return e._d;
+  const slots = [];
+  const lines = e.lines.map(([who,t])=>({who, parts: t.split(/(\{[^}]+\})/).filter(p=>p!=="").map(p=>{
+    if(/^\{.*\}$/.test(p)){ slots.push(p.slice(1,-1).split("|")); return {s: slots.length-1}; } return p; })}));
+  const chips = [...slots.map(a=>a[0]), ...(e.extra||[])];
+  let seed = [...(l.id+ei)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0, 7);
+  const rnd = () => (seed = (seed*1103515245+12345)>>>0) / 4294967296;
+  const order = chips.map((_,i)=>i);
+  for(let i=order.length-1;i>0;i--){ const j = Math.floor(rnd()*(i+1)); [order[i],order[j]] = [order[j],order[i]]; }
+  return e._d = {lines, slots, chips, order};
+}
+
+function dlgLine(parts){
+  /* los signos ¡ ¿ ! ? , . se quedan pegados al hueco (no se separan al cambiar de línea) */
+  const ps = parts.map(p=>typeof p==="string" ? p : {...p});
+  ps.forEach((p,i)=>{ if(typeof p==="string") return;
+    const a = ps[i-1], b = ps[i+1];
+    if(typeof a==="string"){ const m = a.match(/[¡¿]+$/); if(m){ p.pre = m[0]; ps[i-1] = a.slice(0,-m[0].length); } }
+    if(typeof b==="string"){ const m = b.match(/^[!?.,…]+/); if(m){ p.post = m[0]; ps[i+1] = b.slice(m[0].length); } } });
+  return ps.map(p=>typeof p==="string" ? p
+    : `<span style="white-space:nowrap">${p.pre||""}<span class="slot" data-s="${p.s}" tabindex="0" role="button" aria-label="Hueco ${p.s+1}"></span>${p.post||""}</span>`).join("");
+}
 function renderExercise(l,e,ei){
   const key = (i) => `${l.id}:${ei}:${i}`;
   const th = e.theme || "";
@@ -568,18 +1616,34 @@ function renderExercise(l,e,ei){
     body = `<div class="tscroll t3"><table><thead><tr>${e.head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${e.rows.map((r,ri)=>`<tr>${r.cells.map((c,ci)=>c===null
       ? `<td class="in"><textarea id="t3-${l.id}-${ei}-${ri}" data-key="${key(ri)}" aria-label="${e.head[ci]}, fila ${ri+1}">${esc(store.get(key(ri))||"")}</textarea><div class="model" hidden>${r.model}</div></td>`
       : `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="bar"><button class="btn ghost" data-act="model">Ver modelos</button></div>`;
+  } else if(e.type==="write"){
+    /* Huecos para escribir. Las respuestas solo están como huellas SHA-256: no se pueden ver. */
+    let s = 0;
+    const inp = () => { const i = s++, v = store.get(key(i))||"", w = (e.w&&e.w[i])||10;
+      return `<input class="gap wr" data-key="${key(i)}" data-i="${i}" value="${esc(v)}" style="width:${w+3}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Hueco ${i+1}">`; };
+    body = `${e.opts?`<div class="wbank">${e.opts.map(o=>`<span>${o}</span>`).join("")}</div>`:""}<ol class="items wr">${e.lines.map(t=>`<li><div>${t.replace(/___/g, inp)}</div></li>`).join("")}</ol>
+      <div class="bar"><button class="btn" data-act="check">Comprobar</button><span class="score" aria-live="polite"></span></div>`;
+  } else if(e.type==="dialog"){
+    const d = dlgData(l,e,ei);
+    body = `${e.scene?`<p class="dlg-scene">${e.scene.time?`<span class="time">${e.scene.time}</span>`:""}<span>${e.scene.text||""}</span></p>`:""}
+      <ol class="dlg">${d.lines.map(x=>x.who===null ? `<li class="sep">${x.parts.join("")}</li>`
+        : `<li>${x.who?`<span class="who">${x.who}:</span>`:""}${dlgLine(x.parts)}</li>`).join("")}</ol>
+      <div class="bank" aria-label="Frases">${d.order.map(c=>`<button type="button" class="chipd" draggable="true" data-c="${c}">${d.chips[c]}</button>`).join("")}</div>
+      <div class="bar"><button class="btn" data-act="check">Comprobar</button><button class="btn ghost" data-act="reset">Empezar de nuevo</button><span class="score" aria-live="polite"></span></div>`;
   }
   if(th==="mas"){
     const head = `${e.band?`<div class="mband">${e.band}</div>`:""}${e.title?`<h3>${e.title}</h3>`:""}${e.image?`<figure class="mimg"><img src="${e.image}" alt="${esc(e.alt||"")}" loading="lazy">${e.tag?`<span class="mtag">${e.tag}</span>`:""}</figure>`:""}`;
     return `<div class="ex-block mas" data-lesson="${l.id}" data-ex="${ei}">${head}${e.box?`<div class="mbox">${e.context||""}${body}</div>`:`${e.context||""}${body}`}</div>`;
   }
   const head = th==="aula"
-    ? `${e.band?`<div class="band">${e.band}</div>`:""}${e.num?`<h3 class="ah"><span class="pill">${e.num}</span>${e.title}</h3>`:""}<p class="instr">${e.letter?`<b class="let">${e.letter}.</b> `:""}${e.instr}</p>`
+    ? `${e.band?`<div class="band">${e.band}</div>`:""}${e.num||e.title?`<h3 class="ah">${e.num?`<span class="pill">${e.num}</span>`:""}${e.title}</h3>`:""}<p class="instr">${e.letter?`<b class="let">${e.letter}.</b> `:""}${e.instr}</p>`
     : `<h3>${e.title}</h3><p class="instr">${e.instr}</p>`;
-  return `<div class="ex-block ${th}" data-lesson="${l.id}" data-ex="${ei}">${head}${e.context||""}${body}</div>`;
+  return `<div class="ex-block ${th}${e.variant?" "+e.variant:""}" data-lesson="${l.id}" data-ex="${ei}">${head}${e.context||""}${body}</div>`;
 }
 
 const norm = s => s.trim().toLowerCase().replace(/\s+/g," ");
+const wnorm = s => s.replace(/[’‘]/g,"'").trim().toLowerCase().replace(/\s+/g," ").replace(/[.…]+$/,"").trim();
+const sha16 = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].slice(0,8).map(b=>b.toString(16).padStart(2,"0")).join("");
 const plain = s => norm(s).normalize("NFD").replace(/[̀-ͯ]/g,"");
 
 function checkGap(block, ex, i){
@@ -692,6 +1756,72 @@ function bindLesson(l){
       block.addEventListener("change", e=>{ if(e.target.dataset.key){ store.set(e.target.dataset.key, e.target.value); e.target.classList.remove("ok","bad"); } });
       block.querySelector('[data-act="check"]').addEventListener("click", chk);
       const rv = block.querySelector('[data-act="reveal"]'); if(rv) rv.addEventListener("click", ()=>{ block.querySelectorAll("select").forEach(sl=>{ sl.value = ex.right[+sl.dataset.i].a; store.set(sl.dataset.key, sl.value); }); chk(); });
+    }
+    if(ex.type==="write"){
+      const one = async inp => {
+        const i = +inp.dataset.i, v = inp.value, salt = `${l.id}:${ei}:${i}:`;
+        inp.classList.remove("ok","bad","warn"); inp.title = "";
+        if(!v.trim()) return 0;
+        if(ex.h[i].includes(await sha16(salt + wnorm(v)))){ inp.classList.add("ok"); return 1; }
+        if(ex.hp[i].includes(await sha16(salt + "~" + plain(wnorm(v))))){ inp.classList.add("warn"); inp.title = "Casi: revisa las tildes."; return 0; }
+        inp.classList.add("bad"); return 0;
+      };
+      block.addEventListener("input", e=>{ const t = e.target; if(!t.dataset.key) return; store.set(t.dataset.key, t.value); t.classList.remove("ok","bad","warn"); score.textContent = ""; });
+      block.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.matches("input.wr")){ e.preventDefault(); one(e.target); } });
+      block.querySelector('[data-act="check"]').addEventListener("click", async ()=>{
+        const ins = [...block.querySelectorAll("input.wr")]; let ok = 0;
+        for(const x of ins) ok += await one(x);
+        const warn = block.querySelectorAll("input.wr.warn").length;
+        score.textContent = `${ok} / ${ins.length} correctas` + (warn ? ` · en amarillo: casi, revisa las tildes` : "");
+      });
+    }
+    if(ex.type==="dialog"){
+      const d = dlgData(l,ex,ei), K = s => `${l.id}:${ei}:${s}`, bank = block.querySelector(".bank");
+      const placed = {};
+      d.slots.forEach((_,s)=>{ const v = store.get(K(s)); if(v!==null && v!=="" && d.chips[+v]!==undefined && !Object.values(placed).includes(+v)) placed[s] = +v; });
+      let sel = null;
+      const draw = () => {
+        const used = new Set(Object.values(placed));
+        block.querySelectorAll(".slot").forEach(sl=>{ const c = placed[+sl.dataset.s];
+          sl.textContent = c===undefined ? "" : d.chips[c]; sl.classList.toggle("filled", c!==undefined); sl.draggable = c!==undefined; });
+        block.querySelectorAll(".chipd").forEach(b=>{ b.classList.toggle("used", used.has(+b.dataset.c)); b.classList.toggle("sel", sel===+b.dataset.c); });
+      };
+      const save = s => store.set(K(s), placed[s]===undefined ? "" : String(placed[s]));
+      const clearMarks = () => { block.querySelectorAll(".slot").forEach(x=>x.classList.remove("ok","bad")); score.textContent = ""; };
+      const put = (s, c) => {
+        Object.keys(placed).forEach(k=>{ if(placed[k]===c && +k!==s){ delete placed[k]; save(+k); } });
+        placed[s] = c; save(s); sel = null; clearMarks(); draw();
+      };
+      const take = s => { delete placed[s]; save(s); clearMarks(); draw(); };
+      block.addEventListener("click", e=>{
+        const ch = e.target.closest(".chipd"), sl = e.target.closest(".slot");
+        if(ch){ sel = sel===+ch.dataset.c ? null : +ch.dataset.c; draw(); }
+        else if(sl){ const s = +sl.dataset.s; if(sel!==null) put(s, sel); else if(placed[s]!==undefined) take(s); }
+      });
+      block.addEventListener("keydown", e=>{ if((e.key==="Enter"||e.key===" ") && e.target.matches(".slot")){ e.preventDefault(); e.target.click(); } });
+      block.addEventListener("dragstart", e=>{
+        const ch = e.target.closest(".chipd"), sl = e.target.closest(".slot");
+        const c = ch ? +ch.dataset.c : sl && placed[+sl.dataset.s]!==undefined ? placed[+sl.dataset.s] : null;
+        if(c===null) return;
+        e.dataTransfer.setData("text/x-chip", String(c)); e.dataTransfer.setData("text/plain", d.chips[c]); e.dataTransfer.effectAllowed = "move";
+      });
+      const zone = e => e.target.closest && (e.target.closest(".slot") || e.target.closest(".bank"));
+      block.addEventListener("dragover", e=>{ const z = zone(e); if(!z) return; e.preventDefault(); block.querySelectorAll(".over").forEach(x=>x!==z&&x.classList.remove("over")); z.classList.add("over"); });
+      block.addEventListener("dragleave", e=>{ const z = zone(e); if(z && !z.contains(e.relatedTarget)) z.classList.remove("over"); });
+      block.addEventListener("drop", e=>{
+        const z = zone(e); if(!z) return; e.preventDefault(); z.classList.remove("over");
+        const raw = e.dataTransfer.getData("text/x-chip"); if(raw==="") return; const c = +raw;
+        if(z.classList.contains("slot")) put(+z.dataset.s, c);
+        else { const k = Object.keys(placed).find(k=>placed[k]===c); if(k!==undefined) take(+k); }
+      });
+      block.querySelector('[data-act="check"]').addEventListener("click", ()=>{
+        let ok = 0;
+        block.querySelectorAll(".slot").forEach(sl=>{ const s = +sl.dataset.s, c = placed[s]; sl.classList.remove("ok","bad");
+          if(c===undefined) return; const r = d.slots[s].some(a=>norm(a)===norm(d.chips[c])); sl.classList.add(r?"ok":"bad"); ok += r; });
+        score.textContent = `${ok} / ${d.slots.length} correctas`;
+      });
+      block.querySelector('[data-act="reset"]').addEventListener("click", ()=>{ Object.keys(placed).forEach(k=>{ delete placed[k]; save(+k); }); sel = null; clearMarks(); draw(); });
+      draw();
     }
     if(ex.type==="table3"){
       block.addEventListener("input", e=>{ if(e.target.dataset.key) store.set(e.target.dataset.key, e.target.value); });
@@ -884,6 +2014,7 @@ function route(){
     if(d.kind==="pack"){ v.innerHTML = renderLesson(d); bindLesson(d); renderNav(d.id); }
     else { const r = renderDeber(d); v.innerHTML = r.html; bindDeber(d, r.gaps); renderNav(d.id); }
   }
+  else if(h==="profe"){ v.innerHTML = renderProfe(); renderNav("profe"); bindProfe(); }
   else if(h==="glosario"){
     gOpen = null; v.innerHTML = renderGlossary(); renderNav("glosario"); fillGlossary(); bindGlossaryAdd();
     $("#gq").addEventListener("input", e=>{ gQuery = e.target.value; fillGlossary(); });
@@ -947,6 +2078,7 @@ function route(){
 store.onRemote(keys => {
   const act = document.activeElement;
   keys.forEach(k => {
+    if(k.startsWith("abierto:")){ drafts.refresh(); return; }
     if(k==="notas"){ if(window.__nbReload) window.__nbReload(); return; }
     if(k==="glosario:words"){
       if(!$("#glist") || $("#glist").contains(act)) return;
@@ -962,6 +2094,48 @@ store.onRemote(keys => {
     });
   });
 });
+/* Borradores: lecciones preparadas de antemano. Van cifradas; el alumno no las ve
+   hasta que el profesor pulsa «Открыть». Ver common/borradores.js */
+/*BORRADORES*/const BORRADORES = {"check":null,"items":[]};/*FIN BORRADORES*/
+const DR_WHO = "Марии";
+function draftBar(l){
+  return l._dr==="open"
+    ? `<div class="drbar open"><span>Открыто для ${DR_WHO}.</span><button class="btn ghost" type="button" data-dr="hide" data-id="${l.id}">Снова скрыть</button></div>`
+    : `<div class="drbar"><span>Черновик: ${DR_WHO.replace(/и$/,"я").replace(/ии$/,"ия")} его не видит.</span><button class="btn" type="button" data-dr="pub" data-id="${l.id}">Открыть для ${DR_WHO}</button></div>`;
+}
+function renderProfe(){
+  const t = drafts.isTeacher(), list = [...LESSONS, ...DEBERES].filter(x=>x._isDraft);
+  return `<div class="wrap profe"><div class="eyebrow">Режим преподавателя</div><h1 style="font-size:clamp(28px,5vw,40px);margin:10px 0">${t?"Режим преподавателя включён":"Вход для преподавателя"}</h1>
+    ${t ? `<p class="lead">В этом браузере видны черновики (с пометкой «черновик» в меню). Чтобы ученик увидел урок, открой его и нажми «Открыть для ${DR_WHO}».</p>
+      ${list.length ? `<ul>${list.map(x=>`<li><a href="#${x.id}">${x.title}</a> · ${x._dr==="open"?"открыт":"скрыт"}</li>`).join("")}</ul>` : `<p>Черновиков пока нет.</p>`}
+      <p><button class="btn ghost" type="button" id="pf-out">Выйти из режима преподавателя</button></p>`
+    : `<p class="lead">Введи пароль преподавателя. Он запомнится только в этом браузере.</p>
+      <form id="pf-form" autocomplete="off"><input id="pf-pw" type="password" aria-label="Пароль" placeholder="Пароль"><button class="btn" type="submit">Войти</button></form><p class="score" id="pf-msg" aria-live="polite"></p>`}
+  </div>`;
+}
+function bindProfe(){
+  const f = document.getElementById("pf-form");
+  if(f) f.addEventListener("submit", async e=>{
+    e.preventDefault(); const m = $("#pf-msg"); m.textContent = "Проверяю…";
+    const ok = await drafts.login($("#pf-pw").value.trim());
+    if(!ok) m.textContent = "Пароль не подошёл.";
+  });
+  const o = document.getElementById("pf-out");
+  if(o) o.addEventListener("click", ()=>drafts.logout());
+}
+document.addEventListener("click", async e=>{
+  const b = e.target.closest("[data-dr]"); if(!b) return;
+  b.disabled = true;
+  if(b.dataset.dr==="pub") await drafts.publish(b.dataset.id); else await drafts.hide(b.dataset.id);
+});
+const drafts = setupDrafts({ student:"maria", store, data:BORRADORES, onChange:(list, teacher)=>{
+  [LESSONS, DEBERES].forEach(arr=>{ for(let i=arr.length-1; i>=0; i--) if(arr[i]._isDraft) arr.splice(i,1); });
+  list.forEach(({kind, obj, opened})=>{ obj._isDraft = true; obj._dr = teacher ? (opened ? "open" : "hidden") : null; (kind==="deber" ? DEBERES : LESSONS).push(obj); });
+  const h = location.hash.slice(1) || "inicio", y = window.scrollY;
+  if(h==="glosario"){ renderNav(h); if($("#glist")) fillGlossary(); return; }
+  route(); if(list.some(x=>x.id===h)) window.scrollTo(0, y);
+}});
+drafts.refresh();
 window.addEventListener("hashchange", route);
 route();
 </script>

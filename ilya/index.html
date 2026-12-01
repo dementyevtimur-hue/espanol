@@ -200,6 +200,32 @@ details.txt{margin:0 0 14px}
 details.txt summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px;padding:6px 0}
 details.txt .reading{margin-top:8px}
 
+/* Variante verde (Aula, unidades con portada verde) */
+.ex-block.aula.verde{--au-red:#3B8C86;--au-bg:#FFFFFF;--au-line:#E3E3E3;border:1px solid #E4E4E4}
+.ex-block.aula.verde .band{clip-path:none;font-weight:300}
+.ex-block.aula.verde .ah{border-bottom-color:#9a9a9a}
+.ex-block.aula.verde .pill{display:inline;background:none;color:var(--au-ink);min-width:0;height:auto;font-size:18px;font-weight:700}
+.ex-block.aula.verde .pill::after{content:"."}
+.ex-block.aula.verde .let{color:#3E86B8}
+.ex-block.aula.verde .gap.wr{border:1px solid #c9c9c9;border-radius:2px;background:#fff;color:#2b2b2b;padding:4px 8px}
+.ex-block.aula.verde .gap.wr.ok{border-color:#2e7d32;background:#E8F5E9;box-shadow:inset 0 -3px 0 #2e7d32}
+.ex-block.aula.verde .gap.wr.bad{border-color:#c62828;background:#FDECEA;box-shadow:inset 0 -3px 0 #c62828}
+.ex-block.aula.verde .gap.wr.warn{border-color:#b07800;background:#FFF6DA;box-shadow:inset 0 -3px 0 #b07800}
+.ex-block.aula.verde .items.wr>li{line-height:2.3}
+.ex-block.aula.verde .wbank span{background:#FBE3A6;border-color:#EBCB7E;box-shadow:none}
+.ex-block.aula.verde b.vb{font-weight:800}
+.ex-block.aula.ptab .items>li{border:0!important;padding:0!important}
+.ex-block.aula.ptab .items>li::before{content:none!important}
+.ex-block.aula.ptab table{border-collapse:separate;border-spacing:2px;background:#fff;font-size:14.5px;line-height:1.3;table-layout:fixed;width:100%;min-width:760px}
+.ex-block.aula.ptab .tscroll{border:0;border-radius:0;background:transparent}
+.ex-block.aula.ptab th,.ex-block.aula.ptab td{background:#FBE3A6;padding:5px 6px;text-align:left;font-weight:400;border:0;vertical-align:middle}
+.ex-block.aula.ptab tr>:first-child{width:118px;font-size:13px}
+.ex-block.aula.ptab thead th{font-family:"Fira Sans Condensed","Fira Sans",var(--f-body);font-weight:700;font-size:13px;text-transform:uppercase}
+.ex-block.aula.ptab thead tr:first-child th{font-weight:700;font-size:12px}
+.ex-block.aula.ptab td:first-child{color:#555}
+.ex-block.aula.ptab .gap.wr{font-size:14px;padding:2px 5px;margin:0;width:100%!important;min-width:0;box-sizing:border-box}
+.ex-block.aula.ptab .items>li{display:block}
+.ex-block.aula.ptab .items>li>div{width:100%}
 /* Aula: Intenciones y acciones interrumpidas */
 .ex-block.aula{--au-red:#D52B26;--au-bg:#EAE5E1;--au-ink:#2B2B2B;--au-line:#C9BFB8;background:var(--au-bg);color:var(--au-ink);border:0;border-radius:4px;font-family:"Fira Sans",var(--f-body);padding:0 clamp(16px,3vw,28px) 22px;overflow:hidden;color-scheme:light}
 .ex-block.aula:not(:has(.band)){padding-top:18px}
@@ -919,9 +945,9 @@ function renderExercise(l,e,ei){
     return `<div class="ex-block mas" data-lesson="${l.id}" data-ex="${ei}">${head}${e.box?`<div class="mbox">${e.context||""}${body}</div>`:`${e.context||""}${body}`}</div>`;
   }
   const head = th==="aula"
-    ? `${e.band?`<div class="band">${e.band}</div>`:""}${e.num?`<h3 class="ah"><span class="pill">${e.num}</span>${e.title}</h3>`:""}<p class="instr">${e.letter?`<b class="let">${e.letter}.</b> `:""}${e.instr}</p>`
+    ? `${e.band?`<div class="band">${e.band}</div>`:""}${e.num||e.title?`<h3 class="ah">${e.num?`<span class="pill">${e.num}</span>`:""}${e.title}</h3>`:""}<p class="instr">${e.letter?`<b class="let">${e.letter}.</b> `:""}${e.instr}</p>`
     : `<h3>${e.title}</h3><p class="instr">${e.instr}</p>`;
-  return `<div class="ex-block ${th}" data-lesson="${l.id}" data-ex="${ei}">${head}${e.context||""}${body}</div>`;
+  return `<div class="ex-block ${th}${e.variant?" "+e.variant:""}" data-lesson="${l.id}" data-ex="${ei}">${head}${e.context||""}${body}</div>`;
 }
 
 const norm = s => s.trim().toLowerCase().replace(/\s+/g," ");
