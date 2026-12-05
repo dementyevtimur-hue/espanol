@@ -1588,7 +1588,7 @@ function dlgLine(parts){
     : `<span style="white-space:nowrap">${p.pre||""}<span class="slot" data-s="${p.s}" tabindex="0" role="button" aria-label="Hueco ${p.s+1}"></span>${p.post||""}</span>`).join("");
 }
 function renderExercise(l,e,ei){
-  const key = (i) => `${l.id}:${ei}:${i}`;
+  const key = (i) => `${l.id}:${e.sk||ei}:${i}`;
   const th = e.theme || "";
   let body = "";
   if(e.type==="gap"){
