@@ -3,7 +3,7 @@
 // y aquí se comprueba además la firma del token de Access.
 // Necesita una base de datos D1 vinculada al proyecto con el nombre DB.
 
-const STUDENTS = ["ilya", "maria"];
+const STUDENTS = ["ilya", "maria", "victoria"];
 const TEAM = "https://clases-espanol-pages.cloudflareaccess.com";
 const MAX_VALUE = 200000;
 
