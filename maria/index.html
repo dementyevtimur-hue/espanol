@@ -1505,7 +1505,7 @@ const debHost = d => { const ls = sorted().filter(l=>l.date<=d.date); return ls.
 const debsOf = l => l.kind==="pack" ? [] : debSorted().filter(d=>{ const h = debHost(d); return h && h.id===l.id; }).reverse();
 const navItems = () => [...sorted(), ...debSorted().filter(d=>!debHost(d))].sort((a,b)=>b.date.localeCompare(a.date));
 const MESES_ES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
-const monthName = m => MESES_ES[+m.slice(5,7)-1] + (m.slice(0,4)!==String(new Date().getFullYear()) ? " " + m.slice(0,4) : "");
+const monthName = m => MESES_ES[+m.slice(5,7)-1] + " " + m.slice(0,4);
 function byMonth(list){ const g = []; list.forEach(x=>{ const m = x.date.slice(0,7); let last = g[g.length-1]; if(!last || last.m!==m) g.push(last = {m, items:[]}); last.items.push(x); }); return g; }
 const navOpen = {};   /* meses que el alumno abrió o cerró a mano */
 function renderNav(active){
