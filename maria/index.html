@@ -1664,7 +1664,7 @@ function renderExercise(l,e,ei){
     const inp = () => { const i = s++, v = store.get(key(i))||"", w = (e.w&&e.w[i])||10;
       return `<input class="gap wr" data-key="${key(i)}" data-i="${i}" value="${esc(v)}" style="width:${w+3}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Hueco ${i+1}">`; };
     body = `${e.opts?`<div class="wbank">${e.opts.map(o=>`<span>${o}</span>`).join("")}</div>`:""}<ol class="items wr">${e.lines.map(t=>`<li><div>${t.replace(/___/g, inp)}</div></li>`).join("")}</ol>
-      <div class="bar"><button class="btn" data-act="check">Comprobar</button><span class="score" aria-live="polite"></span></div>`;
+      ${e.noCheck && !drafts.isTeacher() ? `<div class="bar"><span class="score">Tus respuestas se guardan. Las revisaremos juntos en clase.</span></div>` : `<div class="bar"><button class="btn" data-act="check">Comprobar</button><span class="score" aria-live="polite"></span></div>`}`;
   } else if(e.type==="dialog"){
     const d = dlgData(l,e,ei);
     body = `${e.scene?`<p class="dlg-scene">${e.scene.time?`<span class="time">${e.scene.time}</span>`:""}<span>${e.scene.text||""}</span></p>`:""}
@@ -1809,8 +1809,9 @@ function bindLesson(l, sub){
         inp.classList.add("bad"); return 0;
       };
       block.addEventListener("input", e=>{ const t = e.target; if(!t.dataset.key) return; store.set(t.dataset.key, t.value); t.classList.remove("ok","bad","warn"); score.textContent = ""; });
-      block.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.matches("input.wr")){ e.preventDefault(); one(e.target); } });
-      block.querySelector('[data-act="check"]').addEventListener("click", async ()=>{
+      block.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.matches("input.wr")){ e.preventDefault(); if(ex.noCheck && !drafts.isTeacher()) return; one(e.target); } });
+      const cbtn = block.querySelector('[data-act="check"]');
+      if(cbtn) cbtn.addEventListener("click", async ()=>{
         const ins = [...block.querySelectorAll("input.wr")]; let ok = 0;
         for(const x of ins) ok += await one(x);
         const warn = block.querySelectorAll("input.wr.warn").length;
