@@ -1591,6 +1591,10 @@ function renderLesson(l){
     body += `\n<div class="debhead" id="s-${did}"><div class="eyebrow">Deberes${d.date!==l.date ? " · " + fmtDate(d.date) : ""}</div><h2>${d.topic||d.title}</h2>${d.subtitle?`<p class="lead">${d.subtitle}</p>`:""}${d._dr ? draftBar(d) : ""}</div>\n`
       + D.map(x=>sec(x, d.id + "-")).join("\n");
   });
+  if(l._claves && l._claves.length){  /* Respuestas: borradores kind "clave"; sin «Открыть» solo las ve el profesor */
+    toc.push(["respuestas","Respuestas"]);
+    body += "\n" + sec(["respuestas", "Respuestas", l._claves.map(c=>(c._dr ? claveBar(c) : "") + c.html).join("")]);
+  }
   return `<article class="wrap">
     <header class="lhead">
       <div class="eyebrow">${l.kind==="pack" ? `Deberes · ${fmtDate(l.date)}` : `Clase · ${l.date.slice(0,4)}`}</div>
@@ -2150,6 +2154,11 @@ function draftBar(l){
     ? `<div class="drbar open"><span>Открыто для ${DR_WHO}.</span><button class="btn ghost" type="button" data-dr="hide" data-id="${l.id}">Снова скрыть</button></div>`
     : `<div class="drbar"><span>Черновик: ${DR_WHO.replace(/и$/,"я").replace(/ии$/,"ия")} его не видит.</span><button class="btn" type="button" data-dr="pub" data-id="${l.id}">Открыть для ${DR_WHO}</button></div>`;
 }
+function claveBar(c){
+  return c._dr==="open"
+    ? `<div class="drbar open"><span>Ответы открыты для ${DR_WHO}.</span><button class="btn ghost" type="button" data-dr="hide" data-id="${c.id}">Снова скрыть</button></div>`
+    : `<div class="drbar"><span>Ответы видите только вы.</span><button class="btn" type="button" data-dr="pub" data-id="${c.id}">Открыть для ${DR_WHO}</button></div>`;
+}
 function renderProfe(){
   const t = drafts.isTeacher(), list = [...LESSONS, ...DEBERES].filter(x=>x._isDraft);
   return `<div class="wrap profe"><div class="eyebrow">Режим преподавателя</div><h1 style="font-size:clamp(28px,5vw,40px);margin:10px 0">${t?"Режим преподавателя включён":"Вход для преподавателя"}</h1>
@@ -2176,8 +2185,12 @@ document.addEventListener("click", async e=>{
   if(b.dataset.dr==="pub") await drafts.publish(b.dataset.id); else await drafts.hide(b.dataset.id);
 });
 const drafts = setupDrafts({ student:"maria", store, data:BORRADORES, onChange:(list, teacher)=>{
-  [LESSONS, DEBERES].forEach(arr=>{ for(let i=arr.length-1; i>=0; i--) if(arr[i]._isDraft) arr.splice(i,1); });
-  list.forEach(({kind, obj, opened})=>{ obj._isDraft = true; obj._dr = teacher ? (opened ? "open" : "hidden") : null; (kind==="deber" ? DEBERES : LESSONS).push(obj); });
+  [LESSONS, DEBERES].forEach(arr=>{ for(let i=arr.length-1; i>=0; i--) if(arr[i]._isDraft) arr.splice(i,1); arr.forEach(x=>{ delete x._claves; }); });
+  const claves = [];
+  list.forEach(({kind, obj, opened})=>{ obj._isDraft = true; obj._dr = teacher ? (opened ? "open" : "hidden") : null;
+    if(kind==="clave"){ claves.push(obj); return; }
+    (kind==="deber" ? DEBERES : LESSONS).push(obj); });
+  claves.forEach(c=>{ const l = [...LESSONS, ...DEBERES].find(x=>x.id===c.for); if(l) (l._claves = l._claves || []).push(c); });
   const h = location.hash.slice(1) || "inicio", y = window.scrollY;
   if(h==="glosario"){ renderNav(h); if($("#glist")) fillGlossary(); return; }
   route(); if(list.some(x=>x.id===h)) window.scrollTo(0, y);
