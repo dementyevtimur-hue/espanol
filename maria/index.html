@@ -2098,8 +2098,28 @@ let goTo = null;   /* sección a la que saltar después de pintar (enlaces antig
       if(m && MESES.includes(m[2])){ if(seen.has(t)) return; seen.add(t); }
       out.push(l);
     });
-    return out.join("\n").replace(/\n{3,}/g,"\n\n").replace(/^\n+/,"");
+    return newestFirst(out.join("\n")).replace(/\n{3,}/g,"\n\n").replace(/^\n+/,"");
   };
+  /* Días ordenados del más reciente al más antiguo (la fecha no lleva año: un mes
+     posterior al actual se entiende como del año pasado). Lo que no tiene fecha va al final. */
+  function newestFirst(v){
+    const now = new Date(), pre = [], days = [], byDate = {};
+    let cur = null;
+    v.split("\n").forEach(l=>{
+      const t = l.trim(), m = t.match(/^(\d{1,2}) de ([a-záéíóú]+)$/);
+      if(m && MESES.includes(m[2])){
+        if(!byDate[t]){ const mo = MESES.indexOf(m[2]), y = now.getFullYear() - (mo > now.getMonth() ? 1 : 0);
+          byDate[t] = { t, k: y*10000 + mo*100 + (+m[1]), lines: [] }; days.push(byDate[t]); }
+        cur = byDate[t]; return;
+      }
+      (cur ? cur.lines : pre).push(l);
+    });
+    if(!days.length) return v;
+    const body = a => a.join("\n").replace(/^\s*\n/,"").replace(/\s+$/,"");
+    const parts = days.sort((a,b)=>b.k-a.k).map(d=>{ const b = body(d.lines); return b ? d.t + "\n" + b : d.t; });
+    const p = body(pre); if(p) parts.push(p);
+    return parts.join("\n\n");
+  }
   txt.value = clean(store.get("notas") || "");
   store.set("notas", txt.value);
   paint();
@@ -2111,7 +2131,13 @@ let goTo = null;   /* sección a la que saltar después de pintar (enlaces antig
   };
   txt.addEventListener("input", ()=>{ store.set("notas", txt.value); paint(); });
   txt.addEventListener("scroll", ()=>{ hl.scrollTop = txt.scrollTop; });
-  const setOpen = o => { nb.classList.toggle("open", o); tab.setAttribute("aria-expanded", String(o)); if(o) setTimeout(()=>txt.focus(), 200); else tab.focus(); };
+  const caretTop = () => {
+    const v = txt.value, first = v.split("\n")[0].trim();
+    let pos = 0;
+    if(first === today()){ const m = v.slice(first.length).search(/\n\s*\n\d{1,2} de [a-záéíóú]+\s*(\n|$)/); pos = m < 0 ? v.replace(/\s+$/,"").length : first.length + m; }
+    txt.setSelectionRange(pos, pos); txt.scrollTop = 0; hl.scrollTop = 0;
+  };
+  const setOpen = o => { nb.classList.toggle("open", o); tab.setAttribute("aria-expanded", String(o)); if(o) setTimeout(()=>{ txt.focus(); caretTop(); }, 200); else tab.focus(); };
   tab.addEventListener("click", ()=>setOpen(!nb.classList.contains("open")));
   nb.querySelector("#nb-close").addEventListener("click", ()=>setOpen(false));
   document.addEventListener("keydown", e=>{ if(e.key==="Escape" && nb.classList.contains("open")) setOpen(false); });
@@ -2120,9 +2146,10 @@ let goTo = null;   /* sección a la que saltar después de pintar (enlaces antig
     if(!/^insert/.test(e.inputType||"insertText")) return;
     const d = today();
     if(txt.value.split("\n").some(l=>l.trim()===d)) return;
-    const v = txt.value.replace(/\s+$/,"");
-    txt.value = (v ? v+"\n\n" : "") + `${d}\n`;
-    txt.selectionStart = txt.selectionEnd = txt.value.length;
+    const v = txt.value.replace(/^\s+/,"");
+    txt.value = `${d}\n` + (v ? "\n\n" + v : "");
+    txt.selectionStart = txt.selectionEnd = d.length + 1;
+    txt.scrollTop = 0;
   });
 })();
 /* Cambios que llegan del servidor (otro dispositivo): actualizar lo que se ve */
