@@ -1591,9 +1591,10 @@ function renderLesson(l){
     body += `\n<div class="debhead" id="s-${did}"><div class="eyebrow">Deberes${d.date!==l.date ? " · " + fmtDate(d.date) : ""}</div><h2>${d.topic||d.title}</h2>${d.subtitle?`<p class="lead">${d.subtitle}</p>`:""}${d._dr ? draftBar(d) : ""}</div>\n`
       + D.map(x=>sec(x, d.id + "-")).join("\n");
   });
-  if(l._claves && l._claves.length){  /* Respuestas: borradores kind "clave"; sin «Открыть» solo las ve el profesor */
+  const claves = (l._claves||[]).filter(c=>c.html);
+  if(claves.length){  /* Respuestas: borradores kind "clave"; sin «Открыть» solo las ve el profesor */
     toc.push(["respuestas","Respuestas"]);
-    body += "\n" + sec(["respuestas", "Respuestas", l._claves.map(c=>(c._dr ? claveBar(c) : "") + c.html).join("")]);
+    body += "\n" + sec(["respuestas", "Respuestas", claves.map(c=>(c._dr ? claveBar(c) : "") + c.html).join("")]);
   }
   return `<article class="wrap">
     <header class="lhead">
@@ -1668,7 +1669,7 @@ function renderExercise(l,e,ei){
     const inp = () => { const i = s++, v = store.get(key(i))||"", w = (e.w&&e.w[i])||10;
       return `<input class="gap wr" data-key="${key(i)}" data-i="${i}" value="${esc(v)}" style="width:${w+3}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Hueco ${i+1}">`; };
     body = `${e.opts?`<div class="wbank">${e.opts.map(o=>`<span>${o}</span>`).join("")}</div>`:""}<ol class="items wr">${e.lines.map(t=>`<li><div>${t.replace(/___/g, inp)}</div></li>`).join("")}</ol>
-      ${e.noCheck && !drafts.isTeacher() ? `<div class="bar"><span class="score">Tus respuestas se guardan. Las revisaremos juntos en clase.</span></div>` : `<div class="bar"><button class="btn" data-act="check">Comprobar</button><span class="score" aria-live="polite"></span></div>`}`;
+      ${e.noCheck && !(drafts.isTeacher() && chkOf(l,ei,e)) ? `<div class="bar"><span class="score">Tus respuestas se guardan. Las revisaremos juntos en clase.</span></div>` : `<div class="bar"><button class="btn" data-act="check">Comprobar</button><span class="score" aria-live="polite"></span></div>`}`;
   } else if(e.type==="dialog"){
     const d = dlgData(l,e,ei);
     body = `${e.scene?`<p class="dlg-scene">${e.scene.time?`<span class="time">${e.scene.time}</span>`:""}<span>${e.scene.text||""}</span></p>`:""}
@@ -1807,13 +1808,14 @@ function bindLesson(l, sub){
       const one = async inp => {
         const i = +inp.dataset.i, v = inp.value, salt = `${l.id}:${ei}:${i}:`;
         inp.classList.remove("ok","bad","warn"); inp.title = "";
-        if(!v.trim()) return 0;
-        if(ex.h[i].includes(await sha16(salt + wnorm(v)))){ inp.classList.add("ok"); return 1; }
-        if(ex.hp[i].includes(await sha16(salt + "~" + plain(wnorm(v))))){ inp.classList.add("warn"); inp.title = "Casi: revisa las tildes."; return 0; }
+        const c = chkOf(l,ei,ex);
+        if(!v.trim() || !c) return 0;
+        if(c.h[i].includes(await sha16(salt + wnorm(v)))){ inp.classList.add("ok"); return 1; }
+        if(c.hp[i].includes(await sha16(salt + "~" + plain(wnorm(v))))){ inp.classList.add("warn"); inp.title = "Casi: revisa las tildes."; return 0; }
         inp.classList.add("bad"); return 0;
       };
       block.addEventListener("input", e=>{ const t = e.target; if(!t.dataset.key) return; store.set(t.dataset.key, t.value); t.classList.remove("ok","bad","warn"); score.textContent = ""; });
-      block.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.matches("input.wr")){ e.preventDefault(); if(ex.noCheck && !drafts.isTeacher()) return; one(e.target); } });
+      block.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.matches("input.wr")){ e.preventDefault(); if(!block.querySelector('[data-act="check"]')) return; one(e.target); } });
       const cbtn = block.querySelector('[data-act="check"]');
       if(cbtn) cbtn.addEventListener("click", async ()=>{
         const ins = [...block.querySelectorAll("input.wr")]; let ok = 0;
@@ -2180,6 +2182,12 @@ function draftBar(l){
   return l._dr==="open"
     ? `<div class="drbar open"><span>Открыто для ${DR_WHO}.</span><button class="btn ghost" type="button" data-dr="hide" data-id="${l.id}">Снова скрыть</button></div>`
     : `<div class="drbar"><span>Черновик: ${DR_WHO.replace(/и$/,"я").replace(/ии$/,"ия")} его не видит.</span><button class="btn" type="button" data-dr="pub" data-id="${l.id}">Открыть для ${DR_WHO}</button></div>`;
+}
+/* Huellas para comprobar un ejercicio "write": en el propio ejercicio o, si es noCheck, en un borrador "clave" (solo profesor) */
+function chkOf(l, ei, e){
+  if(e.h) return { h: e.h, hp: e.hp };
+  for(const c of (l._claves||[])) if(c.checks && c.checks[ei]) return c.checks[ei];
+  return null;
 }
 function claveBar(c){
   return c._dr==="open"
