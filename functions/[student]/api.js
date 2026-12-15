@@ -43,6 +43,57 @@ async function verifyAccess(req) {
   } catch (e) { return false; }
 }
 
+/* Traducción automática (palabras de Notas sin traducción) con Workers AI.
+   Necesita en el proyecto de Pages un binding de Workers AI llamado AI.
+   Las traducciones hechas se guardan en kv con student = "_tr" y no se piden dos veces. */
+const TR_MODELS = ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"];
+const TR_SYS = "Ты двуязычный словарь испанский → русский для студента, который учит испанский (уровень B2). " +
+  "Тебе дают JSON-массив испанских слов и выражений. Для каждого дай короткий словарный перевод на русский: " +
+  "1–3 варианта через запятую, без пояснений и примеров. Глагол переводи инфинитивом, существительное — в именительном падеже, артикль не переводи. " +
+  "Устойчивое сочетание переводи целиком; если нужно, уточни в скобках, например «вспыхнуть (о пожаре)». " +
+  "Не используй букву «ё», всегда пиши «е». " +
+  "Ответь только JSON-объектом, где ключ — исходная испанская строка точно как в запросе, а значение — перевод.";
+function aiText(r) {
+  if (!r) return "";
+  if (typeof r === "string") return r;
+  if (typeof r.response === "string") return r.response;
+  if (r.response && typeof r.response === "object") return JSON.stringify(r.response);
+  const c = r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content;
+  if (c) return c;
+  if (Array.isArray(r.output)) return r.output.flatMap(o => Array.isArray(o && o.content) ? o.content : []).map(x => (x && x.text) || "").join("");
+  if (r.result) return aiText(r.result);
+  return "";
+}
+const trKey = w => w.toLowerCase().replace(/\s+/g, " ").trim();
+async function translate(env, words) {
+  words = [...new Set(words.filter(w => typeof w === "string").map(w => w.replace(/\s+/g, " ").trim()).filter(w => w && w.length <= 80))].slice(0, 30);
+  const tr = {};
+  if (!words.length) return { tr };
+  const keys = words.map(trKey);
+  const { results } = await env.DB.prepare(`SELECT k, v FROM kv WHERE student = '_tr' AND k IN (${keys.map(() => "?").join(",")})`).bind(...keys).all();
+  const cached = Object.fromEntries((results || []).map(r => [r.k, r.v]));
+  const need = words.filter(w => !cached[trKey(w)]);
+  words.forEach(w => { if (cached[trKey(w)]) tr[w] = cached[trKey(w)]; });
+  if (!need.length) return { tr };
+  if (!env.AI) return { tr, error: "no ai" };
+  for (const model of TR_MODELS) {
+    try {
+      const r = await env.AI.run(model, { messages: [{ role: "system", content: TR_SYS }, { role: "user", content: JSON.stringify(need) }], max_tokens: 2000, temperature: 0.2 });
+      const m = aiText(r).match(/\{[\s\S]*\}/);
+      if (!m) continue;
+      const obj = JSON.parse(m[0]), got = {};
+      Object.keys(obj).forEach(k => { if (typeof obj[k] === "string" && obj[k].trim()) got[trKey(k)] = obj[k].trim().replace(/ё/g, "е").replace(/Ё/g, "Е"); });
+      const fresh = need.filter(w => got[trKey(w)]);
+      if (!fresh.length) continue;
+      const ts = Date.now();
+      await env.DB.batch(fresh.map(w => env.DB.prepare("INSERT INTO kv (student, k, v, ts) VALUES ('_tr', ?, ?, ?) ON CONFLICT (student, k) DO UPDATE SET v = excluded.v, ts = excluded.ts").bind(trKey(w), got[trKey(w)], ts)));
+      fresh.forEach(w => { tr[w] = got[trKey(w)]; });
+      return { tr, model };
+    } catch (e) { /* probar el siguiente modelo */ }
+  }
+  return { tr, error: "ai failed" };
+}
+
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
 });
@@ -64,6 +115,7 @@ export async function onRequest({ request, env, params }) {
   if (request.method === "POST") {
     let data;
     try { data = await request.json(); } catch (e) { return json({ error: "bad json" }, 400); }
+    if (data && Array.isArray(data.traducir)) return json(await translate(env, data.traducir));
     const set = data && typeof data.set === "object" ? data.set : {};
     const keys = Object.keys(set).filter(k => k.length <= 200 && typeof set[k] === "string" && set[k].length <= MAX_VALUE).slice(0, 500);
     const ts = Date.now();
