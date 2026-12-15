@@ -64,6 +64,16 @@ function aiText(r) {
   if (r.result) return aiText(r.result);
   return "";
 }
+/* El modelo puede añadir texto o razonamiento alrededor: se prueba el bloque {...} completo y luego el último. */
+function parseObj(t) {
+  const tries = [];
+  const a = t.indexOf("{"), b = t.lastIndexOf("}");
+  if (a >= 0 && b > a) tries.push(t.slice(a, b + 1));
+  const c = t.lastIndexOf("{", b);
+  if (c > a && b > c) tries.push(t.slice(c, b + 1));
+  for (const x of tries) { try { const o = JSON.parse(x); if (o && typeof o === "object" && !Array.isArray(o)) return o; } catch (e) {} }
+  return null;
+}
 const trKey = w => w.toLowerCase().replace(/\s+/g, " ").trim();
 async function translate(env, words) {
   words = [...new Set(words.filter(w => typeof w === "string").map(w => w.replace(/\s+/g, " ").trim()).filter(w => w && w.length <= 80))].slice(0, 30);
@@ -79,9 +89,8 @@ async function translate(env, words) {
   for (const model of TR_MODELS) {
     try {
       const r = await env.AI.run(model, { messages: [{ role: "system", content: TR_SYS }, { role: "user", content: JSON.stringify(need) }], max_tokens: 2000, temperature: 0.2 });
-      const m = aiText(r).match(/\{[\s\S]*\}/);
-      if (!m) continue;
-      const obj = JSON.parse(m[0]), got = {};
+      const obj = parseObj(aiText(r)), got = {};
+      if (!obj) continue;
       Object.keys(obj).forEach(k => { if (typeof obj[k] === "string" && obj[k].trim()) got[trKey(k)] = obj[k].trim().replace(/ё/g, "е").replace(/Ё/g, "Е"); });
       const fresh = need.filter(w => got[trKey(w)]);
       if (!fresh.length) continue;
