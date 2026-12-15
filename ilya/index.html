@@ -534,6 +534,7 @@ details.home-mes > .cards{margin-top:12px}
 .gday{border-left:5px solid var(--gl)}
 .gday summary::before{color:var(--gl)}
 .gday summary em{color:var(--gl);font-weight:600}
+.trw{color:var(--muted)}
 .gsrc{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-family:var(--f-mono);background:var(--gl-soft);color:var(--gl-dk);vertical-align:middle;font-weight:500}
 </style>
 </head>
@@ -1537,18 +1538,40 @@ function notasWords(){
     if(sp && cyr.test(es) && !lat.test(es) && !cyr.test(ru)){ [es, ru] = [ru, es]; }   // «перевод – palabra»
     es = es.replace(/[.,;:]+$/,"").trim(); ru = ru.trim();
     if(!es || cyr.test(es) || !lat.test(es) || es.split(/\s+/).length > 8) return;
-    out.push({term: esc(es), ru: esc(ru), day, notas: true});
+    out.push({term: esc(es), ru: esc(ru), day, notas: true, raw: es});
   });
   return out;
 }
+/* Palabras de Notas sin traducción: la pide al servidor (IA de Cloudflare) y la guarda en glosario:tr,
+   así se traduce una sola vez y se ve en todos los dispositivos. Lo escrito después del guion en Notas manda. */
+const loadTR = () => { try{ return JSON.parse(store.get("glosario:tr")||"{}"); }catch(e){ return {}; } };
+let trBusy = false, trWait = null;
+const trTried = new Set();
+function askTranslations(words){
+  const need = [...new Set(words)].filter(w=>!trTried.has(w)).slice(0, 30);
+  if(!need.length || trBusy) return;
+  trBusy = true; need.forEach(w=>trTried.add(w));
+  fetch("/" + location.pathname.split("/")[1] + "/api", { method:"POST", credentials:"same-origin", redirect:"manual", cache:"no-store",
+    headers:{ "content-type":"application/json" }, body: JSON.stringify({ traducir: need }) })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      const got = (d && d.tr) || {}, cur = loadTR();
+      let n = 0;
+      need.forEach(w => { if(got[w]){ cur[w] = got[w]; n++; } });
+      if(n) store.set("glosario:tr", JSON.stringify(cur));
+    })
+    .catch(()=>{})
+    .finally(()=>{ trBusy = false; trWait = null; refreshGlossary(); });
+}
 function glossaryGroups(){
-  const list = sorted(), host = {};
+  const list = sorted(), host = {}, tr = loadTR(), missing = [];
   notasWords().forEach(w=>{
+    if(!w.ru){ if(tr[w.raw]) w.ru = esc(tr[w.raw]); else if(!trTried.has(w.raw)){ missing.push(w.raw); w.wait = true; } }
     const l = (w.day && list.find(x=>x.date<=w.day)) || (w.day ? list[list.length-1] : list[0]);
     if(l) (host[l.id] = host[l.id] || []).push(w);
   });
   const mine = loadGW();
-  return list.map(l=>{
+  const groups = list.map(l=>{
     const seen = new Set(), words = [];
     [...(l.vocab||[]), ...(l.myWords||[]), ...harvestWords(l),
      ...debsOf(l).flatMap(d=>[...(d.vocab||[]), ...harvestWords(d)]),
@@ -1558,6 +1581,8 @@ function glossaryGroups(){
     });
     return { l, words };
   });
+  if(missing.length && !trBusy){ clearTimeout(trWait); trWait = setTimeout(()=>askTranslations(missing), 400); }
+  return groups;
 }
 function refreshGlossary(){
   if(!$("#glist")) return;
@@ -1583,7 +1608,7 @@ function fillGlossary(){
     <div class="tscroll"><table><thead><tr><th>Español</th><th>Русский</th><th>Ejemplo</th></tr></thead><tbody>${
       words.map(v=>v.mine
         ? `<tr><td class="term">${esc(v.term)}<span class="mine">mía</span></td><td>${esc(v.ru||"")}</td><td class="ex">${esc(v.ex||"")}<button class="gdel" data-id="${v.id}" aria-label="Borrar ${esc(v.term)}" title="Borrar">×</button></td></tr>`
-        : `<tr><td class="term">${v.term} ${v.r && v.r!=="all" ? badge(v.r, v.label) : ""}${v.notas?`<span class="gsrc" title="Apuntada en Notas">notas</span>`:""}${v.alt?`<span class="alt">${v.alt}</span>`:""}</td><td>${v.ru||""}</td><td class="ex">${v.ex||""}</td></tr>`).join("")
+        : `<tr><td class="term">${v.term} ${v.r && v.r!=="all" ? badge(v.r, v.label) : ""}${v.notas?`<span class="gsrc" title="Apuntada en Notas">notas</span>`:""}${v.alt?`<span class="alt">${v.alt}</span>`:""}</td><td>${v.ru || (v.wait ? `<span class="trw" title="Traduciendo…">…</span>` : "")}</td><td class="ex">${v.ex||""}</td></tr>`).join("")
     }</tbody></table><p class="glink"><a href="#${l.id}">Ir a la clase del ${l.title}</a></p></div></details>`).join("")
     : `<p class="empty">${total ? "No hay palabras que coincidan." : "Todavía no hay palabras. Aparecerán aquí con cada clase."}</p>`;
   document.querySelectorAll(".fbtn").forEach(b=>b.setAttribute("aria-pressed", b.dataset.f===gFilter));
@@ -1697,6 +1722,7 @@ store.onRemote(keys => {
   keys.forEach(k => {
     if(k.startsWith("abierto:")){ drafts.refresh(); return; }
     if(k==="notas"){ if(window.__nbReload) window.__nbReload(); refreshGlossary(); return; }
+    if(k==="glosario:tr"){ refreshGlossary(); return; }
     if(k==="glosario:words"){
       if(!$("#glist") || $("#glist").contains(act)) return;
       refreshGlossary();
