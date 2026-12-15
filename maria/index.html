@@ -528,7 +528,7 @@ details.home-mes > .cards{margin-top:12px}
 .nav a.glnav:hover,.nav a.glnav[aria-current="page"]{background:var(--gl-dk);color:#fff}
 .glhead{background:var(--gl);color:#fff;border-radius:16px;padding:22px 26px 20px;margin:0 0 6px}
 .glhead .eyebrow{color:#fff;opacity:.85}
-.glhead h1{color:#fff;margin:6px 0 8px!important}
+.glhead h1{color:#fff;margin:0!important}
 .glhead .lead{color:#fff;opacity:.95;margin:0;max-width:none}
 .glhead .lead b{font-weight:700}
 .gday{border-left:5px solid var(--gl)}
@@ -546,7 +546,7 @@ details.home-mes > .cards{margin-top:12px}
     <div id="nav-lessons"></div>
     <div class="navlabel">Herramientas</div>
     <ul class="nav">
-      <li><a href="#glosario" data-route="glosario" class="glnav"><span class="n">Aa</span><span>Glosario<span class="nt">Todas las palabras</span></span></a></li>
+      <li><a href="#glosario" data-route="glosario" class="glnav"><span class="n">Aa</span><span>Glosario</span></a></li>
     </ul>
   </aside>
   <main id="view" tabindex="-1"></main>
@@ -2026,9 +2026,7 @@ function bindGlossaryAdd(){
 function renderGlossary(){
   return `<div class="wrap">
     <header class="glhead">
-      <div class="eyebrow">Todas las palabras</div>
       <h1 style="font-size:clamp(30px,5vw,44px)">Glosario</h1>
-      <p class="lead">El vocabulario de cada clase, por fechas. Aquí llegan solas las palabras resaltadas en las clases y las que se apuntan en <b>Notas</b> en español (la traducción, después de un guion: <i>el despilfarro – расточительство</i>).</p>
     </header>
     ${LESSONS.length ? `<form class="addw" id="addw" autocomplete="off">
       <h2>Añadir una palabra</h2>
