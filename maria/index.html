@@ -520,6 +520,21 @@ details.home-mes > .cards{margin-top:12px}
 .debhead h2{font-size:clamp(24px,4vw,32px);margin:8px 0 6px}
 .debhead .lead{margin:0}
 @media (max-width: 860px){ details.mes > .nav{margin-bottom:4px} }
+/* Glosario bien visible: color propio (naranja) en el menú, en la cabecera y en los días */
+:root{--gl:#C4541C;--gl-dk:#A3420F;--gl-soft:rgba(196,84,28,.13)}
+.nav a.glnav{background:var(--gl);color:#fff;font-weight:600;padding:12px;border-radius:10px;box-shadow:0 3px 10px rgba(196,84,28,.32)}
+.nav a.glnav .n{color:#fff;opacity:.9}
+.nav a.glnav .nt{font-weight:400;opacity:.9}
+.nav a.glnav:hover,.nav a.glnav[aria-current="page"]{background:var(--gl-dk);color:#fff}
+.glhead{background:var(--gl);color:#fff;border-radius:16px;padding:22px 26px 20px;margin:0 0 6px}
+.glhead .eyebrow{color:#fff;opacity:.85}
+.glhead h1{color:#fff;margin:6px 0 8px!important}
+.glhead .lead{color:#fff;opacity:.95;margin:0;max-width:none}
+.glhead .lead b{font-weight:700}
+.gday{border-left:5px solid var(--gl)}
+.gday summary::before{color:var(--gl)}
+.gday summary em{color:var(--gl);font-weight:600}
+.gsrc{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-family:var(--f-mono);background:var(--gl-soft);color:var(--gl-dk);vertical-align:middle;font-weight:500}
 </style>
 </head>
 <body>
@@ -530,7 +545,7 @@ details.home-mes > .cards{margin-top:12px}
     <div id="nav-lessons"></div>
     <div class="navlabel">Herramientas</div>
     <ul class="nav">
-      <li><a href="#glosario" data-route="glosario"><span class="n">Aa</span><span>Glosario</span></a></li>
+      <li><a href="#glosario" data-route="glosario" class="glnav"><span class="n">Aa</span><span>Glosario<span class="nt">Todas las palabras</span></span></a></li>
     </ul>
   </aside>
   <main id="view" tabindex="-1"></main>
@@ -2009,9 +2024,11 @@ function bindGlossaryAdd(){
 }
 function renderGlossary(){
   return `<div class="wrap">
-    <div class="eyebrow">Herramienta</div>
-    <h1 style="font-size:clamp(30px,5vw,44px);margin:10px 0">Glosario</h1>
-    <p class="lead">El vocabulario de cada clase, ordenado por fechas.</p>
+    <header class="glhead">
+      <div class="eyebrow">Todas las palabras</div>
+      <h1 style="font-size:clamp(30px,5vw,44px)">Glosario</h1>
+      <p class="lead">El vocabulario de cada clase, por fechas. Aquí llegan solas las palabras resaltadas en las clases y las que se apuntan en <b>Notas</b> en español (la traducción, después de un guion: <i>el despilfarro – расточительство</i>).</p>
+    </header>
     ${LESSONS.length ? `<form class="addw" id="addw" autocomplete="off">
       <h2>Añadir una palabra</h2>
       <div class="row">
@@ -2030,6 +2047,74 @@ function renderGlossary(){
     </div>
     <div id="glist"></div></div>`;
 }
+/* Palabras que llegan solas al glosario.
+   De las clases: lo resaltado con traducción (.lx en los textos, tarjetas de léxico .fcwrap.lexico,
+   tablas .lexone, cualquier elemento con data-gl="traducción").
+   De Notas: cada línea en español va a la clase de esa fecha (o la anterior más cercana); lo que va
+   después de « - », «–», «—» o «=» es la traducción. Las líneas en ruso son notas y no pasan. */
+const glCache = new WeakMap();
+const glTxt = el => el ? el.textContent.replace(/\s+/g," ").trim() : "";
+function harvestWords(l){
+  if(glCache.has(l)) return glCache.get(l);
+  const html = [...(l.sections||[]).map(s=>s.html||""), ...(l.readings||[]).map(r=>r.html||""),
+    (l.reading && l.reading.html) || "", ...(l.exercises||[]).map(e=>e.context||"")].join("\n");
+  const out = [];
+  if(/\blx\b|lexone|lexico|data-gl=/.test(html)){
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    doc.querySelectorAll(".lx").forEach(x=>out.push([glTxt(x.querySelector(".lx-es")), glTxt(x.querySelector(".lx-ru"))]));
+    doc.querySelectorAll(".fcwrap.lexico .fc").forEach(x=>out.push([glTxt(x.querySelector(".fc-es .fc-t")), glTxt(x.querySelector(".fc-ru .fc-t"))]));
+    doc.querySelectorAll(".lexone tr").forEach(tr=>{ const td = tr.querySelectorAll("td"); if(td.length>1) out.push([glTxt(td[0]), glTxt(td[1])]); });
+    doc.querySelectorAll("[data-gl]").forEach(x=>out.push([glTxt(x), x.dataset.gl]));
+  }
+  const res = out.filter(([t])=>t).map(([t,r])=>({term: esc(t), ru: esc(r||"")}));
+  glCache.set(l, res);
+  return res;
+}
+function notasWords(){
+  const MES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  const cyr = /[а-яА-Я]/, lat = /[a-zA-ZñÑáéíóúÁÉÍÓÚüÜ]/, now = new Date(), out = [];
+  let day = null;
+  (store.get("notas")||"").split("\n").forEach(raw=>{
+    const t = raw.trim(); if(!t) return;
+    const m = t.match(/^(\d{1,2}) de ([a-záéíóú]+)$/);
+    if(m && MES.includes(m[2])){ const mo = MES.indexOf(m[2]), y = now.getFullYear() - (mo > now.getMonth() ? 1 : 0);
+      day = `${y}-${String(mo+1).padStart(2,"0")}-${String(+m[1]).padStart(2,"0")}`; return; }
+    const line = t.replace(/^(?:[-–—•*·]+|\d+[.)])\s*/, "");
+    const sp = line.match(/^(.+?)(?:\s+-\s+|\s*[–—=]\s*)(.+)$/);
+    let es = sp ? sp[1] : line, ru = sp ? sp[2] : "";
+    if(sp && cyr.test(es) && !lat.test(es) && !cyr.test(ru)){ [es, ru] = [ru, es]; }   // «перевод – palabra»
+    es = es.replace(/[.,;:]+$/,"").trim(); ru = ru.trim();
+    if(!es || cyr.test(es) || !lat.test(es) || es.split(/\s+/).length > 8) return;
+    out.push({term: esc(es), ru: esc(ru), day, notas: true});
+  });
+  return out;
+}
+function glossaryGroups(){
+  const list = sorted(), host = {};
+  notasWords().forEach(w=>{
+    const l = (w.day && list.find(x=>x.date<=w.day)) || (w.day ? list[list.length-1] : list[0]);
+    if(l) (host[l.id] = host[l.id] || []).push(w);
+  });
+  const mine = loadGW();
+  return list.map(l=>{
+    const seen = new Set(), words = [];
+    [...(l.vocab||[]), ...(l.myWords||[]), ...harvestWords(l),
+     ...debsOf(l).flatMap(d=>[...(d.vocab||[]), ...harvestWords(d)]),
+     ...(host[l.id]||[]), ...mine.filter(w=>w.l===l.id).map(w=>({...w, mine:true}))].forEach(v=>{
+      const k = plain(String(v.term).replace(/<[^>]+>/g,""));
+      if(!k || seen.has(k)) return; seen.add(k); words.push(v);
+    });
+    return { l, words };
+  });
+}
+function refreshGlossary(){
+  if(!$("#glist")) return;
+  const open = [...document.querySelectorAll("#glist details[open] .glink a")].map(a=>a.getAttribute("href").slice(1));
+  fillGlossary();
+  document.querySelectorAll("#glist details").forEach(d=>{ const a = d.querySelector(".glink a"); if(a && open.includes(a.getAttribute("href").slice(1))) d.open = true; });
+}
+let glT = null;
+document.addEventListener("input", e=>{ if(e.target && e.target.id==="nb-txt" && $("#glist")){ clearTimeout(glT); glT = setTimeout(refreshGlossary, 700); } });
 function fillGlossary(){
   const q = plain(gQuery);
   const keep = v => {
@@ -2038,15 +2123,15 @@ function fillGlossary(){
     if(q && !plain(v.term+" "+v.ru+" "+(v.alt||"")+" "+(v.ex||"")).replace(/<[^>]+>/g,"").includes(q)) return false;
     return true;
   };
-  const mine = loadGW();
-  const groups = sorted().map(l=>({ l, words: [...(l.vocab||[]), ...(l.myWords||[]), ...mine.filter(w=>w.l===l.id).map(w=>({...w, mine:true}))].filter(keep) })).filter(g=>g.words.length);
-  const total = LESSONS.reduce((n,l)=>n+(l.vocab||[]).length,0) + mine.length;
+  const all = glossaryGroups();
+  const total = all.reduce((n,g)=>n+g.words.length,0);
+  const groups = all.map(g=>({ l: g.l, words: g.words.filter(keep) })).filter(g=>g.words.length);
   $("#glist").innerHTML = groups.length ? groups.map(({l,words})=>`
     <details class="gday" ${q||gOpen===l.id?"open":""}><summary><b>${l.title}</b>${l.topic?`<span>${l.topic}</span>`:""}<em>${words.length} palabras</em></summary>
     <div class="tscroll"><table><thead><tr><th>Español</th><th>Русский</th><th>Ejemplo</th></tr></thead><tbody>${
       words.map(v=>v.mine
         ? `<tr><td class="term">${esc(v.term)}<span class="mine">mía</span></td><td>${esc(v.ru||"")}</td><td class="ex">${esc(v.ex||"")}<button class="gdel" data-id="${v.id}" aria-label="Borrar ${esc(v.term)}" title="Borrar">×</button></td></tr>`
-        : `<tr><td class="term">${v.term} ${v.r && v.r!=="all" ? badge(v.r, v.label) : ""}${v.alt?`<span class="alt">${v.alt}</span>`:""}</td><td>${v.ru}</td><td class="ex">${v.ex||""}</td></tr>`).join("")
+        : `<tr><td class="term">${v.term} ${v.r && v.r!=="all" ? badge(v.r, v.label) : ""}${v.notas?`<span class="gsrc" title="Apuntada en Notas">notas</span>`:""}${v.alt?`<span class="alt">${v.alt}</span>`:""}</td><td>${v.ru||""}</td><td class="ex">${v.ex||""}</td></tr>`).join("")
     }</tbody></table><p class="glink"><a href="#${l.id}">Ir a la clase del ${l.title}</a></p></div></details>`).join("")
     : `<p class="empty">${total ? "No hay palabras que coincidan." : "Todavía no hay palabras. Aparecerán aquí con cada clase."}</p>`;
   document.querySelectorAll(".fbtn").forEach(b=>b.setAttribute("aria-pressed", b.dataset.f===gFilter));
@@ -2159,12 +2244,10 @@ store.onRemote(keys => {
   const act = document.activeElement;
   keys.forEach(k => {
     if(k.startsWith("abierto:")){ drafts.refresh(); return; }
-    if(k==="notas"){ if(window.__nbReload) window.__nbReload(); return; }
+    if(k==="notas"){ if(window.__nbReload) window.__nbReload(); refreshGlossary(); return; }
     if(k==="glosario:words"){
       if(!$("#glist") || $("#glist").contains(act)) return;
-      const open = [...document.querySelectorAll("#glist details[open] .glink a")].map(a=>a.getAttribute("href").slice(1));
-      fillGlossary();
-      document.querySelectorAll("#glist details").forEach(d=>{ const a = d.querySelector(".glink a"); if(a && open.includes(a.getAttribute("href").slice(1))) d.open = true; });
+      refreshGlossary();
       return;
     }
     if(/:words$/.test(k)){ if(window.__mwReload) window.__mwReload(k); return; }
