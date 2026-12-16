@@ -1540,9 +1540,11 @@ function notasWords(){
   });
   return out;
 }
-/* Palabras de Notas sin traducción: la pide al servidor (IA de Cloudflare) y la guarda en glosario:tr,
-   así se traduce una sola vez y se ve en todos los dispositivos. Lo escrito después del guion en Notas manda. */
-const loadTR = () => { try{ return JSON.parse(store.get("glosario:tr")||"{}"); }catch(e){ return {}; } };
+/* Palabras de Notas: el servidor (IA de Cloudflare) da la traducción que falte y el artículo de los sustantivos
+   ({es, ru}); se guarda en glosario:tr2, así se pide una sola vez y se ve en todos los dispositivos.
+   Lo escrito después del guion en Notas manda sobre la traducción. */
+const loadTR = () => { try{ return JSON.parse(store.get("glosario:tr2")||"{}"); }catch(e){ return {}; } };
+const hasArt = s => /^(el|la|los|las|lo|un|una|unos|unas)\s/i.test(s);
 let trBusy = false, trWait = null;
 const trTried = new Set();
 function askTranslations(words){
@@ -1555,8 +1557,8 @@ function askTranslations(words){
     .then(d => {
       const got = (d && d.tr) || {}, cur = loadTR();
       let n = 0;
-      need.forEach(w => { if(got[w]){ cur[w] = got[w]; n++; } });
-      if(n) store.set("glosario:tr", JSON.stringify(cur));
+      need.forEach(w => { const g = got[w]; if(g && (g.ru || typeof g==="string")){ cur[w] = typeof g==="string" ? { es: w, ru: g } : g; n++; } });
+      if(n) store.set("glosario:tr2", JSON.stringify(cur));
     })
     .catch(()=>{})
     .finally(()=>{ trBusy = false; trWait = null; refreshGlossary(); });
@@ -1564,7 +1566,9 @@ function askTranslations(words){
 function glossaryGroups(){
   const list = sorted(), host = {}, tr = loadTR(), missing = [];
   notasWords().forEach(w=>{
-    if(!w.ru){ if(tr[w.raw]) w.ru = esc(tr[w.raw]); else if(!trTried.has(w.raw)){ missing.push(w.raw); w.wait = true; } }
+    const t = tr[w.raw];
+    if(t){ if(!w.ru) w.ru = esc(t.ru||""); if(!hasArt(w.raw) && t.es) w.term = esc(t.es); }
+    else if((!w.ru || !hasArt(w.raw)) && !trTried.has(w.raw)){ missing.push(w.raw); if(!w.ru) w.wait = true; }
     const l = (w.day && list.find(x=>x.date<=w.day)) || (w.day ? list[list.length-1] : list[0]);
     if(l) (host[l.id] = host[l.id] || []).push(w);
   });
@@ -1720,7 +1724,7 @@ store.onRemote(keys => {
   keys.forEach(k => {
     if(k.startsWith("abierto:")){ drafts.refresh(); return; }
     if(k==="notas"){ if(window.__nbReload) window.__nbReload(); refreshGlossary(); return; }
-    if(k==="glosario:tr"){ refreshGlossary(); return; }
+    if(k==="glosario:tr2"){ refreshGlossary(); return; }
     if(k==="glosario:words"){
       if(!$("#glist") || $("#glist").contains(act)) return;
       refreshGlossary();
