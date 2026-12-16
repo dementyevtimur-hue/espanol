@@ -1469,6 +1469,10 @@ function bindGlossaryAdd(){
   });
   $("#glist").addEventListener("click", e=>{
     const b = e.target.closest(".gdel"); if(!b) return;
+    if(b.dataset.hide){   /* palabra de Notas: se quita del glosario, en Notas sigue */
+      const h = loadHidden(); h.push(b.dataset.hide); store.set("glosario:ocultas", JSON.stringify(h));
+      refreshGlossary(); msg.textContent = `Quitada del glosario: ${b.dataset.hide}`; return;
+    }
     const all = loadGW(), w = all.find(x=>x.id===b.dataset.id);
     if(!w) return;
     saveGW(all.filter(x=>x.id!==w.id)); gOpen = w.l; fillGlossary();
@@ -1563,9 +1567,13 @@ function askTranslations(words){
     .catch(()=>{})
     .finally(()=>{ trBusy = false; trWait = null; refreshGlossary(); });
 }
+/* Palabras de Notas quitadas del glosario (botón × del profesor); en Notas siguen. */
+const GL_OCULTAS = ["subenstrajenbajen"];
+const loadHidden = () => { try{ return JSON.parse(store.get("glosario:ocultas")||"[]"); }catch(e){ return []; } };
 function glossaryGroups(){
   const list = sorted(), host = {}, tr = loadTR(), missing = [];
-  notasWords().forEach(w=>{
+  const hidden = new Set([...GL_OCULTAS, ...loadHidden()].map(x=>plain(x)));
+  notasWords().filter(w=>!hidden.has(plain(w.raw))).forEach(w=>{
     const t = tr[w.raw];
     if(t){ if(!w.ru) w.ru = esc(t.ru||""); if(!hasArt(w.raw) && t.es) w.term = esc(t.es); }
     else if((!w.ru || !hasArt(w.raw)) && !trTried.has(w.raw)){ missing.push(w.raw); if(!w.ru) w.wait = true; }
@@ -1610,7 +1618,7 @@ function fillGlossary(){
     <div class="tscroll"><table><thead><tr><th>Español</th><th>Русский</th><th>Ejemplo</th></tr></thead><tbody>${
       words.map(v=>v.mine
         ? `<tr><td class="term">${esc(v.term)}<span class="mine">mía</span></td><td>${esc(v.ru||"")}</td><td class="ex">${esc(v.ex||"")}<button class="gdel" data-id="${v.id}" aria-label="Borrar ${esc(v.term)}" title="Borrar">×</button></td></tr>`
-        : `<tr><td class="term">${v.term} ${v.r && v.r!=="all" ? badge(v.r, v.label) : ""}${v.notas?`<span class="gsrc" title="Apuntada en Notas">notas</span>`:""}${v.alt?`<span class="alt">${v.alt}</span>`:""}</td><td>${v.ru || (v.wait ? `<span class="trw" title="Traduciendo…">…</span>` : "")}</td><td class="ex">${v.ex||""}</td></tr>`).join("")
+        : `<tr><td class="term">${v.term} ${v.r && v.r!=="all" ? badge(v.r, v.label) : ""}${v.notas?`<span class="gsrc" title="Apuntada en Notas">notas</span>`:""}${v.alt?`<span class="alt">${v.alt}</span>`:""}</td><td>${v.ru || (v.wait ? `<span class="trw" title="Traduciendo…">…</span>` : "")}</td><td class="ex">${v.ex||""}${v.notas && drafts.isTeacher() ? `<button class="gdel" data-hide="${esc(v.raw)}" aria-label="Quitar del glosario" title="Quitar del glosario">×</button>` : ""}</td></tr>`).join("")
     }</tbody></table><p class="glink"><a href="#${l.id}">Ir a la clase del ${l.title}</a></p></div></details>`).join("")
     : `<p class="empty">${total ? "No hay palabras que coincidan." : "Todavía no hay palabras. Aparecerán aquí con cada clase."}</p>`;
   document.querySelectorAll(".fbtn").forEach(b=>b.setAttribute("aria-pressed", b.dataset.f===gFilter));
@@ -1724,7 +1732,7 @@ store.onRemote(keys => {
   keys.forEach(k => {
     if(k.startsWith("abierto:")){ drafts.refresh(); return; }
     if(k==="notas"){ if(window.__nbReload) window.__nbReload(); refreshGlossary(); return; }
-    if(k==="glosario:tr2"){ refreshGlossary(); return; }
+    if(k==="glosario:tr2" || k==="glosario:ocultas"){ refreshGlossary(); return; }
     if(k==="glosario:words"){
       if(!$("#glist") || $("#glist").contains(act)) return;
       refreshGlossary();
