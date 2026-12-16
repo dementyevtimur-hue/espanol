@@ -554,6 +554,7 @@ details.home-mes > .cards{margin-top:12px}
 
 <script src="../common/sync.js"></script>
 <script src="../common/borradores.js"></script>
+<script src="../common/pizarra.js"></script>
 <script>
 /* =====================================================================
    LECCIONES
@@ -1645,6 +1646,7 @@ function route(){
   }
   else { v.innerHTML = renderHome(); renderNav("inicio"); }
   window.scrollTo(0,0);
+  if(window.__pzUpdate) window.__pzUpdate();
   if(goTo){ const el = document.getElementById(goTo); goTo = null; if(el) el.scrollIntoView(); }
 }
 let goTo = null;   /* sección a la que saltar después de pintar (enlaces antiguos a deberes) */
@@ -1801,6 +1803,8 @@ const drafts = setupDrafts({ student:"ilya", store, data:BORRADORES, onChange:(l
   if(h==="glosario"){ renderNav(h); if($("#glist")) fillGlossary(); return; }
   route(); if(list.some(x=>x.id===h)) window.scrollTo(0, y);
 }});
+/* Pizarra: una pizarra blanca por clase (common/pizarra.js) */
+initPizarra(store, () => { const h = location.hash.slice(1); return (LESSONS.find(x=>x.id===h) || DEBERES.find(x=>x.id===h && !x.partOf)) ? h : null; });
 drafts.refresh();
 window.addEventListener("hashchange", route);
 route();

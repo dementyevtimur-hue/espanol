@@ -6,6 +6,8 @@
 const STUDENTS = ["ilya", "maria"];
 const TEAM = "https://clases-espanol-pages.cloudflareaccess.com";
 const MAX_VALUE = 200000;
+const MAX_PIZARRA = 1000000;   /* una pizarra llena de trazos ocupa más que unas notas */
+const maxFor = k => k.startsWith("pizarra:") ? MAX_PIZARRA : MAX_VALUE;
 
 let ready = null;
 function setup(db) {
@@ -145,7 +147,7 @@ export async function onRequest({ request, env, params }) {
     try { data = await request.json(); } catch (e) { return json({ error: "bad json" }, 400); }
     if (data && Array.isArray(data.traducir)) return json(await translate(env, data.traducir));
     const set = data && typeof data.set === "object" ? data.set : {};
-    const keys = Object.keys(set).filter(k => k.length <= 200 && typeof set[k] === "string" && set[k].length <= MAX_VALUE).slice(0, 500);
+    const keys = Object.keys(set).filter(k => k.length <= 200 && typeof set[k] === "string" && set[k].length <= maxFor(k)).slice(0, 500);
     const ts = Date.now();
     if (keys.length) await env.DB.batch(keys.map(k =>
       env.DB.prepare("INSERT INTO kv (student, k, v, ts) VALUES (?, ?, ?, ?) ON CONFLICT (student, k) DO UPDATE SET v = excluded.v, ts = excluded.ts")
