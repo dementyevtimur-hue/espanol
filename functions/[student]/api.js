@@ -45,14 +45,19 @@ async function verifyAccess(req) {
 
 /* Traducción automática (palabras de Notas sin traducción) con Workers AI.
    Necesita en el proyecto de Pages un binding de Workers AI llamado AI.
-   Las traducciones hechas se guardan en kv con student = "_tr" y no se piden dos veces. */
+   Las traducciones hechas se guardan en kv con student = "_tr2" ({es, ru}: es lleva artículo si es sustantivo)
+   y no se piden dos veces. */
 const TR_MODELS = ["@cf/openai/gpt-oss-120b", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"];
 const TR_SYS = "Ты двуязычный словарь испанский → русский для студента, который учит испанский (уровень B2). " +
-  "Тебе дают JSON-массив испанских слов и выражений. Для каждого дай короткий словарный перевод на русский: " +
-  "1–3 варианта через запятую, без пояснений и примеров. Глагол переводи инфинитивом, существительное — в именительном падеже, артикль не переводи. " +
+  "Тебе дают JSON-массив испанских слов и выражений. Для каждого верни объект {\"es\": ..., \"ru\": ...}. " +
+  "es — то же испанское слово или выражение. Если это существительное или сочетание, которое начинается с существительного, и артикля нет, " +
+  "добавь определенный артикль: el, la, los или las (sequía → la sequía, reserva de petróleo → la reserva de petróleo). " +
+  "Для существительных женского рода, которые берут el (agua, hambre), пиши «el agua (f.)». " +
+  "Если артикль уже есть или это не существительное (глагол, прилагательное, наречие, фраза), верни строку без изменений. Само слово не меняй. " +
+  "ru — короткий словарный перевод на русский: 1–3 варианта через запятую, без пояснений и примеров. Глагол переводи инфинитивом, существительное — в именительном падеже, артикль не переводи. " +
   "Устойчивое сочетание переводи целиком; если нужно, уточни в скобках, например «вспыхнуть (о пожаре)». " +
   "Не используй букву «ё», всегда пиши «е». " +
-  "Ответь только JSON-объектом, где ключ — исходная испанская строка точно как в запросе, а значение — перевод.";
+  "Ответь только JSON-объектом, где ключ — исходная испанская строка точно как в запросе, а значение — объект {\"es\", \"ru\"}.";
 function aiText(r) {
   if (!r) return "";
   if (typeof r === "string") return r;
@@ -74,16 +79,27 @@ function parseObj(t) {
   for (const x of tries) { try { const o = JSON.parse(x); if (o && typeof o === "object" && !Array.isArray(o)) return o; } catch (e) {} }
   return null;
 }
+const ART = /^(el|la|los|las|lo|un|una|unos|unas)\s+/i;
+const bare = x => x.toLowerCase().replace(/\s*\((?:f|m)\.?\)\s*$/, "").replace(ART, "").replace(/\s+/g, " ").trim();
+/* El modelo solo puede añadir el artículo (y «(f.)»): si cambia la palabra, se queda la original. */
+function fixEs(src, es) {
+  if (typeof es !== "string" || !es.trim()) return src;
+  es = es.trim();
+  if (bare(es) !== bare(src)) return src;
+  return src[0] === src[0].toLowerCase() ? es[0].toLowerCase() + es.slice(1) : es;
+}
+const clean = t => String(t || "").trim().replace(/ё/g, "е").replace(/Ё/g, "Е");
 const trKey = w => w.toLowerCase().replace(/\s+/g, " ").trim();
 async function translate(env, words) {
   words = [...new Set(words.filter(w => typeof w === "string").map(w => w.replace(/\s+/g, " ").trim()).filter(w => w && w.length <= 80))].slice(0, 30);
   const tr = {};
   if (!words.length) return { tr };
   const keys = words.map(trKey);
-  const { results } = await env.DB.prepare(`SELECT k, v FROM kv WHERE student = '_tr' AND k IN (${keys.map(() => "?").join(",")})`).bind(...keys).all();
-  const cached = Object.fromEntries((results || []).map(r => [r.k, r.v]));
+  const { results } = await env.DB.prepare(`SELECT k, v FROM kv WHERE student = '_tr2' AND k IN (${keys.map(() => "?").join(",")})`).bind(...keys).all();
+  const cached = {};
+  (results || []).forEach(r => { try { const o = JSON.parse(r.v); if (o && o.ru) cached[r.k] = o; } catch (e) {} });
   const need = words.filter(w => !cached[trKey(w)]);
-  words.forEach(w => { if (cached[trKey(w)]) tr[w] = cached[trKey(w)]; });
+  words.forEach(w => { const c = cached[trKey(w)]; if (c) tr[w] = { es: fixEs(w, c.es), ru: c.ru }; });
   if (!need.length) return { tr };
   if (!env.AI) return { tr, error: "no ai" };
   for (const model of TR_MODELS) {
@@ -91,12 +107,15 @@ async function translate(env, words) {
       const r = await env.AI.run(model, { messages: [{ role: "system", content: TR_SYS }, { role: "user", content: JSON.stringify(need) }], max_tokens: 2000, temperature: 0.2 });
       const obj = parseObj(aiText(r)), got = {};
       if (!obj) continue;
-      Object.keys(obj).forEach(k => { if (typeof obj[k] === "string" && obj[k].trim()) got[trKey(k)] = obj[k].trim().replace(/ё/g, "е").replace(/Ё/g, "Е"); });
+      Object.keys(obj).forEach(k => {
+        const v = obj[k], ru = clean(typeof v === "string" ? v : v && v.ru);
+        if (ru) got[trKey(k)] = { es: typeof v === "object" && v ? clean(v.es) : "", ru };
+      });
       const fresh = need.filter(w => got[trKey(w)]);
       if (!fresh.length) continue;
       const ts = Date.now();
-      await env.DB.batch(fresh.map(w => env.DB.prepare("INSERT INTO kv (student, k, v, ts) VALUES ('_tr', ?, ?, ?) ON CONFLICT (student, k) DO UPDATE SET v = excluded.v, ts = excluded.ts").bind(trKey(w), got[trKey(w)], ts)));
-      fresh.forEach(w => { tr[w] = got[trKey(w)]; });
+      await env.DB.batch(fresh.map(w => env.DB.prepare("INSERT INTO kv (student, k, v, ts) VALUES ('_tr2', ?, ?, ?) ON CONFLICT (student, k) DO UPDATE SET v = excluded.v, ts = excluded.ts").bind(trKey(w), JSON.stringify(got[trKey(w)]), ts)));
+      fresh.forEach(w => { const g = got[trKey(w)]; tr[w] = { es: fixEs(w, g.es), ru: g.ru }; });
       return { tr, model };
     } catch (e) { /* probar el siguiente modelo */ }
   }
