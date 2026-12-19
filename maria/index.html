@@ -414,6 +414,12 @@ table.fverbs{font-size:14px;border-collapse:collapse;width:100%}
 .wbank{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
 .wbank span{border:1px solid #cfcfcf;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.12);background:#fff;padding:8px 14px}
 .wnote{font-size:13px;color:#777}
+.ex-block[data-drag] .wbank span,.ex-block[data-drag] .cbank span{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:opacity .15s}
+.ex-block[data-drag] .wbank span.sel,.ex-block[data-drag] .cbank span.sel{outline:2px solid #2F5FA7;outline-offset:1px}
+.ex-block[data-drag] .wbank span.used,.ex-block[data-drag] .cbank span.used{opacity:.4}
+.ex-block[data-drag] input.wr.over{outline:2px dashed #2F5FA7;outline-offset:1px}
+@media (min-width:700px){.ex-block[data-drag]{overflow:clip!important}.ex-block[data-drag] .cbank{position:sticky;top:64px;z-index:4;background:var(--au-bg,#fff);padding:8px 0 10px;margin-bottom:4px}}
+.debhead + .blk.deb-ex{margin-top:8px}
 /* Banco de palabras arriba, y se queda a la vista al bajar por las frases */
 .ex-block:has(> .bank),.mbox:has(> .bank){display:flex;flex-direction:column}
 .ex-block:has(> .bank)>h3,.ex-block:has(> .bank)>.instr,.ex-block:has(> .bank)>.mband,.ex-block:has(> .bank)>.dlg-scene{order:-2}
@@ -1606,7 +1612,7 @@ function renderLesson(l){
     const did = "deb-" + d.id;
     toc.push([did, debs.length>1 ? "Deberes · " + dayLabel(d.date) : "Deberes"]);
     body += `\n<div class="debhead" id="s-${did}"><div class="eyebrow">Deberes${d.date!==l.date ? " · " + fmtDate(d.date) : ""}</div><h2>${d.topic||d.title}</h2>${d.subtitle?`<p class="lead">${d.subtitle}</p>`:""}${d._dr ? draftBar(d) : ""}</div>\n`
-      + D.map(x=>sec(x, d.id + "-")).join("\n");
+      + (D.length===1 && D[0][0]==="practica" ? `<section class="blk deb-ex" id="s-${d.id}-practica">${D[0][2]}</section>` : D.map(x=>sec(x, d.id + "-")).join("\n"));
   });
   const claves = (l._claves||[]).filter(c=>c.html);
   if(claves.length){  /* Respuestas: borradores kind "clave"; sin «Открыть» solo las ve el profesor */
@@ -1697,12 +1703,12 @@ function renderExercise(l,e,ei){
   }
   if(th==="mas"){
     const head = `${e.band?`<div class="mband">${e.band}</div>`:""}${e.title?`<h3>${e.title}</h3>`:""}${e.image?`<figure class="mimg"><img src="${e.image}" alt="${esc(e.alt||"")}" loading="lazy">${e.tag?`<span class="mtag">${e.tag}</span>`:""}</figure>`:""}`;
-    return `<div class="ex-block mas" data-lesson="${l.id}" data-ex="${ei}">${head}${e.box?`<div class="mbox">${e.context||""}${body}</div>`:`${e.context||""}${body}`}</div>`;
+    return `<div class="ex-block mas" data-lesson="${l.id}" data-ex="${ei}"${e.drag?' data-drag="1"':""}>${head}${e.box?`<div class="mbox">${e.context||""}${body}</div>`:`${e.context||""}${body}`}</div>`;
   }
   const head = th==="aula"
     ? `${e.band?`<div class="band">${e.band}</div>`:""}${e.num||e.title?`<h3 class="ah">${e.num?`<span class="pill">${e.num}</span>`:""}${e.title}</h3>`:""}<p class="instr">${e.letter?`<b class="let">${e.letter}.</b> `:""}${e.instr}</p>`
     : `<h3>${e.title}</h3><p class="instr">${e.instr}</p>`;
-  return `<div class="ex-block ${th}${e.variant?" "+e.variant:""}" data-lesson="${l.id}" data-ex="${ei}">${head}${e.context||""}${body}</div>`;
+  return `<div class="ex-block ${th}${e.variant?" "+e.variant:""}" data-lesson="${l.id}" data-ex="${ei}"${e.drag?' data-drag="1"':""}>${head}${e.context||""}${body}</div>`;
 }
 
 const norm = s => s.trim().toLowerCase().replace(/\s+/g," ");
@@ -1832,6 +1838,23 @@ function bindLesson(l, sub){
         inp.classList.add("bad"); return 0;
       };
       block.addEventListener("input", e=>{ const t = e.target; if(!t.dataset.key) return; store.set(t.dataset.key, t.value); t.classList.remove("ok","bad","warn"); score.textContent = ""; });
+      if(ex.drag){  /* palabras del banco arrastrables: se sueltan en un hueco; en el móvil, tocar la palabra y luego el hueco */
+        const chips = [...block.querySelectorAll(".wbank span, .cbank span")];
+        const scope = c => { const li = c.closest("li"); return li && li.querySelector("input.wr") ? li : block; };
+        const mark = () => chips.forEach(c=>{ const vals = [...scope(c).querySelectorAll("input.wr")].map(i=>norm(i.value)); c.classList.toggle("used", vals.includes(norm(c.textContent))); });
+        let sel = null;
+        const put = (inp, t) => { inp.value = t; inp.dispatchEvent(new Event("input", {bubbles:true})); };
+        chips.forEach(c=>{ c.draggable = true; c.tabIndex = 0; c.setAttribute("role","button");
+          c.addEventListener("dragstart", e=>{ e.dataTransfer.setData("text/plain", c.textContent.trim()); e.dataTransfer.effectAllowed = "copy"; });
+          c.addEventListener("click", ()=>{ if(sel) sel.classList.remove("sel"); sel = sel===c ? null : c; if(sel) sel.classList.add("sel"); });
+          c.addEventListener("keydown", e=>{ if(e.key==="Enter" || e.key===" "){ e.preventDefault(); c.click(); } });
+        });
+        block.addEventListener("dragover", e=>{ if(e.target.matches("input.wr")){ e.preventDefault(); e.dataTransfer.dropEffect = "copy"; e.target.classList.add("over"); } });
+        block.addEventListener("dragleave", e=>{ if(e.target.matches("input.wr")) e.target.classList.remove("over"); });
+        block.addEventListener("drop", e=>{ if(!e.target.matches("input.wr")) return; e.preventDefault(); e.target.classList.remove("over"); const t = e.dataTransfer.getData("text/plain").trim(); if(t) put(e.target, t); });
+        block.addEventListener("click", e=>{ if(sel && e.target.matches("input.wr")){ put(e.target, sel.textContent.trim()); sel.classList.remove("sel"); sel = null; } });
+        block.addEventListener("input", mark); mark();
+      }
       block.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.matches("input.wr")){ e.preventDefault(); if(!block.querySelector('[data-act="check"]')) return; one(e.target); } });
       const cbtn = block.querySelector('[data-act="check"]');
       if(cbtn) cbtn.addEventListener("click", async ()=>{
