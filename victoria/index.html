@@ -1,0 +1,1277 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Clases de Español de Victoria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Fira+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Fira+Sans+Condensed:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,900;1,900&family=Alegreya:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+[hidden]{display:none!important}
+
+/* Layout: cuaderno con índice lateral (lecciones) + hoja principal; en móvil el índice va arriba. */
+:root{
+  --bg:#F3F5F7; --surface:#FFFFFF; --ink:#17202B; --muted:#5A6675; --line:#DCE2E8;
+  --accent:#0B6E6B; --accent-soft:#DDEFEE; --mark:#FBE7A6;
+  --es:#B0361F; --es-soft:#F8E2DD; --la:#2A7240; --la-soft:#DEEFE2;
+  --ok:#2A7240; --bad:#B0361F; --warn:#8C6200; --warn-soft:#FBF0D2;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F151B; --surface:#161E26; --ink:#E5EAF0; --muted:#98A4B2; --line:#28323D;
+  --accent:#53C4BE; --accent-soft:#123231; --mark:#5A4712;
+  --es:#F0907A; --es-soft:#3A1F1A; --la:#82CC92; --la-soft:#163020;
+  --ok:#82CC92; --bad:#F0907A; --warn:#E7BE5C; --warn-soft:#3A2F10; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0F151B; --surface:#161E26; --ink:#E5EAF0; --muted:#98A4B2; --line:#28323D;
+  --accent:#53C4BE; --accent-soft:#123231; --mark:#5A4712;
+  --es:#F0907A; --es-soft:#3A1F1A; --la:#82CC92; --la-soft:#163020;
+  --ok:#82CC92; --bad:#F0907A; --warn:#E7BE5C; --warn-soft:#3A2F10; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);gap:0;min-height:100vh;max-width:1280px;margin:0 auto}
+.side{border-right:1px solid var(--line);padding-block:28px;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:20px;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
+.brand{display:block;text-decoration:none;color:var(--ink);margin-bottom:24px}
+.brand b{display:block;font-family:var(--f-display);font-size:22px;letter-spacing:-.01em}
+.brand span{font-size:13px;color:var(--muted)}
+.navlabel{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.nav{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.nav a{display:grid;grid-template-columns:30px 1fr;gap:6px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.35}
+.nav a:hover{background:var(--accent-soft)}
+.nav a[aria-current="page"]{background:var(--accent);color:var(--surface)}
+.nav a[aria-current="page"] .n{color:var(--surface)}
+.nav .n{font-family:var(--f-mono);font-size:12px;color:var(--muted);padding-top:2px}
+
+main{padding-block:32px 80px;padding-left:max(16px, 4vw);padding-right:max(16px, env(safe-area-inset-right,0px), 4vw);min-width:0}
+.wrap{max-width:1180px}
+
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:18px;color:var(--muted);max-width:62ch}
+
+/* Home */
+.home h1{font-size:clamp(34px,6vw,52px);letter-spacing:-.02em;margin:8px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:28px}
+.card{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--ink);transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card h3{font-size:20px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);align-items:center}
+
+/* Region badges */
+.rg{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.04em;padding:1px 6px;border-radius:4px;vertical-align:2px;white-space:nowrap}
+.rg.es{background:var(--es-soft);color:var(--es)}
+.rg.la{background:var(--la-soft);color:var(--la)}
+.rg.all{background:var(--line);color:var(--muted)}
+
+/* Lesson */
+.lhead{margin-bottom:8px}
+.lhead h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.02em;margin:10px 0 10px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted);margin-top:14px}
+.meta b{color:var(--ink);font-weight:600}
+.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding:10px 0;margin:24px 0 8px;border-bottom:1px solid var(--line)}
+.toc a{flex:none;font-size:14px;padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--muted)}
+.toc a:hover{color:var(--ink);background:var(--accent-soft)}
+section.blk{padding-top:36px;scroll-margin-top:64px}
+section.blk>h2{font-size:26px;margin-bottom:14px;display:flex;gap:12px;align-items:baseline}
+section.blk>h2 .k{font-family:var(--f-mono);font-size:13px;color:var(--accent);font-weight:500}
+.goals{margin:0;padding-left:20px}
+.goals li{margin:4px 0}
+
+.reading{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px clamp(18px,4vw,32px)}
+.reading h3{font-size:22px;margin-bottom:12px}
+.reading p{margin:0 0 12px;max-width:66ch}
+mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:3px}
+.note{display:flex;gap:10px;font-size:14px;padding:12px 14px;border-radius:10px;background:var(--accent-soft);margin-top:14px}
+.note b{white-space:nowrap}
+
+.tscroll{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
+td.term{font-weight:600;white-space:nowrap}
+td .alt{display:block;font-weight:400;font-size:14px;color:var(--muted);white-space:normal;margin-top:2px}
+td.ex{color:var(--muted);font-style:italic;min-width:220px}
+
+.gram p{max-width:66ch}
+.gram h3{font-size:19px;margin:22px 0 8px}
+.rule{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0;margin:10px 0}
+.rule .ex{font-style:italic;color:var(--muted)}
+
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.vs .row{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.vs .topic{font-size:13px;color:var(--muted)}
+.vs .pair{display:flex;flex-direction:column;gap:4px}
+.vs .tip{font-size:13px;color:var(--muted)}
+
+/* Exercises */
+.ex-block{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px clamp(16px,3vw,26px);margin-bottom:16px}
+.ex-block h3{font-size:19px;margin-bottom:4px}
+.ex-block .instr{color:var(--muted);font-size:14px;margin:0 0 14px}
+.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:it}
+.items>li{counter-increment:it;display:grid;grid-template-columns:26px minmax(0,1fr);gap:6px}
+.items>li::before{content:counter(it) ".";font-family:var(--f-mono);font-size:13px;color:var(--muted);padding-top:3px}
+.gap{font:inherit;font-size:15px;width:9.5em;max-width:100%;padding:2px 8px;border:0;border-bottom:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px 4px 0 0}
+.gap:focus{border-bottom-color:var(--accent);outline:none}
+.gap.ok{border-bottom-color:var(--ok)}
+.gap.bad{border-bottom-color:var(--bad)}
+.gap.warn{border-bottom-color:var(--warn)}
+.fb{display:block;font-size:13px;margin-top:4px}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)} .fb.warn{color:var(--warn)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opt{font:inherit;font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.opt:hover{border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:var(--la-soft);color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--es-soft);color:var(--bad)}
+textarea{font:inherit;font-size:15px;width:100%;min-height:70px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical;margin-top:8px}
+.model{margin-top:8px;padding:10px 12px;border-radius:8px;background:var(--accent-soft);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.btn{font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--surface);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.score{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.speak{margin:0;padding-left:20px}
+.speak li{margin:8px 0;max-width:66ch}
+.hw{background:var(--warn-soft);border-radius:12px;padding:18px 22px}
+.hw p{margin:0 0 8px}
+
+/* Glossary */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.filters input{font:inherit;font-size:15px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);flex:1 1 220px;min-width:0}
+.fbtn{font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.fbtn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.empty{color:var(--muted);padding:20px 0}
+.mw td{padding:6px 8px}
+.mwi{font:inherit;font-size:15px;width:100%;min-width:120px;padding:6px 8px;border:1px solid transparent;border-radius:6px;background:var(--bg);color:var(--ink)}
+.mwi:focus{border-color:var(--accent);outline:none}
+.del{font:inherit;font-size:18px;line-height:1;width:32px;height:32px;border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer}
+.del:hover{background:var(--es-soft);color:var(--bad)}
+.rg.mine{background:var(--mark);color:var(--ink)}
+.dropzone{border:2px dashed var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;color:var(--muted);font-size:14px;text-align:center;transition:border-color .15s, background .15s}
+.dropzone.over{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+tr.drag{cursor:grab}
+tr.drag:active{cursor:grabbing}
+.emptybox{display:flex;flex-direction:column;gap:6px;margin-top:28px;padding:24px;border:2px dashed var(--line);border-radius:12px;color:var(--muted);max-width:62ch}
+.emptybox b{color:var(--ink);font-family:var(--f-display);font-size:20px}
+.navempty{font-size:14px;color:var(--muted);padding:6px 10px}
+.story p{margin:0 0 14px;line-height:2.3;max-width:70ch}
+.story .tm{color:var(--es);font-weight:600}
+.tg{white-space:nowrap}
+.tg sup{font-family:var(--f-mono);font-size:10px;color:var(--muted);margin-right:2px}
+.tgi{width:7.5em;line-height:1.4;padding:1px 6px;font-size:15px}
+.tgi.ok{background:var(--la-soft);color:var(--ok);font-weight:600}
+.tgi.bad{background:var(--es-soft);color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px}
+.tg .inf{font-size:13px;font-style:italic;color:var(--muted);margin-left:4px}
+.tg .sol{font-size:13px;font-weight:600;color:var(--ok);margin-left:4px}
+.ch{font-size:18px;margin:22px 0 10px}
+.blk>h3.ch:first-of-type{margin-top:0}
+td.grp{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--accent);background:var(--accent-soft)}
+.reading .src{font-size:13px;color:var(--muted);font-style:italic}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 16px}
+.quotes blockquote{margin:0;padding:12px 14px;border-radius:10px;background:var(--bg);font-weight:600;font-size:15px}
+.items small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+/* ====== Estilos de los materiales originales ====== */
+.topic{font-family:var(--f-display);font-size:20px;font-weight:700;color:var(--accent);margin:0 0 6px}
+.nav .nt{display:block;font-size:12px;opacity:.75;margin-top:1px}
+figure.orig{margin:0 0 12px}
+figure.orig img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+details.txt{margin:0 0 14px}
+details.txt summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px;padding:6px 0}
+details.txt .reading{margin-top:8px}
+
+/* Aula: Intenciones y acciones interrumpidas */
+.ex-block.aula{--au-red:#D52B26;--au-bg:#EAE5E1;--au-ink:#2B2B2B;--au-line:#C9BFB8;background:var(--au-bg);color:var(--au-ink);border:0;border-radius:4px;font-family:"Fira Sans",var(--f-body);padding:0 clamp(16px,3vw,28px) 22px;overflow:hidden;color-scheme:light}
+.ex-block.aula:not(:has(.band)){padding-top:18px}
+.aula .band{position:relative;background:var(--au-red);color:#fff;font-weight:300;font-size:clamp(20px,3.4vw,30px);padding:14px 120px 14px clamp(16px,3vw,28px);margin:0 calc(-1 * clamp(16px,3vw,28px)) 22px;clip-path:polygon(0 0,100% 0,calc(100% - 50px) 100%,0 100%);letter-spacing:.005em}
+.aula .ah{font-family:"Fira Sans",var(--f-body);font-size:18px;font-weight:600;display:flex;align-items:center;gap:10px;padding-bottom:6px;border-bottom:1px solid #7a7a7a;margin-bottom:14px;color:var(--au-ink)}
+.aula .pill{display:inline-grid;place-items:center;min-width:34px;height:22px;border-radius:11px;background:var(--au-red);color:#fff;font-size:13px;font-weight:700}
+.aula .instr{color:var(--au-ink);font-size:15px}
+.aula .let{color:var(--au-red)}
+.aula .items>li::before{color:var(--au-ink);font-family:"Fira Sans",var(--f-body);font-weight:700}
+.aula textarea,.aula select{background:#fff;color:var(--au-ink);border:1px solid #d8d2cd;border-radius:0}
+.aula .model{background:#fff;border-left:3px solid var(--au-red);border-radius:0;color:var(--au-ink)}
+.aula .btn{background:var(--au-red);border-color:var(--au-red);color:#fff;border-radius:3px;font-family:"Fira Sans",var(--f-body)}
+.aula .btn.ghost{background:transparent;color:var(--au-red)}
+.aula .score{color:#6b6460}
+.aula .fb.ok{color:#2e7d32}.aula .fb.bad{color:var(--au-red)}.aula .fb.warn{color:#9a6b00}
+.aula .opts{flex-direction:column;gap:6px;margin-top:10px}
+.aula .opt{background:transparent;border:0;padding:2px 0;display:flex;gap:10px;align-items:flex-start;color:var(--au-ink);font-size:15px}
+.aula .opt::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;border:1.5px solid #555;border-radius:50%;background:#fff}
+.aula .opts.multi .opt::before{border-radius:3px;border-color:#999}
+.aula .opt[aria-pressed="true"]::before{background:radial-gradient(circle,var(--au-red) 0 40%,#fff 45%);border-color:var(--au-red)}
+.aula .opts.multi .opt[aria-pressed="true"]::before{background:#fde3e1;content:"✔";color:var(--au-red);font-size:12px;line-height:14px;text-align:center}
+.aula .opt.ok{color:#2e7d32;background:transparent}.aula .opt.bad{color:var(--au-red);background:transparent;text-decoration:line-through}
+.aula .items{gap:0}
+.aula .items>li{padding:12px 0;border-top:1px solid var(--au-line)}
+.aula .items>li:last-child{border-bottom:1px solid var(--au-line)}
+.aula:has(textarea) .items>li{border:0;padding:6px 0}
+.pics2{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 14px}
+.pics2 img{min-width:0;flex:1 1 220px;max-width:280px;border:4px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:6px solid #7a7a7a;background:#7a7a7a;gap:4px;margin-bottom:14px}
+.panel{margin:0;position:relative;background:#fff}
+.panel img{display:block;width:100%;height:auto}
+.panel select{position:absolute;left:8px;bottom:8px;width:52px;height:40px;font-size:20px;text-align:center;border:0;color:var(--au-red)}
+.panel select.ok{outline:3px solid #2e7d32}.panel select.bad{outline:3px solid var(--au-red)}
+.sent{margin:0;padding-left:22px}.sent li{margin:4px 0}.sent li::marker{font-weight:700}
+.t3 table{background:transparent;font-size:15px}
+.t3 th{background:#DCC5BB;color:var(--au-ink);font-family:"Fira Sans",var(--f-body);font-weight:700;font-size:13px;letter-spacing:.02em}
+.t3 td{background:#E5D8D1;border:3px solid var(--au-bg);min-width:170px;width:33%}
+.t3 td.in textarea{margin:0;min-height:90px}
+.t3.tscroll{border:0;background:transparent;border-radius:0}
+
+/* Libro: Manco Cápac / Harlem */
+.ex-block.libro{font-family:"Nunito",var(--f-body);background:#FBFAF7;color:#3a3a3a;border-color:#e6e1da;color-scheme:light}
+.libro h3{font-family:"Nunito",var(--f-body);font-weight:700;font-size:18px;color:#222;line-height:1.35}
+.libro .bn{color:#8a3324;font-weight:800}
+.libro .instr:empty{display:none}
+.lchips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.lchips span{background:#DFC3B8;color:#3a2a25;padding:3px 9px;font-size:15px}
+.libro .items>li::before{font-family:"Nunito",var(--f-body);font-weight:800;color:#222}
+.libro textarea{background:transparent;border:0;border-bottom:1px dotted #999;border-radius:0;color:#333}
+.libro .model{background:#F1E6E1;border-radius:0;color:#333}
+.libro .btn{background:#8a3324;border-color:#8a3324;color:#fff}.libro .btn.ghost{background:transparent;color:#8a3324}
+.libro .items b{font-weight:800}
+
+/* Ficha: pretérito indefinido */
+.ficha{--fg-green:#1F6B45;--fg-soft:#E3EFE7;--fg-ink:#1E3B2C;font-family:"Nunito",var(--f-body);color:var(--fg-ink);background:#F3F8F4;border-radius:14px;padding:clamp(12px,2.5vw,22px);display:flex;flex-direction:column;gap:14px;color-scheme:light}
+.fhead{background:linear-gradient(135deg,#1C6440,#2E8B57);color:#fff;border-radius:12px;padding:16px 22px}
+.fhead b{display:block;font-size:clamp(24px,4.5vw,34px);font-weight:800;letter-spacing:.01em}
+.fhead span{font-size:14px;opacity:.9}
+.fcard{background:#fff;border:1px solid #D6E6DC;border-radius:12px;padding:14px 16px;min-width:0}
+.fcard h4{margin:0 0 10px;font-size:16px;font-weight:800;padding-left:10px;border-left:4px solid var(--fg-green)}
+.fcard p{margin:0 0 8px;font-size:14px}
+.fchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.fchips span{background:var(--fg-soft);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600}
+.fmark{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px 14px}
+.fmark div{display:flex;justify-content:space-between;gap:10px;padding:3px 10px;font-size:14px}
+.fmark div:nth-child(4n+1),.fmark div:nth-child(4n+2){background:var(--fg-soft)}
+.fmark span{color:#5b6b62;font-size:13px;text-align:right}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+table.fverbs{font-size:14px;border-collapse:collapse;width:100%}
+.fverbs th{background:var(--fg-soft);color:var(--fg-ink);font-family:"Nunito",var(--f-body);font-size:13px;letter-spacing:0;text-transform:none;font-weight:700;padding:5px 8px}
+.fverbs td{padding:3px 8px;border:0;color:var(--fg-ink)}
+.fverbs tr:nth-child(even) td{background:#F5FAF6}
+.fverbs u{text-decoration:none;background:#FBE3C4;border-radius:3px}
+.fverbs i{font-style:normal;background:#CFE8D6;border-radius:3px}
+.fverbs em{font-style:normal;font-weight:800;text-decoration:underline;text-decoration-color:var(--fg-green);text-decoration-thickness:3px;text-underline-offset:3px}
+.fojo{display:flex;gap:12px;align-items:center;background:var(--fg-soft);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13px}
+.fojo b{background:var(--fg-green);color:#fff;border-radius:8px;padding:8px 10px}
+.fvow{display:flex;align-items:center;gap:12px;background:var(--fg-soft);border-radius:10px;padding:8px 12px;margin:12px 0 6px}
+.fvow b{font-size:20px;color:var(--fg-green)}
+.fvow span{font-size:12px;color:#5b6b62}
+.ffoot{text-align:center;font-size:12px;letter-spacing:.08em;color:#5b6b62}
+
+/* Hoja: Urashima Tarō */
+.sheet{background:#fff;color:#262626;font-family:"Crimson Pro",Georgia,serif;font-size:18px;border:1px solid #e5e5e5;border-radius:2px;box-shadow:0 2px 18px rgba(0,0,0,.08);padding:clamp(18px,5vw,54px);color-scheme:light;margin-top:12px}
+.sheet .sh{font-family:"Crimson Pro",Georgia,serif;font-weight:700;font-size:clamp(26px,4.4vw,36px);display:flex;align-items:center;gap:14px;color:#262626}
+.sheet .dot{flex:none;width:.8em;height:.8em;border-radius:50%;background:#A61E22}
+.sheet .shs{font-style:italic;margin:6px 0 18px;padding-bottom:10px;border-bottom:1.5px solid #A61E22}
+.sheet p{line-height:2.1}
+.story.sheet .tm{color:#A61E22;font-weight:700}
+.sheet .tg sup{color:#A61E22;font-family:"Crimson Pro",Georgia,serif;font-size:11px}
+.sheet .tgi{font-family:"Crimson Pro",Georgia,serif;font-size:17px;background:#EBF2F3;color:#262626;border:0;border-bottom:1.5px solid #888;border-radius:0;width:7em}
+.sheet .tgi.ok{background:#E3F1E5;color:#1f6b33;border-bottom-color:#2e7d32}
+.sheet .tgi.bad{background:#F8E1E0;color:#A61E22;border-bottom-color:#A61E22}
+.sheet .tg .inf{font-family:"Crimson Pro",Georgia,serif;font-size:15px;color:#8a8a8a}
+.sheet .btn{background:#A61E22;border-color:#A61E22;color:#fff;font-family:var(--f-body)}
+.sheet .btn.ghost{background:transparent;color:#A61E22}
+.sheet .score{color:#6b6b6b}
+@media (max-width:600px){.panels{grid-template-columns:minmax(0,1fr)}.aula .band{padding-right:70px}}
+.gday{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.gday summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:16px 18px}
+.gday summary::-webkit-details-marker{display:none}
+.gday summary::before{content:"▸";color:var(--accent);transition:transform .15s}
+.gday[open] summary::before{transform:rotate(90deg)}
+.gday summary b{font-family:var(--f-display);font-size:22px}
+.gday summary span{font-size:14px;color:var(--muted)}
+.gday summary em{margin-left:auto;font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.gday .tscroll{border:0;border-top:1px solid var(--line);border-radius:0 0 12px 12px}
+.glink{margin:0;padding:10px 14px;font-size:14px}
+.addw{margin:22px 0 6px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.addw h2{font-size:18px;margin:0 0 10px}
+.addw .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:8px}
+.addw select,.addw input{font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0;width:100%;box-sizing:border-box}
+.addw .bar{margin-top:10px}
+.addw .note{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.mine{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-family:var(--f-mono);background:var(--accent-soft);color:var(--accent);vertical-align:middle}
+.gdel{float:right;border:0;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:2px 6px}
+.gdel:hover{color:var(--accent)}
+@media (max-width:640px){.addw .row{grid-template-columns:1fr}}
+/* Clase 27 nov */
+.gcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start;margin-bottom:22px}
+@media (max-width:760px){.gcard{grid-template-columns:minmax(0,1fr)}}
+.shot{margin:0}
+.shot img{display:block;width:100%;max-width:480px;height:auto;border-radius:4px;box-shadow:0 1px 8px rgba(0,0,0,.15)}
+.expl{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:15px}
+.expl h3{font-size:18px;margin-bottom:8px}
+.expl p{margin:0 0 10px}
+.expl ul{margin:0 0 10px;padding-left:20px}
+.expl li{margin:4px 0}
+.aula-box{background:#DCD3D4;color:#2d2a2a;font-family:"Fira Sans Condensed","Fira Sans",var(--f-body);font-size:15.5px;line-height:1.45;padding:22px 22px 14px;border-radius:2px;color-scheme:light;max-width:480px}
+.aula-box h4{margin:0 0 12px;font-size:21px;font-weight:700;letter-spacing:.01em;color:#3b3838}
+.aula-box p{margin:0 0 10px}
+.aula-box .exs{font-size:15px}
+.adj-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted);margin-bottom:14px}
+.aj{font-style:normal;border-radius:3px;padding:0 2px;font-weight:600;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.aj.a{background:#FFD8A8;color:#7a3e00}
+.aj.c{background:#C9E3FF;color:#0b3f78}
+.aj.d{background:#D6F0C8;color:#245c12}
+.aj.s{background:#EBD5FA;color:#5a2380}
+.noticia{max-width:560px;background:#F5F5F3;color:#1d1d1d;box-shadow:0 2px 12px rgba(0,0,0,.18);font-family:"Alegreya",Georgia,serif;color-scheme:light;margin-bottom:14px}
+.nbar{background:#3D86C6;color:#fff;display:flex;align-items:center;gap:12px;padding:8px 14px}
+.nbar b{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:900;font-size:24px}
+.nmenu{width:20px;height:14px;border-top:2px solid #fff;border-bottom:2px solid #fff;position:relative}
+.nmenu::after{content:"";position:absolute;left:0;right:0;top:4px;border-top:2px solid #fff}
+.nbody{padding:14px 16px 10px}
+.nsec{font-size:12px;font-weight:700;margin-bottom:2px}
+.ntit{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(30px,6vw,40px);line-height:1.05;margin:0 0 8px;color:#111}
+.noticia p{text-align:justify;hyphens:auto;font-size:15.5px;line-height:1.5;margin:0 0 10px}
+.ndrop::first-letter{float:left;font-family:"Playfair Display",Georgia,serif;font-size:58px;line-height:.85;padding:4px 6px 0 0}
+.nfoto{margin:6px 0 12px}
+.nfoto img{display:block;width:100%;height:auto}
+.nsrc{text-align:right!important;font-size:12px!important}
+
+/* Bloc de notas */
+#nb-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:60;writing-mode:vertical-rl;background:var(--accent);color:var(--surface);border:0;border-radius:10px 0 0 10px;padding:16px 9px;font:inherit;font-size:14px;font-weight:600;letter-spacing:.06em;cursor:pointer;box-shadow:-2px 2px 10px rgba(0,0,0,.18);display:flex;align-items:center;gap:8px}
+#nb-tab svg{transform:rotate(90deg)}
+#nb{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(400px,92vw);background:#FFFBEA;color:#2b2b2b;color-scheme:light;box-shadow:-6px 0 24px rgba(0,0,0,.22);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s ease;visibility:hidden}
+#nb.open{transform:none;visibility:visible}
+#nb header{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid #eadfb0;background:#FCEFB4}
+#nb header b{font-family:var(--f-display);font-size:20px;margin-right:auto}
+#nb header button{font:inherit;font-size:13px;border:1px solid #d9c770;background:#fff8d6;color:#5a4a00;border-radius:6px;padding:5px 9px;cursor:pointer}
+#nb header .x{font-size:20px;line-height:1;padding:2px 9px}
+.nbw{position:relative;flex:1;min-height:0}
+#nb textarea,.nbhl{position:absolute;inset:0;margin:0;border:0;border-radius:0;font-family:var(--f-body);font-size:16px;line-height:30px;padding:2px 18px 20px;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;letter-spacing:normal;scrollbar-gutter:stable;box-sizing:border-box}
+#nb textarea{resize:none;width:100%;height:100%;overflow-y:auto;background:repeating-linear-gradient(#FFFBEA 0 29px,#eadfb0 29px 30px);background-attachment:local;color:transparent;caret-color:#2b2b2b;min-height:0}
+#nb textarea::placeholder{color:#9a8f6a}
+.nbhl{overflow:hidden;pointer-events:none;color:#2b2b2b}
+.nbhl .nbd{color:var(--accent);font-weight:700}
+#nb textarea:focus{outline:none}
+/* crónica deportiva (La Vanguardia) */
+.cronica{max-width:560px;background:#fff;color:#222;font-family:"Fira Sans Condensed","Fira Sans",var(--f-body);color-scheme:light;padding:14px 16px 30px;box-shadow:0 2px 10px rgba(0,0,0,.16);margin-bottom:18px;clip-path:polygon(0 0,100% 0,100% 100%,94% calc(100% - 9px),84% calc(100% - 2px),70% calc(100% - 10px),57% calc(100% - 3px),44% calc(100% - 11px),30% calc(100% - 2px),17% calc(100% - 9px),6% calc(100% - 3px),0 calc(100% - 8px))}
+.cronica figure{margin:0 0 12px}
+.cronica img{display:block;width:100%;height:auto}
+.cronica p{text-align:justify;hyphens:auto;font-size:15.5px;line-height:1.42;margin:0 0 11px}
+.cronica p b{font-weight:700;color:#111}
+.cronica .cdrop::first-letter{float:left;font-family:"Fira Sans",var(--f-body);font-weight:300;font-size:64px;line-height:.8;padding:4px 6px 0 0}
+.cronica .csrc{text-align:right;font-size:12px}
+/* Más ejercicios */
+.ex-block.mas{--m-br:#7B3A2D;--m-red:#8a3324;--m-box:#E8DDD5;--m-dark:#D2BBAF;background:#fff;color:#2b2b2b;border:0;border-radius:2px;font-family:"Nunito",var(--f-body);padding:16px clamp(14px,3vw,24px) 22px;overflow:hidden;color-scheme:light}
+.mas .mband{background:var(--m-br);color:#fff;font-family:"Nunito",var(--f-body);font-weight:300;font-size:clamp(28px,5vw,40px);padding:14px clamp(14px,3vw,24px);margin:-16px calc(-1 * clamp(14px,3vw,24px)) 22px}
+.mas h3{font-family:"Nunito",var(--f-body);font-weight:600;font-size:18px;line-height:1.35;color:#222;margin:0 0 12px}
+.mas .bn{color:var(--m-red);font-weight:800}
+.mas .instr:empty{display:none}
+.mas .mimg{position:relative;margin:0 0 0 6px;max-width:360px;box-shadow:0 1px 6px rgba(0,0,0,.25);border:5px solid #fff}
+.mas .mtag{position:absolute;left:8px;bottom:-16px;background:var(--m-br);color:#fff;font-weight:800;font-size:18px;letter-spacing:.02em;padding:3px 10px}
+.mas .mimg img{display:block;width:100%;height:auto}
+.mas .mbox{background:var(--m-box);padding:16px 18px 14px}
+.mas .mimg+.mbox{margin-top:-10px;padding-top:34px}
+.mas .items>li::before{font-family:"Nunito",var(--f-body);font-weight:800;color:var(--m-red);font-size:15px}
+.mas .items{gap:12px}
+.mas .items>li:only-child{grid-template-columns:minmax(0,1fr)}.mas .items>li:only-child::before{display:none}
+.mas .items b{font-weight:800;color:#111}
+.mas ul.sq{list-style:none;margin:6px 0 0;padding:0}
+.mas ul.sq li{position:relative;padding-left:16px;margin:2px 0}
+.mas ul.sq li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;background:var(--m-br)}
+.mas textarea,.mas select{background:#fff;color:#2b2b2b;border:1px solid #cdbfb6;border-radius:0}
+.mas .model{background:#fff;border-left:3px solid var(--m-red);border-radius:0;color:#2b2b2b}
+.mas .btn{background:var(--m-red);border-color:var(--m-red);color:#fff;border-radius:3px;font-family:"Nunito",var(--f-body)}
+.mas .btn.ghost{background:transparent;color:var(--m-red)}
+.mas .score{color:#6b6460}
+.mtab{display:grid;grid-template-columns:auto minmax(0,1fr);font-size:16px}
+.mtab .mleft{background:var(--m-dark);padding:14px 18px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.mtab .mleft b{color:var(--m-red);font-weight:800}
+.mtab .mright{background:var(--m-box);margin:0;padding:10px 14px;list-style:none;display:flex;flex-direction:column;gap:8px}
+.mtab .mright li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:start}
+.mtab select{width:30px;height:30px;text-align-last:center;font-family:inherit;font-size:15px;border-radius:50%!important;border:1.5px solid #555!important;text-align:center;font-weight:800;color:var(--m-red);padding:0;appearance:none;-webkit-appearance:none;cursor:pointer}
+.mtab select.ok{border-color:#2e7d32!important;background:#e5f3e5}.mtab select.bad{border-color:#c62828!important;background:#fde3e1}
+.ntab{max-width:400px;border-collapse:separate;border-spacing:0 3px;width:100%;font-size:16px;margin:0 0 6px}
+.ntab th{font-family:inherit;color:#2b2b2b;letter-spacing:.03em;background:var(--m-dark);text-transform:uppercase;font-weight:800;font-size:14px;padding:8px 12px;text-align:center}
+.ntab td{background:var(--m-box);padding:6px 12px}
+.ntab td+td,.ntab th+th{border-left:3px solid #fff}
+@media (max-width:520px){.mtab{grid-template-columns:1fr}.mtab .mleft{flex-direction:row;flex-wrap:wrap;gap:6px 16px}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding-block:18px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+  .brand{margin-bottom:8px}
+  .nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .nav a{flex:none;max-width:240px}
+  .navlabel{margin-top:12px}
+  main{padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+}
+@media (max-width:600px){td.term{white-space:normal}th,td{padding:10px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Diálogos: arrastrar frases a los huecos */
+.dlg-scene{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:0 0 14px}
+.dlg-scene .time{font-family:var(--f-mono);font-size:13px;font-weight:600;background:var(--accent);color:var(--surface);padding:2px 8px;border-radius:6px}
+.dlg{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-direction:column;gap:8px;font-size:16px}
+.dlg li{line-height:2.3}
+.dlg .who{font-weight:700;margin-right:6px}
+.dlg .sep{color:var(--muted);font-size:14px;font-family:var(--f-mono);margin-top:4px}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:118px;min-height:34px;padding:0 10px;margin:0 2px;border:1.5px dashed var(--muted);border-radius:8px;background:var(--bg);vertical-align:middle;line-height:1.3;cursor:pointer;color:var(--ink)}
+.slot.filled{border-style:solid;border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.slot.over{border-color:var(--accent);border-style:solid}
+.slot.ok{border-color:var(--ok);background:var(--la-soft);color:var(--ok)}
+.slot.bad{border-color:var(--bad);background:var(--es-soft);color:var(--bad)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:58px}
+.bank.over{border-color:var(--accent)}
+.chipd{font:inherit;font-size:15px;font-weight:600;padding:6px 12px 6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);cursor:grab;display:inline-flex;gap:7px;align-items:center}
+.chipd::before{content:"⠿";color:var(--muted);font-weight:400}
+.chipd:hover{border-color:var(--accent)}
+.chipd.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.chipd.used{display:none}
+/* Banco de palabras arriba, y se queda a la vista al bajar por las frases */
+.ex-block:has(> .bank),.mbox:has(> .bank){display:flex;flex-direction:column}
+.ex-block:has(> .bank)>h3,.ex-block:has(> .bank)>.instr,.ex-block:has(> .bank)>.mband,.ex-block:has(> .bank)>.dlg-scene{order:-2}
+.ex-block>.bank,.mbox>.bank{order:-1;margin-bottom:16px}
+@media (min-width:700px){.ex-block:has(.bank){overflow:clip!important}.ex-block>.bank,.mbox>.bank{position:sticky;top:64px;z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.08)}}
+/* Tema «España» (solo en esta página) */
+body.tema-es::before{content:"";position:fixed;top:0;left:0;right:0;height:5px;z-index:80;background:linear-gradient(#AA151B 0 25%,#F1BF00 25% 75%,#AA151B 75%)}
+.tema-es .brand b::after{content:"";display:block;width:56px;height:7px;margin-top:7px;border-radius:2px;background:linear-gradient(#AA151B 0 25%,#F1BF00 25% 75%,#AA151B 75%)}
+.tema-es .lhead,.tema-es .home{position:relative;padding-right:210px}
+.tema-es .lhead{padding-bottom:34px;background:url(img/azulejo.svg) repeat-x left bottom/18px 18px}
+.tema-es .lhead::after,.tema-es .home::after{content:"";position:absolute;right:0;top:6px;width:190px;height:112px;background:url(img/abanico.svg) no-repeat center/contain;pointer-events:none}
+.tema-es section.blk>h2 .k{color:#AA151B}
+.dato{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border-radius:12px;background:#FFF5D1;border-left:5px solid #AA151B;color:#3B2D05;font-size:15px}
+.dato b{display:block;color:#AA151B;margin-bottom:2px}
+.dato .ic{font-size:26px;line-height:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dato{background:var(--warn-soft);color:var(--ink)} :root:not([data-theme="light"]) .dato b{color:#F28B82}}
+:root[data-theme="dark"] .dato{background:var(--warn-soft);color:var(--ink)} :root[data-theme="dark"] .dato b{color:#F28B82}
+@media (max-width:760px){.tema-es .lhead,.tema-es .home{padding-right:0}.tema-es .lhead::after,.tema-es .home::after{width:96px;height:57px;top:0;right:36px}}
+</style>
+</head>
+<body class="tema-es">
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="#inicio"><b>Clases de Español</b><span>Lecciones de Victoria</span></a>
+    <div class="navlabel">Lecciones</div>
+    <ul class="nav" id="nav-lessons"></ul>
+    <div class="navlabel">Deberes</div>
+    <ul class="nav" id="nav-deberes"></ul>
+    <div class="navlabel">Herramientas</div>
+    <ul class="nav">
+      <li><a href="#glosario" data-route="glosario"><span class="n">Aa</span><span>Glosario</span></a></li>
+    </ul>
+  </aside>
+  <main id="view" tabindex="-1"></main>
+</div>
+
+<script src="../common/sync.js"></script>
+<script>
+/* =====================================================================
+   LECCIONES
+   Cada lección es un objeto en este array. Para añadir una nueva,
+   sigue la estructura de plantilla-leccion.js.
+   Regiones: "all" (general), "es" (España), "la" (Latinoamérica);
+   en "label" se puede precisar el país: { r:"la", label:"MX" }.
+   ===================================================================== */
+const LESSONS = [
+{
+  id: "leccion-2026-11-30",
+  num: 1,
+  date: "2026-11-30",
+  title: "Lección 1",
+  topic: "Алфавит, числа и приветствия",
+  subtitle: "30 ноября. Как читаются буквы в испанском, числа от 0 до 10, как поздороваться и попрощаться.",
+  sections: [
+    { id:"alfabeto", title:"El alfabeto", html:`
+      <div class="gcard">
+        <figure class="shot"><img src="img/alfabeto.png" alt="El alfabeto español: letras, nombres y ejemplos" loading="lazy"></figure>
+        <div class="expl">
+          <h3>Главное о чтении</h3>
+          <p>В испанском почти всё читается <b>так, как пишется</b>.</p>
+          <ul>
+            <li>Гласных пять: <b>a, e, i, o, u</b>. Они всегда звучат чётко, даже без ударения. <i>Ocho</i> читается «óчо», а не «áча».</li>
+            <li>Согласные перед <i>e</i> и <i>i</i> <b>не смягчаются</b>: <i>te</i> — «тэ», <i>de</i> — «дэ».</li>
+            <li>Буква <b>h</b> никогда не читается: <i>hola</i> — «óла».</li>
+            <li><b>b</b> и <b>v</b> читаются одинаково, как «б»: <i>vino</i> — «бúно».</li>
+          </ul>
+          <h3>Ударение</h3>
+          <ul>
+            <li>Слово кончается на гласную, <b>-n</b> или <b>-s</b>: ударение на <b>предпоследний</b> слог (подчёркнут). <u>Ca</u>sa, <u>ha</u>blan, <u>bue</u>nos.</li>
+            <li>Слово кончается на другую согласную: ударение на <b>последний</b> слог. Ma<u>drid</u>, ha<u>blar</u>.</li>
+            <li>Если ударение не по правилу, над гласной ставят <b>тильду</b>: <i>adiós, café, número</i>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tscroll"><table><thead><tr><th>Буква</th><th>Как читается</th><th>Примеры</th></tr></thead><tbody>
+        <tr><td class="term">A a <span class="alt">a</span></td><td>[а]</td><td class="ex">casa, mamá, Ana</td></tr>
+        <tr><td class="term">B b <span class="alt">be</span></td><td>[б]; между гласными мягче, губы почти не смыкаются</td><td class="ex">bueno, Buenos Aires, Cuba</td></tr>
+        <tr><td class="term">C c <span class="alt">ce</span></td><td>перед <b>a, o, u</b> и согласными: [к]<br>перед <b>e, i</b>: в Испании межзубный звук, как англ. <i>th</i> в <i>think</i>; в Латинской Америке [с]</td><td class="ex">casa, Cuba, clase<br>cero, cinco, gracias</td></tr>
+        <tr><td class="term">CH ch</td><td>[ч] (сочетание двух букв)</td><td class="ex">ocho, chao, noche</td></tr>
+        <tr><td class="term">D d <span class="alt">de</span></td><td>[д]; между гласными и в конце слова слабый, как англ. <i>th</i> в <i>this</i></td><td class="ex">Diego, adiós, Madrid</td></tr>
+        <tr><td class="term">E e <span class="alt">e</span></td><td>[э]</td><td class="ex">Elena, mesa, tres</td></tr>
+        <tr><td class="term">F f <span class="alt">efe</span></td><td>[ф]</td><td class="ex">Federico, foto, café</td></tr>
+        <tr><td class="term">G g <span class="alt">ge</span></td><td>перед <b>a, o, u</b>: [г]<br>перед <b>e, i</b>: [х]<br><b>gue, gui</b>: [гэ], [ги], буква u не читается</td><td class="ex">García, gato, gracias<br>gente, Gibraltar<br>guitarra, Miguel</td></tr>
+        <tr><td class="term">H h <span class="alt">hache</span></td><td>не читается</td><td class="ex">hola, Honduras, hasta luego</td></tr>
+        <tr><td class="term">I i <span class="alt">i</span></td><td>[и]</td><td class="ex">Ignacio, sí, cinco</td></tr>
+        <tr><td class="term">J j <span class="alt">jota</span></td><td>[х], в Испании более резкий, гортанный</td><td class="ex">Javier, jamón, Juan</td></tr>
+        <tr><td class="term">K k <span class="alt">ca</span></td><td>[к], только в иностранных словах</td><td class="ex">Kenia, kilo</td></tr>
+        <tr><td class="term">L l <span class="alt">ele</span></td><td>[л], чуть мягче русского, почти «ль»</td><td class="ex">Luis, hola, sol</td></tr>
+        <tr><td class="term">LL ll</td><td>[й] (в Аргентине и Уругвае ближе к [ш] или [ж])</td><td class="ex">me llamo, calle, paella</td></tr>
+        <tr><td class="term">M m <span class="alt">eme</span></td><td>[м]</td><td class="ex">María, mamá</td></tr>
+        <tr><td class="term">N n <span class="alt">ene</span></td><td>[н]</td><td class="ex">Natalia, nueve, noche</td></tr>
+        <tr><td class="term">Ñ ñ <span class="alt">eñe</span></td><td>[нь]</td><td class="ex">España, mañana, año</td></tr>
+        <tr><td class="term">O o <span class="alt">o</span></td><td>[о], всегда чётко, без «аканья»</td><td class="ex">Óscar, ocho, como</td></tr>
+        <tr><td class="term">P p <span class="alt">pe</span></td><td>[п]</td><td class="ex">Pérez, padre</td></tr>
+        <tr><td class="term">Q q <span class="alt">cu</span></td><td>только в <b>que, qui</b>: [кэ], [ки], буква u не читается</td><td class="ex">Quito, ¿qué?, queso</td></tr>
+        <tr><td class="term">R r <span class="alt">erre</span></td><td>в середине слова: [р], один удар языком<br>в начале слова и <b>rr</b>: раскатистое [рр]</td><td class="ex">pero, Teresa, cuatro<br>Ramón, perro, guitarra</td></tr>
+        <tr><td class="term">S s <span class="alt">ese</span></td><td>[с]</td><td class="ex">Sara, seis, siete</td></tr>
+        <tr><td class="term">T t <span class="alt">te</span></td><td>[т]</td><td class="ex">Teresa, tres, tarde</td></tr>
+        <tr><td class="term">U u <span class="alt">u</span></td><td>[у]</td><td class="ex">Uruguay, uno, Cuba</td></tr>
+        <tr><td class="term">V v <span class="alt">uve</span></td><td>[б], так же, как b (не «в»)</td><td class="ex">Venezuela, vino, nueve</td></tr>
+        <tr><td class="term">W w <span class="alt">uve doble</span></td><td>[у] или [б], только в иностранных словах</td><td class="ex">Walter, web</td></tr>
+        <tr><td class="term">X x <span class="alt">equis</span></td><td>[кс]; в некоторых названиях Мексики [х]</td><td class="ex">taxi, examen, Álex<br>México</td></tr>
+        <tr><td class="term">Y y <span class="alt">ye</span></td><td>[й]; отдельное слово <b>y</b> («и») читается [и]</td><td class="ex">yo, Yalta, playa<br>tú y yo</td></tr>
+        <tr><td class="term">Z z <span class="alt">zeta</span></td><td>в Испании межзубный, как англ. <i>th</i> в <i>think</i>; в Латинской Америке [с]</td><td class="ex">Zaragoza, zapato, diez</td></tr>
+      </tbody></table></div>
+      <div class="dato"><span class="ic" aria-hidden="true">🇪🇸</span><div><b>¿Sabías que…?</b>Буква <b style="display:inline;color:inherit">ñ</b> — символ испанского языка: её нет в английском или французском, зато она есть в самом слове <i>España</i>. Когда в 1990-е годы обсуждали «европейскую» клавиатуру без ñ, в Испании за неё всерьёз заступились, и клавиша осталась.</div></div>` },
+    { id:"numeros", title:"Los números del 0 al 10", html:`
+      <div class="gcard">
+        <figure class="shot"><img src="img/numeros.png" alt="Los números del 1 al 10" loading="lazy" style="max-width:150px"></figure>
+        <div class="expl">
+          <div class="tscroll"><table><thead><tr><th></th><th>Número</th><th>Как читается</th></tr></thead><tbody>
+            <tr><td>0</td><td class="term">cero</td><td>сэ́ро</td></tr>
+            <tr><td>1</td><td class="term">uno</td><td>у́но</td></tr>
+            <tr><td>2</td><td class="term">dos</td><td>дос</td></tr>
+            <tr><td>3</td><td class="term">tres</td><td>трэс</td></tr>
+            <tr><td>4</td><td class="term">cuatro</td><td>куа́тро</td></tr>
+            <tr><td>5</td><td class="term">cinco</td><td>си́нко</td></tr>
+            <tr><td>6</td><td class="term">seis</td><td>сэйс</td></tr>
+            <tr><td>7</td><td class="term">siete</td><td>сьé-тэ</td></tr>
+            <tr><td>8</td><td class="term">ocho</td><td>о́чо</td></tr>
+            <tr><td>9</td><td class="term">nueve</td><td>нуэ́-бэ</td></tr>
+            <tr><td>10</td><td class="term">diez</td><td>дьес</td></tr>
+          </tbody></table></div>
+          <p style="margin-top:12px">В <i>cero, cinco, diez</i> в Испании звучит межзубный звук (как англ. <i>th</i>), в Латинской Америке обычное [с].</p>
+        </div>
+      </div>
+      <div class="dato"><span class="ic" aria-hidden="true">🎄</span><div><b>¿Sabías que…?</b>Испанцы обожают лотерею. Самый известный розыгрыш — <i>El Gordo</i> («Толстяк») 22 декабря. Его показывают по телевизору всё утро: дети из мадридской школы San Ildefonso нараспев объявляют номера билетов и выигрыши.</div></div>` },
+    { id:"saludos", title:"Saludos y despedidas", html:`
+      <div class="gcard">
+        <figure class="shot"><img src="img/saludos.png" alt="Saludos y despedidas" loading="lazy"></figure>
+        <div class="expl">
+          <h3>Saludos · приветствия</h3>
+          <ul>
+            <li><b>¡Hola!</b> — привет, здравствуй.</li>
+            <li><b>¡Buenos días!</b> — доброе утро, добрый день (до обеда, примерно до 14:00).</li>
+            <li><b>¡Buenas tardes!</b> — добрый день (после обеда и до темноты).</li>
+            <li><b>¡Buenas noches!</b> — добрый вечер, а также «спокойной ночи».</li>
+            <li><b>¿Qué tal?</b> — как дела?</li>
+            <li><b>¿Cómo estás?</b> — как ты? · <b>¿Cómo está (usted)?</b> — как вы?</li>
+          </ul>
+          <h3>Respuestas · ответы</h3>
+          <ul>
+            <li><b>Bien, gracias.</b> · <b>Muy bien.</b> · <b>Regular.</b> — хорошо, спасибо · очень хорошо · так себе.</li>
+            <li><b>¿Y tú?</b> — а ты? · <b>¿Y usted?</b> — а вы?</li>
+          </ul>
+          <h3>Despedidas · прощания</h3>
+          <ul>
+            <li><b>¡Adiós!</b> — до свидания, пока.</li>
+            <li><b>¡Chao!</b> (в Латинской Америке часто <b>¡Chau!</b>) — пока.</li>
+            <li><b>¡Hasta luego!</b> — до встречи, увидимся.</li>
+            <li><b>¡Hasta pronto!</b> — до скорого.</li>
+            <li><b>¡Hasta mañana!</b> — до завтра.</li>
+            <li><b>¡Nos vemos!</b> — увидимся.</li>
+          </ul>
+          <h3>Знакомство</h3>
+          <ul>
+            <li><b>¿Cómo te llamas?</b> — как тебя зовут? · <b>¿Cómo se llama (usted)?</b> — как вас зовут?</li>
+            <li><b>Me llamo Victoria.</b> — меня зовут Виктория.</li>
+            <li><b>Encantado</b> (говорит мужчина) / <b>Encantada</b> (говорит женщина) — очень приятно. Можно сказать и <b>Mucho gusto</b>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note"><b>Tú / usted:</b><span>С друзьями, родными, ровесниками говорят на «ты» (<i>tú</i>): <i>¿Cómo estás? ¿Y tú?</i> С незнакомыми взрослыми, начальством, пожилыми людьми на «вы» (<i>usted</i>): <i>¿Cómo está? ¿Y usted?</i> Подсказка: у формы на «ты» на конце глагола есть <b>-s</b> (<i>estás, te llamas</i>), у формы на «вы» её нет (<i>está, se llama</i>).</span></div>
+      <div class="dato"><span class="ic" aria-hidden="true">💋</span><div><b>¿Sabías que…?</b>В Испании при встрече со знакомыми и при знакомстве обычно целуются в обе щёки, <i>dos besos</i> (двое мужчин чаще просто жмут руки). И ещё: обедают испанцы поздно, около 14–15 часов, поэтому <i>buenos días</i> там говорят дольше, чем мы привыкли, а <i>buenas tardes</i> начинается только после обеда.</div></div>` }
+  ],
+  vocab: [
+    { term:"cero", ru:"ноль" }, { term:"uno", ru:"один" }, { term:"dos", ru:"два" }, { term:"tres", ru:"три" },
+    { term:"cuatro", ru:"четыре" }, { term:"cinco", ru:"пять" }, { term:"seis", ru:"шесть" }, { term:"siete", ru:"семь" },
+    { term:"ocho", ru:"восемь" }, { term:"nueve", ru:"девять" }, { term:"diez", ru:"десять" },
+    { term:"¡Hola!", ru:"привет, здравствуйте" },
+    { term:"¡Buenos días!", ru:"доброе утро, добрый день (до обеда)" },
+    { term:"¡Buenas tardes!", ru:"добрый день (после обеда)" },
+    { term:"¡Buenas noches!", ru:"добрый вечер; спокойной ночи" },
+    { term:"¿Qué tal?", ru:"как дела?" },
+    { term:"¿Cómo estás? / ¿Cómo está?", ru:"как ты? / как вы?" },
+    { term:"Bien, gracias.", ru:"хорошо, спасибо" },
+    { term:"Muy bien.", ru:"очень хорошо" },
+    { term:"Regular.", ru:"так себе" },
+    { term:"¿Y tú? / ¿Y usted?", ru:"а ты? / а вы?" },
+    { term:"¡Adiós!", ru:"до свидания, пока" },
+    { term:"¡Chao! / ¡Chau!", ru:"пока", alt:"Chau: más en Latinoamérica" },
+    { term:"¡Hasta luego!", ru:"до встречи" },
+    { term:"¡Hasta pronto!", ru:"до скорого" },
+    { term:"¡Hasta mañana!", ru:"до завтра" },
+    { term:"¡Nos vemos!", ru:"увидимся" },
+    { term:"¿Cómo te llamas? / ¿Cómo se llama?", ru:"как тебя зовут? / как вас зовут?" },
+    { term:"Me llamo…", ru:"меня зовут…" },
+    { term:"Encantado / Encantada", ru:"очень приятно" },
+    { term:"Mucho gusto", ru:"очень приятно" }
+  ],
+  exercises: [
+    { type:"dialog", title:"Diálogo 1. Por la mañana",
+      instr:"Arrastra las frases a los huecos. En el teléfono: toca una frase y después el hueco.",
+      scene:{ time:"9:00", text:"Ana y Laura son amigas. Se encuentran en la Universidad de Salamanca." },
+      lines:[
+        ["Ana", "¡{Hola}, Laura! ¿{Qué tal}?"],
+        ["Laura", "{Muy bien|Bien}, gracias. ¿{Y tú}?"],
+        ["Ana", "{Bien|Muy bien}, gracias."],
+        [null, "(…)"],
+        ["Ana", "Bueno, ¡{hasta luego}!"],
+        ["Laura", "¡{Chao}, Ana!"]
+      ],
+      extra:["Buenas noches", "Y usted"] },
+    { type:"dialog", title:"Diálogo 2. En la oficina",
+      instr:"Es una conversación formal: los dos hablan de usted. Arrastra las frases a los huecos.",
+      scene:{ time:"16:00", text:"El señor García y la señora López trabajan en la misma empresa en Madrid." },
+      lines:[
+        ["Sr. García", "{Buenas tardes}, señora López. ¿{Cómo está} usted?"],
+        ["Sra. López", "{Muy bien}, gracias. ¿{Y usted}?"],
+        ["Sr. García", "Bien, bien, gracias."],
+        [null, "(…)"],
+        ["Sra. López", "Bueno, {adiós}, señor García. ¡{Hasta mañana}!"],
+        ["Sr. García", "Adiós, ¡hasta mañana!"]
+      ],
+      extra:["Cómo estás", "Y tú", "Buenos días"] },
+    { type:"dialog", title:"Diálogo 3. En una fiesta",
+      instr:"Pablo y Lucía se conocen. Arrastra las frases a los huecos.",
+      scene:{ time:"21:00", text:"Una fiesta en casa de unos amigos en Sevilla." },
+      lines:[
+        ["Pablo", "¡{Buenas noches}! {Me llamo} Pablo. ¿Y tú? ¿{Cómo te llamas}?"],
+        ["Lucía", "{Me llamo} Lucía."],
+        ["Pablo", "{Encantado}."],
+        ["Lucía", "{Encantada}."],
+        [null, "(…)"],
+        ["Lucía", "Bueno, Pablo, ¡{hasta pronto|nos vemos}!"],
+        ["Pablo", "¡{Nos vemos|hasta pronto}, Lucía!"]
+      ],
+      extra:["Buenos días", "Cómo se llama"] },
+    { type:"dialog", title:"Los números",
+      instr:"Arrastra el número correcto.",
+      lines:[
+        ["", "dos + tres = {cinco}"],
+        ["", "diez − uno = {nueve}"],
+        ["", "cuatro + cuatro = {ocho}"],
+        ["", "siete − siete = {cero}"],
+        ["", "seis + cuatro = {diez}"],
+        ["", "uno + uno = {dos}"],
+        ["", "tres + cuatro = {siete}"]
+      ],
+      extra:["seis", "tres"] }
+  ]
+}
+];
+
+/* ===================================================================== */
+const REG = { all:{cls:"all", label:"General"}, es:{cls:"es", label:"España"}, la:{cls:"la", label:"Latinoamérica"} };
+const store = makeStore("victoria");   /* common/sync.js: se guarda en el servidor y en el navegador */
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtDate = d => new Date(d+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"});
+const badge = (r, label) => `<span class="rg ${REG[r].cls}">${label || (r==="all" ? "ES · LATAM" : r==="es" ? "ES" : "LATAM")}</span>`;
+const dayLabel = d => new Date(d+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"long"});
+const debSorted = () => DEBERES.filter(d=>!d.partOf).sort((a,b)=>b.date.localeCompare(a.date));
+const sorted = () => [...LESSONS].sort((a,b)=>b.date.localeCompare(a.date));
+
+function renderNav(active){
+  $("#nav-lessons").innerHTML = LESSONS.length ? "" : `<li class="navempty">Aún no hay lecciones</li>`;
+  if(LESSONS.length) $("#nav-lessons").innerHTML = sorted().map(l =>
+    `<li><a href="#${l.id}" ${active===l.id?'aria-current="page"':''}><span class="n">${l.date.slice(8,10)}</span><span>${l.title}${l.topic?`<small class="nt">${l.topic}</small>`:""}</span></a></li>`).join("");
+  document.querySelectorAll('[data-route]').forEach(a => a.toggleAttribute("aria-current", a.dataset.route===active));
+  if(active==="glosario") $('[data-route="glosario"]').setAttribute("aria-current","page");
+  $("#nav-deberes").innerHTML = DEBERES.length ? debSorted().map(d =>
+    `<li><a href="#${d.id}" ${active===d.id?'aria-current="page"':''}><span class="n">${d.date.slice(8,10)}</span><span>${dayLabel(d.date)}<small class="nt">${d.topic}</small></span></a></li>`).join("") : `<li class="navempty">Aún no hay deberes</li>`;
+}
+
+function renderHome(){
+  return `<div class="wrap home">
+    <div class="eyebrow">Lecciones de Victoria</div>
+    <h1>Clases de Español</h1>
+    <p class="lead">Aquí están todas las lecciones de Victoria: lectura, vocabulario, gramática, y ejercicios con corrección automática.</p>
+    ${LESSONS.length ? "" : `<div class="emptybox"><b>Todavía no hay lecciones.</b><span>Aquí aparecerá cada lección nueva: lectura, vocabulario, gramática y ejercicios.</span></div>`}
+    <div class="cards">${sorted().map(l => `
+      <a class="card" href="#${l.id}">
+        <span class="eyebrow">${l.topic||""}</span>
+        <h3>${l.title}</h3>
+        <p>${l.subtitle}</p>
+        <div class="chips">${(l.themes||[]).map(t=>`<span class="chip">${t}</span>`).join("")}</div>
+      </a>`).join("")}
+    </div>
+    ${DEBERES.length ? `<h2 style="font-size:24px;margin-top:40px">Deberes</h2><div class="cards" style="margin-top:14px">${debSorted().map(d=>`
+      <a class="card" href="#${d.id}"><span class="eyebrow">${d.topic}</span><h3>${dayLabel(d.date)}</h3><p>${d.instr.split(". ")[0]}.</p></a>`).join("")}</div>` : ""}
+  </div>`;
+}
+
+function renderLesson(l){
+  const S = [];  // [id, title, html]
+  const readings0 = l.readings || (l.reading ? [l.reading] : []);
+  const inRead = new Set(readings0.flatMap(r=>r.ex||[]));
+  const ex = (l.exercises||[]).map((e,ei) => inRead.has(ei) ? "" : renderExercise(l,e,ei)).join("");
+  if(l.goals && l.goals.length) S.push(["objetivos","Objetivos",`<ul class="goals">${l.goals.map(g=>`<li>${g}</li>`).join("")}</ul>`]);
+  if(l.grammar) S.push(["gramatica","Gramática",`${l.grammar.intro?`<p>${l.grammar.intro}</p>`:""}
+      ${(l.grammar.rules||[]).map(r=>`<div class="rule"><b>${r.h}</b><span>${r.t}</span>${r.ex?`<span class="ex">${r.ex}</span>`:""}</div>`).join("")}
+      ${l.grammar.regionNote?`<div class="note"><b>Variantes:</b><span>${l.grammar.regionNote}</span></div>`:""}`, "gram"]);
+  (l.sections||[]).forEach(x=>S.push([x.id, x.title, x.html]));
+  if(l.cheat) S.push(["chuleta", l.cheat.title, l.cheat.html]);
+  if(l.story){ const d = DEBERES.find(x=>x.id===l.story), r = renderDeber(d, l.noAnswers); l._gaps = r.gaps;
+    S.push(["leyenda", "Leyenda", r.html.replace(/^[\s\S]*?(?=<div class="ex-block story sheet">)/,"").replace(/\s*<\/article>\s*$/,"")]); }
+  const readings = l.readings || (l.reading ? [l.reading] : []);
+  if(readings.length) S.push(["lectura", readings.length>1?"Lecturas":"Lectura", readings.map(r=>`
+      ${r.html ? r.html : r.image ? `<figure class="orig"><img src="${r.image}" alt="${esc(r.title)}" loading="lazy"></figure>
+        <details class="txt"><summary>Texto para copiar o arrastrar palabras</summary><div class="reading">${r.paragraphs.map(p=>`<p>${p}</p>`).join("")}${r.source?`<p class="src">${r.source}</p>`:""}</div></details>`
+      : `<div class="reading"><h3>${r.title}</h3>${r.paragraphs.map(p=>`<p>${p}</p>`).join("")}${r.source?`<p class="src">${r.source}</p>`:""}</div>`}
+      ${r.note?`<div class="note"><b>Nota:</b><span>${r.note}</span></div>`:""}
+      ${(r.ex||[]).map(ei=>renderExercise(l,l.exercises[ei],ei)).join("")}`).join('<div style="height:16px"></div>')]);
+  if(l.showVocab && l.vocab && l.vocab.length) S.push(["vocabulario","Vocabulario",`<div class="tscroll"><table><thead><tr><th>Español</th><th>Русский</th><th>Ejemplo</th></tr></thead><tbody>
+      ${l.vocab.map(v=>`<tr draggable="true" class="drag" data-term="${esc(v.term.replace(/<[^>]+>/g,""))}" data-ru="${esc(v.ru)}" title="Arrastra a «Palabras nuevas»"><td class="term">${v.term} ${badge(v.r||"all", v.label)}${v.alt?`<span class="alt">${v.alt}</span>`:""}</td><td>${v.ru}</td><td class="ex">${v.ex||""}</td></tr>`).join("")}
+      </tbody></table></div>`]);
+  if(l.wordsSection) S.push(["nuevas","Palabras nuevas",`<p style="color:var(--muted);margin:0 0 12px">Las palabras que salen en clase. Escribe la palabra, la traducción y, si quieres, un ejemplo.</p>
+      <div class="dropzone" id="mw-drop">Arrastra aquí una palabra: seleccionada en el texto, de la tabla de vocabulario o de otra página.</div>
+      <div class="tscroll"><table class="mw"><thead><tr><th>Español</th><th>Русский</th><th>Ejemplo</th><th><span class="sr">Borrar</span></th></tr></thead>
+      <tbody id="mw-fixed">${(l.myWords||[]).map(w=>`<tr><td class="term">${w.term}</td><td>${w.ru}</td><td class="ex">${w.ex||""}</td><td></td></tr>`).join("")}</tbody>
+      <tbody id="mw-body"></tbody></table></div>
+      <div class="bar"><button class="btn" id="mw-add">Añadir palabra</button><button class="btn ghost" id="mw-copy">Copiar la lista</button><span class="score" id="mw-msg" aria-live="polite"></span></div>`]);
+  if(l.variants && l.variants.length) S.push(["variantes","España y Latinoamérica",`<div class="vs">${l.variants.map(v=>`<div class="row"><span class="topic">${v.topic}</span>
+        <div class="pair"><span>${badge("es")} ${v.es}</span><span>${badge("la")} ${v.la}</span></div>
+        ${v.tip?`<span class="tip">${v.tip}</span>`:""}</div>`).join("")}</div>`]);
+  if(ex) S.push(["practica","Práctica",ex]);
+  if(l.speaking && l.speaking.length) S.push(["hablar","Para hablar en clase",`<ol class="speak">${l.speaking.map(s=>`<li>${s}</li>`).join("")}</ol>`]);
+  if(l.homework) S.push(["tarea","Tarea",`<div class="hw"><p>${l.homework}</p>
+      <textarea id="hw-${l.id}" data-key="${l.id}:hw" placeholder="Puedes escribir aquí tu borrador. Se guarda en este navegador."></textarea></div>`]);
+  return `<article class="wrap">
+    <header class="lhead">
+      <div class="eyebrow">${l.kind==="pack" ? `Deberes · ${fmtDate(l.date)}` : `Clase · ${l.date.slice(0,4)}`}</div>
+      <h1>${l.title}</h1>
+      ${l.topic?`<p class="topic">${l.topic}</p>`:""}
+      <p class="lead">${l.subtitle}</p>
+      ${l.themes && l.themes.length ? `<div class="meta"><span><b>Temas:</b> ${l.themes.join(", ")}</span></div>` : ""}
+    </header>
+    <nav class="toc" aria-label="Secciones de la lección">${S.map(([id,t])=>`<a href="#${l.id}" data-sec="${id}">${t}</a>`).join("")}</nav>
+    ${S.map(([id,t,h,cls],i)=>`<section class="blk ${cls||""}" id="s-${id}"><h2><span class="k">${String(i+1).padStart(2,"0")}</span>${t}</h2>${h}</section>`).join("\n")}
+  </article>`;
+}
+
+/* Diálogo con huecos: lines = [[quién, "texto con {respuesta|otra válida}"], ...]; quién null = separador */
+function dlgData(l,e,ei){
+  if(e._d) return e._d;
+  const slots = [];
+  const lines = e.lines.map(([who,t])=>({who, parts: t.split(/(\{[^}]+\})/).filter(p=>p!=="").map(p=>{
+    if(/^\{.*\}$/.test(p)){ slots.push(p.slice(1,-1).split("|")); return {s: slots.length-1}; } return p; })}));
+  const chips = [...slots.map(a=>a[0]), ...(e.extra||[])];
+  let seed = [...(l.id+ei)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0, 7);
+  const rnd = () => (seed = (seed*1103515245+12345)>>>0) / 4294967296;
+  const order = chips.map((_,i)=>i);
+  for(let i=order.length-1;i>0;i--){ const j = Math.floor(rnd()*(i+1)); [order[i],order[j]] = [order[j],order[i]]; }
+  return e._d = {lines, slots, chips, order};
+}
+
+function dlgLine(parts){
+  /* los signos ¡ ¿ ! ? , . se quedan pegados al hueco (no se separan al cambiar de línea) */
+  const ps = parts.map(p=>typeof p==="string" ? p : {...p});
+  ps.forEach((p,i)=>{ if(typeof p==="string") return;
+    const a = ps[i-1], b = ps[i+1];
+    if(typeof a==="string"){ const m = a.match(/[¡¿]+$/); if(m){ p.pre = m[0]; ps[i-1] = a.slice(0,-m[0].length); } }
+    if(typeof b==="string"){ const m = b.match(/^[!?.,…]+/); if(m){ p.post = m[0]; ps[i+1] = b.slice(m[0].length); } } });
+  return ps.map(p=>typeof p==="string" ? p
+    : `<span style="white-space:nowrap">${p.pre||""}<span class="slot" data-s="${p.s}" tabindex="0" role="button" aria-label="Hueco ${p.s+1}"></span>${p.post||""}</span>`).join("");
+}
+function renderExercise(l,e,ei){
+  const key = (i) => `${l.id}:${ei}:${i}`;
+  const th = e.theme || "";
+  let body = "";
+  if(e.type==="gap"){
+    body = e.items.map((it,i)=>{
+      const [a,b] = it.q.split("___");
+      const v = store.get(key(i)) || "";
+      return `<li><div>${a}<input class="gap" id="g-${l.id}-${ei}-${i}" data-key="${key(i)}" data-i="${i}" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Respuesta ${i+1}">${b}
+        <span class="fb" id="fb-${l.id}-${ei}-${i}"></span></div></li>`;
+    }).join("");
+    body = `<ol class="items">${body}</ol><div class="bar"><button class="btn" data-act="check">Comprobar</button><button class="btn ghost" data-act="reveal">Ver respuestas</button><span class="score" aria-live="polite"></span></div>`;
+  } else if(e.type==="choice" || e.type==="check"){
+    const multi = e.type==="check";
+    body = `<ol class="items">${e.items.map((it,i)=>`<li><div>${it.q}<div class="opts ${multi?"multi":""}">${it.options.map((o,oi)=>`<button class="opt" data-i="${i}" data-o="${oi}" aria-pressed="false">${o}</button>`).join("")}</div><span class="fb"></span></div></li>`).join("")}</ol><div class="bar"><span class="score" aria-live="polite"></span></div>`;
+  } else if(e.type==="open"){
+    const hasModel = e.items.some(it=>it.model);
+    body = `<ol class="items">${e.items.map((it,i)=>`<li${it.letter?` class="lt" data-l="${it.letter}"`:""}><div>${it.q}<textarea id="o-${l.id}-${ei}-${i}" data-key="${key(i)}" aria-label="Tu respuesta ${i+1}">${esc(store.get(key(i))||"")}</textarea>${it.model?`<div class="model" hidden><b>Modelo:</b> ${it.model}</div>`:""}</div></li>`).join("")}</ol>${hasModel?`<div class="bar"><button class="btn ghost" data-act="model">Ver modelos</button></div>`:""}`;
+  } else if(e.type==="matchimg"){
+    body = `<div class="panels">${e.panels.map((p,i)=>`<figure class="panel"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"><select id="m-${l.id}-${ei}-${i}" data-key="${key(i)}" data-i="${i}" aria-label="Frase para el dibujo ${i+1}"><option value="">–</option>${e.sentences.map((_,si)=>`<option ${store.get(key(i))==String(si+1)?"selected":""}>${si+1}</option>`).join("")}</select></figure>`).join("")}</div>
+      <ol class="sent">${e.sentences.map(s=>`<li>${s}</li>`).join("")}</ol><div class="bar"><button class="btn" data-act="check">Comprobar</button><span class="score" aria-live="polite"></span></div>`;
+  } else if(e.type==="match"){
+    body = `<div class="mtab"><div class="mleft">${e.left.map((w,i)=>`<span><b>${"abcdefgh"[i]}.</b> ${w}</span>`).join("")}</div>
+      <ol class="mright">${e.right.map((d,i)=>`<li><select id="mt-${l.id}-${ei}-${i}" data-key="${key(i)}" data-i="${i}" aria-label="Letra para: ${esc(d.t)}"><option value=""></option>${e.left.map((_,li)=>`<option ${store.get(key(i))==="abcdefgh"[li]?"selected":""}>${"abcdefgh"[li]}</option>`).join("")}</select><span>${d.t}</span></li>`).join("")}</ol></div>
+      <div class="bar"><button class="btn" data-act="check">Comprobar</button>${l.noAnswers?"":`<button class="btn ghost" data-act="reveal">Ver respuestas</button>`}<span class="score" aria-live="polite"></span></div>`;
+  } else if(e.type==="table3"){
+    body = `<div class="tscroll t3"><table><thead><tr>${e.head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${e.rows.map((r,ri)=>`<tr>${r.cells.map((c,ci)=>c===null
+      ? `<td class="in"><textarea id="t3-${l.id}-${ei}-${ri}" data-key="${key(ri)}" aria-label="${e.head[ci]}, fila ${ri+1}">${esc(store.get(key(ri))||"")}</textarea><div class="model" hidden>${r.model}</div></td>`
+      : `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="bar"><button class="btn ghost" data-act="model">Ver modelos</button></div>`;
+  } else if(e.type==="dialog"){
+    const d = dlgData(l,e,ei);
+    body = `${e.scene?`<p class="dlg-scene">${e.scene.time?`<span class="time">${e.scene.time}</span>`:""}<span>${e.scene.text||""}</span></p>`:""}
+      <ol class="dlg">${d.lines.map(x=>x.who===null ? `<li class="sep">${x.parts.join("")}</li>`
+        : `<li>${x.who?`<span class="who">${x.who}:</span>`:""}${dlgLine(x.parts)}</li>`).join("")}</ol>
+      <div class="bank" aria-label="Frases">${d.order.map(c=>`<button type="button" class="chipd" draggable="true" data-c="${c}">${d.chips[c]}</button>`).join("")}</div>
+      <div class="bar"><button class="btn" data-act="check">Comprobar</button><button class="btn ghost" data-act="reset">Empezar de nuevo</button><span class="score" aria-live="polite"></span></div>`;
+  }
+  if(th==="mas"){
+    const head = `${e.band?`<div class="mband">${e.band}</div>`:""}${e.title?`<h3>${e.title}</h3>`:""}${e.image?`<figure class="mimg"><img src="${e.image}" alt="${esc(e.alt||"")}" loading="lazy">${e.tag?`<span class="mtag">${e.tag}</span>`:""}</figure>`:""}`;
+    return `<div class="ex-block mas" data-lesson="${l.id}" data-ex="${ei}">${head}${e.box?`<div class="mbox">${e.context||""}${body}</div>`:`${e.context||""}${body}`}</div>`;
+  }
+  const head = th==="aula"
+    ? `${e.band?`<div class="band">${e.band}</div>`:""}${e.num?`<h3 class="ah"><span class="pill">${e.num}</span>${e.title}</h3>`:""}<p class="instr">${e.letter?`<b class="let">${e.letter}.</b> `:""}${e.instr}</p>`
+    : `<h3>${e.title}</h3><p class="instr">${e.instr}</p>`;
+  return `<div class="ex-block ${th}" data-lesson="${l.id}" data-ex="${ei}">${head}${e.context||""}${body}</div>`;
+}
+
+const norm = s => s.trim().toLowerCase().replace(/\s+/g," ");
+const plain = s => norm(s).normalize("NFD").replace(/[̀-ͯ]/g,"");
+
+function checkGap(block, ex, i){
+  const inp = block.querySelector(`input[data-i="${i}"]`), fb = inp.parentElement.querySelector(".fb");
+  const v = inp.value; const it = ex.items[i];
+  inp.classList.remove("ok","bad","warn"); fb.className = "fb";
+  if(!v.trim()){ fb.textContent = ""; return 0; }
+  if(it.a.some(a=>norm(a)===norm(v))){ inp.classList.add("ok"); fb.classList.add("ok"); fb.textContent = "Correcto."; return 1; }
+  if(it.a.some(a=>plain(a)===plain(v))){ inp.classList.add("warn"); fb.classList.add("warn"); fb.textContent = "Casi: revisa la tilde (a veces cambia el tiempo: trabaje ≠ trabajé)."; return 0; }
+  inp.classList.add("bad"); fb.classList.add("bad"); fb.textContent = it.hint ? "Todavía no. Pista: "+it.hint : "Todavía no. Piensa: ¿hecho nuevo o algo ya sabido / hipotético?"; return 0;
+}
+
+const loadMW = id => { try{ return JSON.parse(store.get(id+":words")||"[]"); }catch(e){ return []; } };
+function bindMyWords(l){
+  if(!document.getElementById("mw-body")) return;
+  const key = l.id+":words", body = $("#mw-body"), msg = $("#mw-msg");
+  let rows = loadMW(l.id);
+  if(!rows.length) rows = [{term:"",ru:"",ex:""}];
+  const save = () => store.set(key, JSON.stringify(rows.filter(r=>r.term.trim()||r.ru.trim()||r.ex.trim())));
+  const draw = () => {
+    body.innerHTML = rows.map((r,i)=>`<tr>
+      <td><input class="mwi" id="mw-${l.id}-${i}-term" data-i="${i}" data-f="term" value="${esc(r.term)}" placeholder="palabra" aria-label="Palabra ${i+1}"></td>
+      <td><input class="mwi" id="mw-${l.id}-${i}-ru" data-i="${i}" data-f="ru" value="${esc(r.ru)}" placeholder="перевод" aria-label="Перевод ${i+1}"></td>
+      <td><input class="mwi" id="mw-${l.id}-${i}-ex" data-i="${i}" data-f="ex" value="${esc(r.ex)}" placeholder="ejemplo" aria-label="Ejemplo ${i+1}"></td>
+      <td><button class="del" data-i="${i}" aria-label="Borrar fila ${i+1}" title="Borrar">×</button></td></tr>`).join("");
+  };
+  draw();
+  window.__mwReload = k => { if(k!==key || body.contains(document.activeElement)) return; rows = loadMW(l.id); if(!rows.length) rows = [{term:"",ru:"",ex:""}]; draw(); };
+  const addWord = (term, ru="") => {
+    term = term.replace(/\s+/g," ").trim().replace(/^[«"¿¡(\-—]+|[»".,;:!?)\-—]+$/g,"");
+    if(!term || term.length > 80) return;
+    if(rows.some(r=>plain(r.term)===plain(term))){ msg.textContent = "Ya está en la lista."; return; }
+    const last = rows[rows.length-1];
+    if(last && !last.term.trim() && !last.ru.trim()){ last.term = term; last.ru = ru; } else rows.push({term, ru, ex:""});
+    save(); draw(); msg.textContent = `Añadida: ${term}`;
+  };
+  const zone = $("#mw-drop"), sec = $("#s-nuevas");
+  ["dragenter","dragover"].forEach(ev=>sec.addEventListener(ev, e=>{ e.preventDefault(); zone.classList.add("over"); }));
+  sec.addEventListener("dragleave", e=>{ if(!sec.contains(e.relatedTarget)) zone.classList.remove("over"); });
+  sec.addEventListener("drop", e=>{
+    e.preventDefault(); zone.classList.remove("over");
+    const j = e.dataTransfer.getData("application/x-palabra");
+    if(j){ try{ const w = JSON.parse(j); addWord(w.term, w.ru); return; }catch(err){} }
+    addWord(e.dataTransfer.getData("text/plain") || "");
+  });
+  document.querySelectorAll("tr.drag").forEach(tr=>tr.addEventListener("dragstart", e=>{
+    e.dataTransfer.setData("application/x-palabra", JSON.stringify({term:tr.dataset.term, ru:tr.dataset.ru}));
+    e.dataTransfer.setData("text/plain", tr.dataset.term);
+    e.dataTransfer.effectAllowed = "copy";
+  }));
+  body.addEventListener("input", e=>{ const t=e.target; if(!t.dataset.f) return; rows[+t.dataset.i][t.dataset.f]=t.value; save(); });
+  body.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.matches(".mwi")){ e.preventDefault(); $("#mw-add").click(); } });
+  body.addEventListener("click", e=>{ const b=e.target.closest(".del"); if(!b) return; rows.splice(+b.dataset.i,1); if(!rows.length) rows=[{term:"",ru:"",ex:""}]; save(); draw(); });
+  $("#mw-add").addEventListener("click", ()=>{ rows.push({term:"",ru:"",ex:""}); draw(); body.querySelector(`#mw-${l.id}-${rows.length-1}-term`).focus(); });
+  $("#mw-copy").addEventListener("click", async ()=>{
+    const all = [...(l.myWords||[]), ...rows].filter(r=>r.term.trim());
+    const text = `${l.title}: palabras nuevas\n` + all.map(r=>`${r.term.trim()} — ${r.ru.trim()}${r.ex&&r.ex.trim()?` (${r.ex.trim()})`:""}`).join("\n");
+    try{ await navigator.clipboard.writeText(text); msg.textContent = "Copiado."; }
+    catch(err){ msg.textContent = "No se pudo copiar automáticamente."; }
+  });
+}
+
+function bindLesson(l){
+  document.querySelectorAll(".ex-block").forEach(block=>{
+    if(block.dataset.ex===undefined) return;
+    const ei = +block.dataset.ex, ex = l.exercises[ei], score = block.querySelector(".score");
+    if(ex.type==="gap"){
+      block.addEventListener("input", e=>{ if(e.target.dataset.key) store.set(e.target.dataset.key, e.target.value); });
+      block.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target.matches(".gap")) checkGap(block, ex, +e.target.dataset.i); });
+      block.addEventListener("focusout", e=>{ if(e.target.matches(".gap") && e.target.value.trim()) checkGap(block, ex, +e.target.dataset.i); });
+      block.querySelector('[data-act="check"]').addEventListener("click", ()=>{
+        let ok = 0; ex.items.forEach((_,i)=> ok += checkGap(block, ex, i));
+        score.textContent = `${ok} / ${ex.items.length} correctas`;
+      });
+      block.querySelector('[data-act="reveal"]').addEventListener("click", ()=>{
+        ex.items.forEach((it,i)=>{ const fb = block.querySelector(`input[data-i="${i}"]`).parentElement.querySelector(".fb");
+          const inp = block.querySelector(`input[data-i="${i}"]`);
+          if(!inp.classList.contains("ok")){ fb.className = "fb warn"; fb.textContent = "Respuesta: " + it.a.join(" / "); } });
+      });
+    }
+    if(ex.type==="check"){
+      block.addEventListener("click", e=>{
+        const b = e.target.closest(".opt"); if(!b) return;
+        const i = +b.dataset.i, it = ex.items[i], li = b.closest("li"), fb = li.querySelector(".fb");
+        b.setAttribute("aria-pressed", b.getAttribute("aria-pressed")==="true" ? "false" : "true");
+        const sel = [...li.querySelectorAll('.opt[aria-pressed="true"]')].map(x=>+x.dataset.o);
+        li.querySelectorAll(".opt").forEach(x=>x.classList.remove("ok","bad"));
+        const wrong = sel.filter(o=>!it.correct.includes(o));
+        wrong.forEach(o=>li.querySelector(`.opt[data-o="${o}"]`).classList.add("bad"));
+        const done = !wrong.length && sel.length===it.correct.length;
+        if(done) sel.forEach(o=>li.querySelector(`.opt[data-o="${o}"]`).classList.add("ok"));
+        fb.className = "fb " + (done ? "ok" : wrong.length ? "bad" : "warn");
+        fb.textContent = !sel.length ? "" : done ? (it.why||"Correcto.") : wrong.length ? "Revisa la opción marcada en rojo." : "Bien, pero falta otra opción.";
+        li.dataset.done = done ? "1" : "";
+        score.textContent = `${block.querySelectorAll('li[data-done="1"]').length} / ${ex.items.length}`;
+      });
+    }
+    if(ex.type==="matchimg"){
+      block.addEventListener("change", e=>{ if(e.target.dataset.key){ store.set(e.target.dataset.key, e.target.value); e.target.classList.remove("ok","bad"); } });
+      block.querySelector('[data-act="check"]').addEventListener("click", ()=>{
+        let ok = 0;
+        block.querySelectorAll("select").forEach(s=>{ s.classList.remove("ok","bad"); if(!s.value) return;
+          const r = +s.value === ex.panels[+s.dataset.i].answer; s.classList.add(r?"ok":"bad"); ok += r; });
+        score.textContent = `${ok} / ${ex.panels.length} correctas`;
+      });
+    }
+    if(ex.type==="match"){
+      const chk = () => { let ok = 0; block.querySelectorAll("select").forEach(sl=>{ sl.classList.remove("ok","bad"); if(!sl.value) return;
+        const r = sl.value === ex.right[+sl.dataset.i].a; sl.classList.add(r?"ok":"bad"); ok += r; }); score.textContent = `${ok} / ${ex.right.length} correctas`; };
+      block.addEventListener("change", e=>{ if(e.target.dataset.key){ store.set(e.target.dataset.key, e.target.value); e.target.classList.remove("ok","bad"); } });
+      block.querySelector('[data-act="check"]').addEventListener("click", chk);
+      const rv = block.querySelector('[data-act="reveal"]'); if(rv) rv.addEventListener("click", ()=>{ block.querySelectorAll("select").forEach(sl=>{ sl.value = ex.right[+sl.dataset.i].a; store.set(sl.dataset.key, sl.value); }); chk(); });
+    }
+    if(ex.type==="dialog"){
+      const d = dlgData(l,ex,ei), K = s => `${l.id}:${ei}:${s}`, bank = block.querySelector(".bank");
+      const placed = {};
+      d.slots.forEach((_,s)=>{ const v = store.get(K(s)); if(v!==null && v!=="" && d.chips[+v]!==undefined && !Object.values(placed).includes(+v)) placed[s] = +v; });
+      let sel = null;
+      const draw = () => {
+        const used = new Set(Object.values(placed));
+        block.querySelectorAll(".slot").forEach(sl=>{ const c = placed[+sl.dataset.s];
+          sl.textContent = c===undefined ? "" : d.chips[c]; sl.classList.toggle("filled", c!==undefined); sl.draggable = c!==undefined; });
+        block.querySelectorAll(".chipd").forEach(b=>{ b.classList.toggle("used", used.has(+b.dataset.c)); b.classList.toggle("sel", sel===+b.dataset.c); });
+      };
+      const save = s => store.set(K(s), placed[s]===undefined ? "" : String(placed[s]));
+      const clearMarks = () => { block.querySelectorAll(".slot").forEach(x=>x.classList.remove("ok","bad")); score.textContent = ""; };
+      const put = (s, c) => {
+        Object.keys(placed).forEach(k=>{ if(placed[k]===c && +k!==s){ delete placed[k]; save(+k); } });
+        placed[s] = c; save(s); sel = null; clearMarks(); draw();
+      };
+      const take = s => { delete placed[s]; save(s); clearMarks(); draw(); };
+      block.addEventListener("click", e=>{
+        const ch = e.target.closest(".chipd"), sl = e.target.closest(".slot");
+        if(ch){ sel = sel===+ch.dataset.c ? null : +ch.dataset.c; draw(); }
+        else if(sl){ const s = +sl.dataset.s; if(sel!==null) put(s, sel); else if(placed[s]!==undefined) take(s); }
+      });
+      block.addEventListener("keydown", e=>{ if((e.key==="Enter"||e.key===" ") && e.target.matches(".slot")){ e.preventDefault(); e.target.click(); } });
+      block.addEventListener("dragstart", e=>{
+        const ch = e.target.closest(".chipd"), sl = e.target.closest(".slot");
+        const c = ch ? +ch.dataset.c : sl && placed[+sl.dataset.s]!==undefined ? placed[+sl.dataset.s] : null;
+        if(c===null) return;
+        e.dataTransfer.setData("text/x-chip", String(c)); e.dataTransfer.setData("text/plain", d.chips[c]); e.dataTransfer.effectAllowed = "move";
+      });
+      const zone = e => e.target.closest && (e.target.closest(".slot") || e.target.closest(".bank"));
+      block.addEventListener("dragover", e=>{ const z = zone(e); if(!z) return; e.preventDefault(); block.querySelectorAll(".over").forEach(x=>x!==z&&x.classList.remove("over")); z.classList.add("over"); });
+      block.addEventListener("dragleave", e=>{ const z = zone(e); if(z && !z.contains(e.relatedTarget)) z.classList.remove("over"); });
+      block.addEventListener("drop", e=>{
+        const z = zone(e); if(!z) return; e.preventDefault(); z.classList.remove("over");
+        const raw = e.dataTransfer.getData("text/x-chip"); if(raw==="") return; const c = +raw;
+        if(z.classList.contains("slot")) put(+z.dataset.s, c);
+        else { const k = Object.keys(placed).find(k=>placed[k]===c); if(k!==undefined) take(+k); }
+      });
+      block.querySelector('[data-act="check"]').addEventListener("click", ()=>{
+        let ok = 0;
+        block.querySelectorAll(".slot").forEach(sl=>{ const s = +sl.dataset.s, c = placed[s]; sl.classList.remove("ok","bad");
+          if(c===undefined) return; const r = d.slots[s].some(a=>norm(a)===norm(d.chips[c])); sl.classList.add(r?"ok":"bad"); ok += r; });
+        score.textContent = `${ok} / ${d.slots.length} correctas`;
+      });
+      block.querySelector('[data-act="reset"]').addEventListener("click", ()=>{ Object.keys(placed).forEach(k=>{ delete placed[k]; save(+k); }); sel = null; clearMarks(); draw(); });
+      draw();
+    }
+    if(ex.type==="table3"){
+      block.addEventListener("input", e=>{ if(e.target.dataset.key) store.set(e.target.dataset.key, e.target.value); });
+      block.querySelector('[data-act="model"]').addEventListener("click", ev=>{
+        const ms = block.querySelectorAll(".model"); const show = ms[0].hidden;
+        ms.forEach(m=>m.hidden = !show); ev.target.textContent = show ? "Ocultar modelos" : "Ver modelos";
+      });
+    }
+    if(ex.type==="choice"){
+      block.addEventListener("click", e=>{
+        const b = e.target.closest(".opt"); if(!b) return;
+        const i = +b.dataset.i, o = +b.dataset.o, it = ex.items[i];
+        const li = b.closest("li"), fb = li.querySelector(".fb");
+        li.querySelectorAll(".opt").forEach(x=>{ x.classList.remove("ok","bad"); x.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed","true");
+        const right = o===it.correct;
+        b.classList.add(right?"ok":"bad");
+        fb.className = "fb " + (right?"ok":"bad");
+        fb.textContent = right ? (it.why||"Correcto.") : "Prueba otra vez.";
+        li.dataset.done = right ? "1" : "";
+        const done = block.querySelectorAll('li[data-done="1"]').length;
+        score.textContent = `${done} / ${ex.items.length}`;
+      });
+    }
+    if(ex.type==="open"){
+      block.addEventListener("input", e=>{ if(e.target.dataset.key) store.set(e.target.dataset.key, e.target.value); });
+      const mb = block.querySelector('[data-act="model"]');
+      if(mb) mb.addEventListener("click", ev=>{
+        const ms = block.querySelectorAll(".model"); const show = ms[0].hidden;
+        ms.forEach(m=>m.hidden = !show); ev.target.textContent = show ? "Ocultar modelos" : "Ver modelos";
+      });
+    }
+  });
+  bindMyWords(l);
+  if(l.story) bindDeber(DEBERES.find(x=>x.id===l.story), l._gaps);
+  const hw = document.getElementById("hw-"+l.id);
+  if(hw){ hw.value = store.get(hw.dataset.key) || ""; hw.addEventListener("input", ()=>store.set(hw.dataset.key, hw.value)); }
+  document.querySelectorAll(".toc a").forEach(a=>a.addEventListener("click", e=>{
+    e.preventDefault(); document.getElementById("s-"+a.dataset.sec).scrollIntoView({behavior:"smooth", block:"start"});
+  }));
+}
+
+
+/* =====================================================================
+   DEBERES
+   Texto con huecos: [n|infinitivo|respuesta] es un hueco (varias
+   respuestas válidas separadas por "/"); **texto** marca expresiones
+   de tiempo. Cada párrafo es una cadena.
+   ===================================================================== */
+const DEBERES = [];
+
+function renderDeber(d, noAns){
+  const gaps = [];
+  const paras = d.paragraphs.map(p => p
+    .replace(/\*\*(.+?)\*\*/g, '<strong class="tm">$1</strong>')
+    .replace(/\[(\d+)\|([^|\]]+)\|([^\]]+)\]/g, (m, n, inf, ans) => {
+      gaps.push({n, a: ans.split("/")});
+      const k = `${d.id}:${n}`;
+      return `<span class="tg"><sup>${n}</sup><input class="gap tgi" id="t-${d.id}-${n}" data-key="${k}" data-n="${n}" value="${esc(store.get(k)||"")}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Hueco ${n}: ${inf}"><span class="inf">(${inf})</span><span class="sol" hidden></span></span>`;
+    }));
+  return { gaps, html: `<article class="wrap">
+    <div class="eyebrow">Deberes · ${d.topic} · ${fmtDate(d.date)}</div>
+    <div class="ex-block story sheet">
+      <h1 class="sh"><span class="dot"></span>${d.title}</h1>
+      <p class="shs">${d.sheetInstr || "Completa el texto con los verbos en pretérito indefinido."}</p>
+      ${paras.map(p=>`<p>${p}</p>`).join("")}
+      <div class="bar"><button class="btn" id="d-check">Comprobar</button>${noAns?"":`<button class="btn ghost" id="d-reveal">Ver respuestas</button>`}<button class="btn ghost" id="d-reset">Borrar todo</button><span class="score" id="d-score" aria-live="polite"></span></div>
+    </div>
+  </article>` };
+}
+function bindDeber(d, gaps){
+  const byN = Object.fromEntries(gaps.map(g=>[g.n, g]));
+  const score = $("#d-score");
+  const check = inp => {
+    const g = byN[inp.dataset.n], v = inp.value;
+    inp.classList.remove("ok","bad");
+    inp.removeAttribute("aria-invalid");
+    if(!v.trim()) return null;
+    const ok = g.a.some(a=>norm(a)===norm(v));
+    inp.classList.add(ok ? "ok" : "bad");
+    if(!ok) inp.setAttribute("aria-invalid","true");
+    inp.title = ok ? "Correcto" : (g.a.some(a=>plain(a)===plain(v)) ? "Incorrecto: revisa la tilde" : "Incorrecto");
+    return ok;
+  };
+  const all = () => [...document.querySelectorAll(".tgi")];
+  const tally = () => { const r = all().map(check); const ok = r.filter(x=>x===true).length, bad = r.filter(x=>x===false).length;
+    score.textContent = `${ok} de ${gaps.length} correctas` + (bad ? ` · ${bad} con error` : ""); };
+  all().forEach(inp=>{
+    if(inp.value) check(inp);
+    inp.addEventListener("input", ()=>{ store.set(inp.dataset.key, inp.value); inp.classList.remove("ok","bad"); });
+    inp.addEventListener("blur", ()=>check(inp));
+    inp.addEventListener("keydown", e=>{ if(e.key==="Enter"){ check(inp); const n = all()[all().indexOf(inp)+1]; if(n) n.focus(); } });
+  });
+  $("#d-check").addEventListener("click", tally);
+  if(document.getElementById("d-reveal")) $("#d-reveal").addEventListener("click", e=>{
+    const sols = document.querySelectorAll(".story .sol"); const show = sols[0].hidden;
+    all().forEach(inp=>{ const s = inp.parentElement.querySelector(".sol"); s.textContent = byN[inp.dataset.n].a[0]; s.hidden = !show || inp.classList.contains("ok"); });
+    e.target.textContent = show ? "Ocultar respuestas" : "Ver respuestas";
+  });
+  let armed = false;
+  $("#d-reset").addEventListener("click", e=>{
+    if(!armed){ armed = true; e.target.textContent = "¿Seguro? Pulsa otra vez"; setTimeout(()=>{ armed=false; e.target.textContent="Borrar todo"; }, 3000); return; }
+    all().forEach(inp=>{ inp.value=""; store.set(inp.dataset.key,""); inp.classList.remove("ok","bad"); });
+    document.querySelectorAll(".story .sol").forEach(s=>s.hidden=true); score.textContent=""; armed=false; e.target.textContent="Borrar todo";
+  });
+}
+
+let gFilter = "todo", gQuery = "", gOpen = null;
+const loadGW = () => { try{ return JSON.parse(store.get("glosario:words")||"[]"); }catch(e){ return []; } };
+const saveGW = a => store.set("glosario:words", JSON.stringify(a));
+function bindGlossaryAdd(){
+  if(!$("#addw")) return;
+  const msg = $("#aw-msg");
+  $("#addw").addEventListener("submit", e=>{
+    e.preventDefault();
+    const term = $("#aw-t").value.replace(/\s+/g," ").trim(), ru = $("#aw-r").value.trim(), ex = $("#aw-e").value.trim(), lid = $("#aw-l").value;
+    if(!term){ $("#aw-t").focus(); return; }
+    const all = loadGW();
+    const l = LESSONS.find(x=>x.id===lid);
+    const dup = [...(l.vocab||[]), ...(l.myWords||[]), ...all.filter(w=>w.l===lid)].some(w=>plain(String(w.term).replace(/<[^>]+>/g,""))===plain(term));
+    if(dup){ msg.textContent = `«${term}» ya está en la clase del ${l.title}.`; return; }
+    all.push({id: Date.now().toString(36), l: lid, term, ru, ex});
+    saveGW(all);
+    $("#aw-t").value = $("#aw-r").value = $("#aw-e").value = "";
+    $("#aw-t").focus();
+    gOpen = lid; fillGlossary();
+    msg.textContent = `Añadida: ${term} (${l.title})`;
+  });
+  $("#glist").addEventListener("click", e=>{
+    const b = e.target.closest(".gdel"); if(!b) return;
+    const all = loadGW(), w = all.find(x=>x.id===b.dataset.id);
+    if(!w) return;
+    saveGW(all.filter(x=>x.id!==w.id)); gOpen = w.l; fillGlossary();
+    msg.textContent = `Borrada: ${w.term}`;
+  });
+}
+function renderGlossary(){
+  return `<div class="wrap">
+    <div class="eyebrow">Herramienta</div>
+    <h1 style="font-size:clamp(30px,5vw,44px);margin:10px 0">Glosario</h1>
+    <p class="lead">El vocabulario de cada clase, ordenado por fechas.</p>
+    ${LESSONS.length ? `<form class="addw" id="addw" autocomplete="off">
+      <h2>Añadir una palabra</h2>
+      <div class="row">
+        <select id="aw-l" aria-label="Clase">${sorted().map(l=>`<option value="${l.id}">${l.title}</option>`).join("")}</select>
+        <input id="aw-t" placeholder="Palabra en español" aria-label="Palabra en español" required>
+        <input id="aw-r" placeholder="Перевод" aria-label="Перевод">
+        <input id="aw-e" placeholder="Ejemplo (opcional)" aria-label="Ejemplo">
+      </div>
+      <div class="bar"><button class="btn" type="submit">Añadir</button><span class="score" id="aw-msg" aria-live="polite"></span></div>
+    </form>` : ""}
+    <div class="filters">
+      <input id="gq" type="search" placeholder="Buscar en español o en ruso" aria-label="Buscar">
+      <button class="fbtn" data-f="todo">Todo</button>
+      <button class="fbtn" data-f="es">España</button>
+      <button class="fbtn" data-f="la">Latinoamérica</button>
+    </div>
+    <div id="glist"></div></div>`;
+}
+function fillGlossary(){
+  const q = plain(gQuery);
+  const keep = v => {
+    if(gFilter==="es" && !(v.r==="es" || !v.r || v.r==="all")) return false;
+    if(gFilter==="la" && !(v.r==="la" || !v.r || v.r==="all" || (v.alt && /latinoam|méxico|argentina/i.test(v.alt)))) return false;
+    if(q && !plain(v.term+" "+v.ru+" "+(v.alt||"")+" "+(v.ex||"")).replace(/<[^>]+>/g,"").includes(q)) return false;
+    return true;
+  };
+  const mine = loadGW();
+  const groups = sorted().map(l=>({ l, words: [...(l.vocab||[]), ...(l.myWords||[]), ...mine.filter(w=>w.l===l.id).map(w=>({...w, mine:true}))].filter(keep) })).filter(g=>g.words.length);
+  const total = LESSONS.reduce((n,l)=>n+(l.vocab||[]).length,0) + mine.length;
+  $("#glist").innerHTML = groups.length ? groups.map(({l,words})=>`
+    <details class="gday" ${q||gOpen===l.id?"open":""}><summary><b>${l.title}</b>${l.topic?`<span>${l.topic}</span>`:""}<em>${words.length} palabras</em></summary>
+    <div class="tscroll"><table><thead><tr><th>Español</th><th>Русский</th><th>Ejemplo</th></tr></thead><tbody>${
+      words.map(v=>v.mine
+        ? `<tr><td class="term">${esc(v.term)}<span class="mine">mía</span></td><td>${esc(v.ru||"")}</td><td class="ex">${esc(v.ex||"")}<button class="gdel" data-id="${v.id}" aria-label="Borrar ${esc(v.term)}" title="Borrar">×</button></td></tr>`
+        : `<tr><td class="term">${v.term} ${v.r && v.r!=="all" ? badge(v.r, v.label) : ""}${v.alt?`<span class="alt">${v.alt}</span>`:""}</td><td>${v.ru}</td><td class="ex">${v.ex||""}</td></tr>`).join("")
+    }</tbody></table><p class="glink"><a href="#${l.id}">Ir a la clase del ${l.title}</a></p></div></details>`).join("")
+    : `<p class="empty">${total ? "No hay palabras que coincidan." : "Todavía no hay palabras. Aparecerán aquí con cada clase."}</p>`;
+  document.querySelectorAll(".fbtn").forEach(b=>b.setAttribute("aria-pressed", b.dataset.f===gFilter));
+}
+
+function route(){
+  const h = location.hash.slice(1) || "inicio";
+  const v = $("#view");
+  const l = LESSONS.find(x=>x.id===h);
+  if(l){ v.innerHTML = renderLesson(l); bindLesson(l); renderNav(l.id); }
+  else if(DEBERES.find(x=>x.id===h)){
+    const d = DEBERES.find(x=>x.id===h);
+    if(d.partOf){ location.replace("#"+d.partOf); return; }
+    if(d.kind==="pack"){ v.innerHTML = renderLesson(d); bindLesson(d); renderNav(d.id); }
+    else { const r = renderDeber(d); v.innerHTML = r.html; bindDeber(d, r.gaps); renderNav(d.id); }
+  }
+  else if(h==="glosario"){
+    gOpen = null; v.innerHTML = renderGlossary(); renderNav("glosario"); fillGlossary(); bindGlossaryAdd();
+    $("#gq").addEventListener("input", e=>{ gQuery = e.target.value; fillGlossary(); });
+    document.querySelectorAll(".fbtn").forEach(b=>b.addEventListener("click", ()=>{ gFilter = b.dataset.f; fillGlossary(); }));
+  }
+  else { v.innerHTML = renderHome(); renderNav("inicio"); }
+  window.scrollTo(0,0);
+}
+
+/* Bloc de notas: pestaña fija a la derecha, se despliega como un menú */
+(function(){
+  const tab = document.createElement("button");
+  tab.id = "nb-tab"; tab.type = "button"; tab.setAttribute("aria-expanded","false"); tab.setAttribute("aria-controls","nb");
+  tab.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>Notas`;
+  const nb = document.createElement("aside");
+  nb.id = "nb"; nb.setAttribute("aria-label","Notas");
+  nb.innerHTML = `<header><b>Notas</b><button type="button" class="x" id="nb-close" aria-label="Cerrar">×</button></header>
+    <div class="nbw"><textarea id="nb-txt" aria-label="Notas" placeholder="Apunta aquí lo que surja en clase…"></textarea><div class="nbhl" aria-hidden="true"></div></div>`;
+  document.body.append(tab, nb);
+  const txt = nb.querySelector("#nb-txt");
+  const hl = nb.querySelector(".nbhl");
+  const isDay = l => /^\d{1,2} de [a-záéíóú]+$/.test(l.trim());
+  const paint = () => { hl.innerHTML = txt.value.split("\n").map(l=>isDay(l)?`<span class="nbd">${esc(l)}</span>`:esc(l)).join("\n") + "\n"; hl.scrollTop = txt.scrollTop; };
+  const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  const clean = v => {
+    const out = [], seen = new Set();
+    v.replace(/^— (\d{1,2} de [a-záéíóú]+) —$/gm, "$1").split("\n").forEach(l=>{
+      const t = l.trim(), m = t.match(/^(\d{1,2}) de ([a-z]*)$/);
+      if(m && !MESES.includes(m[2]) && MESES.some(x=>x.startsWith(m[2]))) return;   // fecha a medio borrar
+      if(m && MESES.includes(m[2])){ if(seen.has(t)) return; seen.add(t); }
+      out.push(l);
+    });
+    return out.join("\n").replace(/\n{3,}/g,"\n\n").replace(/^\n+/,"");
+  };
+  txt.value = clean(store.get("notas") || "");
+  store.set("notas", txt.value);
+  paint();
+  window.__nbReload = () => {
+    const a = txt.selectionStart, b = txt.selectionEnd, top = txt.scrollTop;
+    txt.value = clean(store.get("notas") || "");
+    if(document.activeElement===txt) txt.setSelectionRange(Math.min(a, txt.value.length), Math.min(b, txt.value.length));
+    txt.scrollTop = top; paint();
+  };
+  txt.addEventListener("input", ()=>{ store.set("notas", txt.value); paint(); });
+  txt.addEventListener("scroll", ()=>{ hl.scrollTop = txt.scrollTop; });
+  const setOpen = o => { nb.classList.toggle("open", o); tab.setAttribute("aria-expanded", String(o)); if(o) setTimeout(()=>txt.focus(), 200); else tab.focus(); };
+  tab.addEventListener("click", ()=>setOpen(!nb.classList.contains("open")));
+  nb.querySelector("#nb-close").addEventListener("click", ()=>setOpen(false));
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape" && nb.classList.contains("open")) setOpen(false); });
+  const today = () => new Date().toLocaleDateString("es-ES",{day:"numeric",month:"long"});
+  txt.addEventListener("beforeinput", e=>{
+    if(!/^insert/.test(e.inputType||"insertText")) return;
+    const d = today();
+    if(txt.value.split("\n").some(l=>l.trim()===d)) return;
+    const v = txt.value.replace(/\s+$/,"");
+    txt.value = (v ? v+"\n\n" : "") + `${d}\n`;
+    txt.selectionStart = txt.selectionEnd = txt.value.length;
+  });
+})();
+/* Cambios que llegan del servidor (otro dispositivo): actualizar lo que se ve */
+store.onRemote(keys => {
+  const act = document.activeElement;
+  keys.forEach(k => {
+    if(k==="notas"){ if(window.__nbReload) window.__nbReload(); return; }
+    if(k==="glosario:words"){
+      if(!$("#glist") || $("#glist").contains(act)) return;
+      const open = [...document.querySelectorAll("#glist details[open] .glink a")].map(a=>a.getAttribute("href").slice(1));
+      fillGlossary();
+      document.querySelectorAll("#glist details").forEach(d=>{ const a = d.querySelector(".glink a"); if(a && open.includes(a.getAttribute("href").slice(1))) d.open = true; });
+      return;
+    }
+    if(/:words$/.test(k)){ if(window.__mwReload) window.__mwReload(k); return; }
+    document.querySelectorAll("[data-key]").forEach(el => {
+      if(el.dataset.key!==k || el===act) return;
+      el.value = store.get(k) || ""; el.classList.remove("ok","bad");
+    });
+  });
+});
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
