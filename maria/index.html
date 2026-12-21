@@ -1612,6 +1612,7 @@ function renderLesson(l){
     const did = "deb-" + d.id;
     toc.push([did, debs.length>1 ? "Deberes · " + dayLabel(d.date) : "Deberes"]);
     body += `\n<div class="debhead" id="s-${did}"><div class="eyebrow">Deberes${d.date!==l.date ? " · " + fmtDate(d.date) : ""}</div><h2>${d.topic||d.title}</h2>${d.subtitle?`<p class="lead">${d.subtitle}</p>`:""}${d._dr ? draftBar(d) : ""}</div>\n`
+      + (d.pre||"")
       + (D.length===1 && D[0][0]==="practica" ? `<section class="blk deb-ex" id="s-${d.id}-practica">${D[0][2]}</section>` : D.map(x=>sec(x, d.id + "-")).join("\n"));
   });
   const claves = (l._claves||[]).filter(c=>c.html);
