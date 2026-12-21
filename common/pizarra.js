@@ -2,8 +2,11 @@
    Se dibuja con el ratón, el trackpad (pulsado o arrastre con tres dedos), el dedo o el lápiz.
    Los trazos se guardan como vectores en el almacén común (store, clave "pizarra:<id de la clase>"),
    así se ven en todos los dispositivos (el alumno los ve a los pocos segundos).
+   El botón está siempre a la vista (como Notas) y abre la pizarra en una pestaña nueva (?pizarra=<id>):
+   en una clase, la pizarra de esa clase; en las demás páginas, una pizarra general.
    Uso: initPizarra(store, () => id de la clase abierta o null); y llamar a window.__pzUpdate() al cambiar de página. */
 function initPizarra(store, currentId){
+  const only = new URLSearchParams(location.search).get("pizarra");   /* pestaña solo con la pizarra */
   const W = 1600, H = 1000;                      /* espacio lógico de la pizarra (16:10) */
   const COLORS = ["#1d1d1d", "#1f5fbf", "#d23a2a", "#2e8b3e"];
   const SIZES = [3, 6, 12];                      /* grosor del lápiz */
@@ -11,6 +14,8 @@ function initPizarra(store, currentId){
   const css = `
 #pz-tab{position:fixed;right:0;top:calc(50% + 66px);z-index:60;writing-mode:vertical-rl;background:#34506E;color:#fff;border:0;border-radius:10px 0 0 10px;padding:14px 9px;font:inherit;font-size:14px;font-weight:600;letter-spacing:.04em;cursor:pointer;display:none;align-items:center;gap:8px;box-shadow:-2px 2px 10px rgba(0,0,0,.18)}
 #pz-tab.on{display:flex}
+html.pz-only, html.pz-only body{overflow:hidden}
+html.pz-only body > *:not(#pz){display:none !important}
 #pz-tab:hover{background:#263D55}
 #pz{position:fixed;inset:0;z-index:80;background:#E7EBEF;display:none;flex-direction:column;color:#1d1d1d;color-scheme:light}
 #pz.open{display:flex}
@@ -242,8 +247,10 @@ function initPizarra(store, currentId){
   });
 
   /* ---------- abrir / cerrar ---------- */
-  function open(){
-    id = currentId(); if(!id) return;
+  const MES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  function name(i){ const m = /(\d{4})-(\d{2})-(\d{2})/.exec(i || ""); return m ? "Pizarra · " + (+m[3]) + " " + MES[+m[2]-1] : "Pizarra"; }
+  function open(force){
+    id = force || currentId() || "general";
     key = "pizarra:" + id; strokes = load(); undo = []; recentAdd.clear(); recentDel.clear();
     pz.classList.add("open"); document.documentElement.style.overflow = "hidden";
     layout(); tab.setAttribute("aria-expanded", "true");
@@ -251,13 +258,20 @@ function initPizarra(store, currentId){
   function close(){
     if(input) commitText();
     if(saveT){ clearTimeout(saveT); saveT = null; store.set(key, JSON.stringify({ v: 1, s: strokes.map(({pts, ...s}) => s.k === "p" ? { ...s, p: enc(pts) } : s) })); }
+    if(only){ window.close(); return; }
     pz.classList.remove("open"); document.documentElement.style.overflow = ""; tab.setAttribute("aria-expanded", "false"); tab.focus();
   }
-  tab.addEventListener("click", open);
+  /* el botón abre la pizarra en otra pestaña (siempre la misma: si ya está abierta, se reutiliza) */
+  tab.addEventListener("click", () => {
+    const i = currentId() || "general";
+    const u = new URL(location.href); u.search = "?pizarra=" + encodeURIComponent(i); u.hash = "";
+    const w = window.open(u.href, "pizarra-" + location.pathname.split("/").filter(Boolean)[0]);
+    if(w) w.focus(); else open();   /* si el navegador bloquea la pestaña, se abre aquí */
+  });
   window.addEventListener("resize", () => { if(pz.classList.contains("open")) layout(); });
   document.addEventListener("keydown", e => {
     if(!pz.classList.contains("open") || input) return;
-    if(e.key === "Escape"){ e.preventDefault(); close(); return; }
+    if(e.key === "Escape" && !only){ e.preventDefault(); close(); return; }
     if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z"){ e.preventDefault(); doUndo(); return; }
     if(e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.toLowerCase();
@@ -266,6 +280,13 @@ function initPizarra(store, currentId){
   store.onRemote(keys => { if(key && keys.includes(key) && pz.classList.contains("open")) remote(); });
   setTool("pen"); setColor(0); setSize(1);
 
-  window.__pzUpdate = () => { const now = currentId(); tab.classList.toggle("on", !!now); if(pz.classList.contains("open") && now !== id) close(); };
+  if(only){
+    document.documentElement.classList.add("pz-only");
+    pz.querySelector(".pz-bar b").textContent = document.title = name(only);
+    window.__pzUpdate = () => {};
+    open(only);
+    return;
+  }
+  window.__pzUpdate = () => { tab.classList.add("on"); if(pz.classList.contains("open") && (currentId() || "general") !== id) close(); };
   window.__pzUpdate();
 }
