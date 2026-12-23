@@ -542,43 +542,74 @@ details.home-mes > .cards{margin-top:12px}
 .gday summary em{color:var(--gl);font-weight:600}
 .trw{color:var(--muted)}
 .gsrc{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-family:var(--f-mono);background:var(--gl-soft);color:var(--gl-dk);vertical-align:middle;font-weight:500}
-/* Clase 23 dic (Rodión): ejercicios con número dorado, días, meses, tiempo, mapa */
-.ex-block.oro{--o:#8C7420;--m-dark:#E6E2EC;--m-box:#FBF5DF;--m-red:#7A6418;background:#fff;color:#2b2b2b;border-color:#e6e1d2;color-scheme:light}
-.dias+.linea{margin-bottom:18px}
-.blk .rule+.ex-block{margin-top:24px}
-.oro h3{font-size:18px;line-height:1.35;display:flex;gap:12px;align-items:flex-start;color:#222}
-.oro .on{flex:none;display:grid;place-items:center;width:30px;height:30px;margin-top:-3px;background:var(--o);color:#fff;font-size:17px;transform:rotate(-4deg)}
-.oro .instr{color:#5f5f5f;margin:6px 0 14px}
-.oro .items>li::before{color:var(--o);font-weight:700}
-.oro .items.wr>li{line-height:2.1}
-.oro .gap{background:#FAF8F0;color:#2b2b2b;border-bottom-color:#b9ad84}
-.oro .gap.ok{background:#E8F5E9;border-bottom-color:#2e7d32}.oro .gap.bad{background:#FDECEA;border-bottom-color:#c62828}.oro .gap.warn{background:#FFF6DA;border-bottom-color:#c98a00}
-.oro .wbank span{background:#F3EDD3;border-color:#ddd2a6;padding:5px 12px}
-.oro .btn{background:var(--o);border-color:var(--o);color:#fff}.oro .btn.ghost{background:transparent;color:#7A6418}
-.oro .opt{background:#FAF8F0;color:#2b2b2b;border-color:#ddd6bd}
-.oro .opt.ok{background:#E8F5E9;color:#2e7d32;border-color:#2e7d32}.oro .opt.bad{background:#FDECEA;color:#c62828;border-color:#c62828}
-.oro .fb.ok{color:#2e7d32}.oro .fb.bad{color:#c62828}
-.oro .score{color:#5f5f5f}
-.oro textarea{background:#FAF8F0;color:#2b2b2b;border-color:#ddd6bd;min-height:52px}.oro .model{background:#F3EDD3;color:#2b2b2b}
+/* Rodión: un solo tono (el del sitio), página compacta en dos columnas */
+.shell{grid-template-columns:176px minmax(0,1fr)}
+.side{padding-block:20px;padding-left:max(14px, env(safe-area-inset-left,0px));padding-right:12px}
+.brand{margin-bottom:12px}.brand b{font-size:17px}.brand span{font-size:12px}
+.navlabel{margin:14px 0 6px;font-size:10px}
+.nav a{grid-template-columns:20px 1fr;padding:6px 8px;font-size:13px}.nav a.glnav{padding:8px}
+.nav .nt{display:none}
+details.mes summary{padding:6px 4px;font-size:11px;letter-spacing:.03em;gap:6px}
+main{padding-block:20px 60px;padding-left:max(16px, 2vw);padding-right:max(52px, env(safe-area-inset-right,0px))}
+.lhead h1{font-size:clamp(26px,3vw,34px);margin:4px 0}.lhead .topic{margin:0}.lhead .lead{font-size:15px;margin:4px 0 0}
+.toc{margin:10px 0 0;padding:8px 0}
+section.blk{padding-top:22px;scroll-margin-top:52px}
+section.blk>h2{font-size:23px;margin-bottom:10px}
+.lnota{font-size:14px;color:var(--muted);margin:8px 0 0}
+.ex-block.oro{--m-dark:var(--accent-soft);--m-box:var(--bg);--m-red:var(--accent);margin:0;padding:14px 18px 16px;min-width:0}
+.oro h3{font-size:17px;line-height:1.35;display:flex;gap:10px;align-items:flex-start}
+.oro .on{flex:none;display:grid;place-items:center;min-width:26px;height:26px;border-radius:7px;background:var(--accent);color:var(--surface);font-size:14px}
+.oro .instr{margin:4px 0 10px}
+.oro .items{gap:7px}.oro .items>li::before{color:var(--accent);font-weight:700}
+.oro .items.wr>li{line-height:1.9}
+.oro .gap.ok{background:var(--la-soft)}.oro .gap.bad{background:var(--es-soft)}.oro .gap.warn{background:var(--warn-soft)}
+.oro .wbank{gap:7px;margin-bottom:12px}
+.oro .wbank span{background:var(--accent-soft);border-color:transparent;box-shadow:none;border-radius:7px;color:var(--ink);padding:3px 11px;font-size:15px}
+.oro .opts{margin-top:4px;gap:6px}.oro .opt{padding:4px 11px}
+.oro .opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.oro .opt.ok{border-color:var(--ok);background:var(--la-soft);color:var(--ok)}.oro .opt.bad{border-color:var(--bad);background:var(--es-soft);color:var(--bad)}
+.oro .mtab{font-size:15px;border-radius:8px;overflow:hidden}.oro .mtab select{background:var(--surface);color:var(--accent);border-color:var(--muted)!important}
+.oro .mtab select.ok{background:var(--la-soft);border-color:var(--ok)!important}.oro .mtab select.bad{background:var(--es-soft);border-color:var(--bad)!important}
+.oro textarea{min-height:44px;margin-top:4px}
+.oro .bar{margin-top:12px}.oro .bar:empty{display:none}
 .oro .mid{text-align:center}
 .oro.ant .items>li>div{display:grid;grid-template-columns:minmax(0,130px) 96px minmax(0,130px);gap:6px;align-items:center}.oro.ant .gap.wr{width:100%!important;min-width:0;margin:0}
-@media (max-width:600px){.oro .est{display:block!important}.oro .est~.gap.wr{width:29%!important;min-width:0;margin:2px 1%;padding:2px 4px}}
-.oro .est{display:inline-block;min-width:92px}
-.oro .lt{display:inline-block;min-width:104px}
-.oro.cols .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 18px}
-.oro.texto .items>li{grid-template-columns:minmax(0,1fr);line-height:2.4}.oro.texto .items>li::before{display:none}
-.ayuda{font-size:14px;color:var(--muted);margin:12px 0}.oro .ayuda{color:#5f5f5f;margin:0 0 14px}
-.dias,.linea,.tiempos,.ests{display:grid;gap:8px;margin-bottom:12px}
-.dias{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.linea{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.tiempos{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.ests{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
-.dias>div,.linea>div,.tiempos>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center;line-height:1.35}
+.oro .est{display:inline-block;min-width:88px}
+.oro .lt{display:inline-block;min-width:96px}
+.oro.cols .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:2px 16px}
+.oro.cols2 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:8px 16px}
+.oro.fila .items>li>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 12px}.oro.fila .opts{margin:0}.oro.fila .fb:empty{display:none}
+.oro .est~.gap.wr{width:calc((100% - 146px)/3)!important;min-width:0;margin:2px 4px}
+.oro.texto .items>li{grid-template-columns:minmax(0,1fr);line-height:2.1}.oro.texto .items>li::before{display:none}
+.resp{margin-top:12px;font-size:14px;border-top:1px dashed var(--line);padding-top:8px}.resp summary{cursor:pointer;color:var(--accent);font-weight:600}.resp ol{margin:6px 0 0;padding-left:22px}
+.ayuda{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.5}.oro .ayuda{margin:0 0 10px}
+.dias,.linea,.tiempos,.ests{display:grid;gap:7px;margin-bottom:7px}
+.dias{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.linea{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.tiempos{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}.ests{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.dias>div,.linea>div,.tiempos>div{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:7px 6px;text-align:center;line-height:1.3;font-size:15px}
 .dias b,.linea b,.tiempos b{display:block}.dias span,.linea span,.tiempos span{font-size:13px;color:var(--muted)}
-.dias .fin,.linea .hoy{background:var(--accent-soft);border-color:var(--accent)}
-.tiempos img{display:block;margin:0 auto 4px;background:#fff;border-radius:50%}
-.ests>div{border-radius:12px;padding:14px 16px;color:#22303a}
-.ests h3{font-size:19px}.ests small{font-size:13px}.ests ul{list-style:none;margin:8px 0 0;padding:0}
-.ests li{display:flex;justify-content:space-between;gap:8px;font-size:15px}.ests li span{font-size:13px}
-.ests .inv{background:#D9EAF5}.ests .pri{background:#DDF0D5}.ests .ver{background:#FFE9A8}.ests .oto{background:#F7D9BE}
-.mapa{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:14px}.mapa img{display:block;width:100%;min-width:640px;max-width:none;height:auto}
+.dias .fin,.linea .hoy{background:var(--accent-soft);border-color:transparent}
+.tiempos img{display:block;margin:0 auto 2px;background:#fff;border-radius:50%;width:42px;height:42px}
+.ests>div{border-radius:10px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent)}
+.ests h3{font-size:17px;display:inline}.ests small{font-size:13px;color:var(--muted);margin-left:6px}.ests ul{list-style:none;margin:5px 0 0;padding:0}
+.ests li{display:flex;justify-content:space-between;gap:8px;font-size:15px;line-height:1.5}.ests li span{font-size:13px;color:var(--muted)}
+.reglas .rule{margin:0 0 7px;padding:9px 14px;font-size:15px;line-height:1.45}
+.mapa{border:1px solid var(--line);border-radius:12px;overflow-x:auto;align-self:start}.mapa img{display:block;width:100%;max-width:none;height:auto}
+.mxt .reading{padding:14px 18px 6px}.mxt .reading h3{font-size:18px;margin-bottom:6px}.mxt .reading p{margin:0 0 8px;line-height:1.5}
+section.blk:has(>.ex-block.oro)>*{margin-bottom:12px}
+@media (min-width:1000px){
+  section.blk:has(>.ex-block.oro){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+  section.blk:has(>.ex-block.oro)>*{grid-column:1/-1;margin-bottom:0}
+  section.blk:has(>.ex-block.oro)>:is(.reglas,.ex-block:not(.wide)){grid-column:auto;height:100%}
+  .oro.dos .items{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+  /* México: el mapa con su ejercicio a la izquierda, el texto con el suyo a la derecha */
+  section.blk:has(>.mxm){grid-template-rows:auto auto auto auto}
+  .mxm{display:contents}
+  section.blk .mapa{grid-column:1;grid-row:2/4}section.blk .mxt{grid-column:2;grid-row:2}
+  section.blk:has(>.mxm)>.ex-block.mx1{grid-column:1;grid-row:4;height:auto}section.blk:has(>.mxm)>.ex-block.mx2{grid-column:2;grid-row:3/5;height:auto}
+}
+@media (max-width:999px){.mapa{margin-bottom:12px}}
+@media (max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}main{padding-right:16px}.side{padding-block:10px}}
+@media (max-width:600px){.mapa img{min-width:600px}.oro .est{display:block}.oro .est~.gap.wr{width:29%!important;min-width:0;margin:2px 1%;padding:2px 4px}}
 </style>
 </head>
 <body>
@@ -614,52 +645,45 @@ const LESSONS = [
  "title": "23 de diciembre",
  "topic": "Los días, los meses, las estaciones y el tiempo",
  "subtitle": "Дни недели, месяцы, времена года и погода.",
- "themes": [
-  "días de la semana",
-  "meses",
-  "estaciones",
-  "el tiempo"
- ],
  "sections": [
   {
    "id": "dias",
    "title": "Los días de la semana",
-   "html": "<div class=\"dias\"><div><b>lunes<\/b><span>понедельник<\/span><\/div><div><b>martes<\/b><span>вторник<\/span><\/div><div><b>miércoles<\/b><span>среда<\/span><\/div><div><b>jueves<\/b><span>четверг<\/span><\/div><div><b>viernes<\/b><span>пятница<\/span><\/div><div class=fin><b>sábado<\/b><span>суббота<\/span><\/div><div class=fin><b>domingo<\/b><span>воскресенье<\/span><\/div><\/div><div class=\"linea\"><div><b>anteayer<\/b><span>позавчера<\/span><\/div><div><b>ayer<\/b><span>вчера<\/span><\/div><div class=hoy><b>hoy<\/b><span>сегодня<\/span><\/div><div><b>mañana<\/b><span>завтра<\/span><\/div><div><b>pasado mañana<\/b><span>послезавтра<\/span><\/div><\/div><div class=\"rule\"><b>Hoy es lunes.<\/b><span>После <i>es<\/i> день недели стоит без артикля.<\/span><span class=\"ex\">¿Qué día es hoy? — Hoy es miércoles.<\/span><\/div><div class=\"rule\"><b>el lunes · los lunes<\/b><span><i>El lunes<\/i> — в понедельник, <i>los lunes<\/i> — по понедельникам. Предлог <i>en<\/i> не нужен.<\/span><span class=\"ex\">El sábado voy al cine. · Los martes estudio español.<\/span><\/div>",
+   "html": "<div class=\"dias\"><div><b>lunes<\/b><span>понедельник<\/span><\/div><div><b>martes<\/b><span>вторник<\/span><\/div><div><b>miércoles<\/b><span>среда<\/span><\/div><div><b>jueves<\/b><span>четверг<\/span><\/div><div><b>viernes<\/b><span>пятница<\/span><\/div><div class=fin><b>sábado<\/b><span>суббота<\/span><\/div><div class=fin><b>domingo<\/b><span>воскресенье<\/span><\/div><\/div><div class=\"linea\"><div><b>anteayer<\/b><span>позавчера<\/span><\/div><div><b>ayer<\/b><span>вчера<\/span><\/div><div class=hoy><b>hoy<\/b><span>сегодня<\/span><\/div><div><b>mañana<\/b><span>завтра<\/span><\/div><div><b>pasado mañana<\/b><span>послезавтра<\/span><\/div><\/div><div class=\"reglas\"><div class=\"rule\"><b>Hoy es lunes.<\/b><span>После <i>es<\/i> день недели стоит без артикля.<\/span><span class=\"ex\">¿Qué día es hoy? — Hoy es miércoles.<\/span><\/div><div class=\"rule\"><b>el lunes · los lunes<\/b><span><i>El lunes<\/i> — в понедельник, <i>los lunes<\/i> — по понедельникам. Предлог <i>en<\/i> не нужен.<\/span><span class=\"ex\">El sábado voy al cine. · Los martes estudio español.<\/span><\/div><\/div>",
    "ex": [
-    0,
-    1
+    0
    ]
   },
   {
    "id": "meses",
    "title": "Los meses y las estaciones",
-   "html": "<div class=\"ests\"><div class=\"inv\"><h3>el invierno<\/h3><small>зима<\/small><ul><li><b>diciembre<\/b><span>декабрь<\/span><\/li><li><b>enero<\/b><span>январь<\/span><\/li><li><b>febrero<\/b><span>февраль<\/span><\/li><\/ul><\/div><div class=\"pri\"><h3>la primavera<\/h3><small>весна<\/small><ul><li><b>marzo<\/b><span>март<\/span><\/li><li><b>abril<\/b><span>апрель<\/span><\/li><li><b>mayo<\/b><span>май<\/span><\/li><\/ul><\/div><div class=\"ver\"><h3>el verano<\/h3><small>лето<\/small><ul><li><b>junio<\/b><span>июнь<\/span><\/li><li><b>julio<\/b><span>июль<\/span><\/li><li><b>agosto<\/b><span>август<\/span><\/li><\/ul><\/div><div class=\"oto\"><h3>el otoño<\/h3><small>осень<\/small><ul><li><b>septiembre<\/b><span>сентябрь<\/span><\/li><li><b>octubre<\/b><span>октябрь<\/span><\/li><li><b>noviembre<\/b><span>ноябрь<\/span><\/li><\/ul><\/div><\/div><div class=\"rule\"><b>en enero · en verano<\/b><span>«В январе», «летом»: предлог <i>en<\/i> без артикля.<\/span><span class=\"ex\">En enero hace frío. · En verano voy a la playa.<\/span><\/div><div class=\"rule\"><b>Hoy es 23 de diciembre.<\/b><span>Дата: число + <i>de<\/i> + месяц. Дни и месяцы пишем с маленькой буквы.<\/span><span class=\"ex\">¿Qué día es hoy? — Hoy es miércoles, 23 de diciembre.<\/span><\/div>",
+   "html": "<div class=\"ests\"><div class=\"inv\"><h3>el invierno<\/h3><small>зима<\/small><ul><li><b>diciembre<\/b><span>декабрь<\/span><\/li><li><b>enero<\/b><span>январь<\/span><\/li><li><b>febrero<\/b><span>февраль<\/span><\/li><\/ul><\/div><div class=\"pri\"><h3>la primavera<\/h3><small>весна<\/small><ul><li><b>marzo<\/b><span>март<\/span><\/li><li><b>abril<\/b><span>апрель<\/span><\/li><li><b>mayo<\/b><span>май<\/span><\/li><\/ul><\/div><div class=\"ver\"><h3>el verano<\/h3><small>лето<\/small><ul><li><b>junio<\/b><span>июнь<\/span><\/li><li><b>julio<\/b><span>июль<\/span><\/li><li><b>agosto<\/b><span>август<\/span><\/li><\/ul><\/div><div class=\"oto\"><h3>el otoño<\/h3><small>осень<\/small><ul><li><b>septiembre<\/b><span>сентябрь<\/span><\/li><li><b>octubre<\/b><span>октябрь<\/span><\/li><li><b>noviembre<\/b><span>ноябрь<\/span><\/li><\/ul><\/div><\/div><div class=\"reglas\"><div class=\"rule\"><b>en enero · en verano<\/b><span>«В январе», «летом»: предлог <i>en<\/i> без артикля.<\/span><span class=\"ex\">En enero hace frío. · En verano voy a la playa.<\/span><\/div><div class=\"rule\"><b>Hoy es 23 de diciembre.<\/b><span>Дата: число + <i>de<\/i> + месяц. Дни и месяцы пишем с маленькой буквы.<\/span><span class=\"ex\">¿Qué día es hoy? — Hoy es miércoles, 23 de diciembre.<\/span><\/div><\/div>",
    "ex": [
+    1,
     2,
     3,
     4,
-    5,
-    6
+    5
    ]
   },
   {
    "id": "tiempo",
    "title": "El tiempo",
-   "html": "<div class=\"tiempos\"><div><img src=\"img/t-sol.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Hace sol<\/b><span>солнечно<\/span><\/div><div><img src=\"img/t-calor.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Hace calor<\/b><span>жарко<\/span><\/div><div><img src=\"img/t-frio.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Hace frío<\/b><span>холодно<\/span><\/div><div><img src=\"img/t-viento.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Hace viento<\/b><span>ветрено<\/span><\/div><div><img src=\"img/t-nubes.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Hay nubes / Está nublado<\/b><span>облачно<\/span><\/div><div><img src=\"img/t-niebla.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Hay niebla<\/b><span>туман<\/span><\/div><div><img src=\"img/t-tormenta.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Hay tormenta<\/b><span>гроза<\/span><\/div><div><img src=\"img/t-lluvia.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Llueve<\/b><span>идет дождь<\/span><\/div><div><img src=\"img/t-nieve.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Nieva<\/b><span>идет снег<\/span><\/div><div><img src=\"img/t-hielo.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Hiela<\/b><span>морозит<\/span><\/div><\/div><div class=\"rule\"><b>¿Qué tiempo hace hoy?<\/b><span>Какая сегодня погода? В ответе <b>hace<\/b> + sol / calor / frío / viento, <b>hay<\/b> + nubes / niebla / tormenta, а <i>llueve<\/i>, <i>nieva<\/i> и <i>hiela<\/i> — отдельные глаголы.<\/span><span class=\"ex\">Hoy hace frío y nieva.<\/span><\/div><div class=\"rule\"><b>mucho · un poco de<\/b><span>Очень холодно — <i>hace <b>mucho<\/b> frío<\/i> (не <s>muy frío<\/s>). Немного холодно — <i>hace <b>un poco de<\/b> frío<\/i>.<\/span><span class=\"ex\">En agosto hace mucho calor.<\/span><\/div><div class=\"rule\"><b>El cielo está despejado. · El cielo está cubierto.<\/b><span>Небо ясное. · Небо затянуто тучами.<\/span><span class=\"ex\">Hace buen tiempo. — Хорошая погода. · Hace mal tiempo. — Плохая погода.<\/span><\/div>",
+   "html": "<div class=\"tiempos\"><div><img src=\"img/t-sol.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Hace sol<\/b><span>солнечно<\/span><\/div><div><img src=\"img/t-calor.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Hace calor<\/b><span>жарко<\/span><\/div><div><img src=\"img/t-frio.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Hace frío<\/b><span>холодно<\/span><\/div><div><img src=\"img/t-viento.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Hace viento<\/b><span>ветрено<\/span><\/div><div><img src=\"img/t-nubes.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Hay nubes / Está nublado<\/b><span>облачно<\/span><\/div><div><img src=\"img/t-niebla.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Hay niebla<\/b><span>туман<\/span><\/div><div><img src=\"img/t-tormenta.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Hay tormenta<\/b><span>гроза<\/span><\/div><div><img src=\"img/t-lluvia.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Llueve<\/b><span>идет дождь<\/span><\/div><div><img src=\"img/t-nieve.svg\" alt=\"\" width=\"46\" height=\"46\"><b>Nieva<\/b><span>идет снег<\/span><\/div><\/div><div class=\"reglas\"><div class=\"rule\"><b>¿Qué tiempo hace hoy?<\/b><span>Какая сегодня погода? В ответе <b>hace<\/b> + sol / calor / frío / viento, <b>hay<\/b> + nubes / niebla / tormenta, а <i>llueve<\/i> и <i>nieva<\/i> — отдельные глаголы.<\/span><span class=\"ex\">Hoy hace frío y nieva.<\/span><\/div><div class=\"rule\"><b>mucho · un poco de<\/b><span>Очень холодно — <i>hace <b>mucho<\/b> frío<\/i> (не <s>muy frío<\/s>). Немного холодно — <i>hace <b>un poco de<\/b> frío<\/i>.<\/span><span class=\"ex\">En agosto hace mucho calor.<\/span><\/div><div class=\"rule\"><b>Hace buen tiempo. · Hace mal tiempo.<\/b><span>Хорошая погода. · Плохая погода.<\/span><span class=\"ex\">Hoy hace buen tiempo: hace sol y hace calor.<\/span><\/div><\/div>",
    "ex": [
+    6,
     7,
-    8,
-    9
+    8
    ]
   },
   {
    "id": "mexico",
    "title": "El tiempo en México",
-   "html": "<div class=\"mapa\" tabindex=\"0\" role=\"region\" aria-label=\"Mapa del tiempo en México\"><img src=\"img/mapa-mexico.svg\" alt=\"Mapa de México con el tiempo: Tijuana, niebla; La Paz, sol; Chihuahua, nieve; Monterrey, viento; Guadalajara, sol; Ciudad de México, nubes; Acapulco, sol; Veracruz, lluvia; Villahermosa, tormenta; Mérida, nubes; Cancún, sol\" width=\"960\" height=\"604\"><\/div>\n<div class=\"reading\"><h3>El tiempo en México<\/h3>\n<p>Hoy es miércoles, 23 de diciembre. En México es invierno.<\/p>\n<p>En el norte <b>hace frío<\/b>. En Chihuahua <b>nieva<\/b>: la temperatura es de 0 grados. En Monterrey <b>hace viento<\/b>.<\/p>\n<p>En Ciudad de México <b>hay nubes<\/b> y <b>hace un poco de frío<\/b>. En Veracruz <b>llueve<\/b>.<\/p>\n<p>En Cancún y en Acapulco <b>hace sol<\/b> y <b>hace calor<\/b>. ¡Hace muy buen tiempo! La gente va a la playa.<\/p><\/div>\n<p class=\"ayuda\"><b>Помощь:<\/b> el norte — север · la temperatura — температура · el grado — градус · la gente — люди. Погода на карте учебная, а не настоящий прогноз.<\/p>",
+   "html": "<div class=\"mxm\"><div class=\"mapa\" tabindex=\"0\" role=\"region\" aria-label=\"Mapa del tiempo en México\"><img src=\"img/mapa-mexico.svg\" alt=\"Mapa de México con el tiempo: Tijuana, niebla; La Paz, sol; Chihuahua, nieve; Monterrey, viento; Guadalajara, sol; Ciudad de México, nubes; Acapulco, sol; Veracruz, lluvia; Villahermosa, tormenta; Mérida, nubes; Cancún, sol\" width=\"960\" height=\"604\"><\/div>\n<div class=\"mxt\">\n<div class=\"reading\"><h3>El tiempo en México<\/h3>\n<p>Hoy es miércoles, 23 de diciembre. En México es invierno.<\/p>\n<p>En el norte <b>hace frío<\/b>. En Chihuahua <b>nieva<\/b>: la temperatura es de 0 grados. En Monterrey <b>hace viento<\/b>.<\/p>\n<p>En Ciudad de México <b>hay nubes<\/b> y <b>hace un poco de frío<\/b>. En Veracruz <b>llueve<\/b>.<\/p>\n<p>En Cancún y en Acapulco <b>hace sol<\/b> y <b>hace calor<\/b>. ¡Hace muy buen tiempo! La gente va a la playa.<\/p><\/div>\n<p class=\"ayuda\"><b>Помощь:<\/b> el norte — север · la temperatura — температура · el grado — градус · la gente — люди. Погода на карте учебная, а не настоящий прогноз.<\/p><\/div><\/div>",
    "ex": [
+    9,
     10,
-    11,
-    12
+    11
    ]
   }
  ],
@@ -676,133 +700,25 @@ const LESSONS = [
     "___ <b class=\"mid\">sábado<\/b> ___"
    ],
    "variant": "ant",
+   "sk": "0",
    "theme": "oro",
+   "noCheck": true,
    "w": [
-    7,
-    6,
-    6,
-    10,
-    7,
-    7,
-    10,
-    8,
-    8,
-    8
-   ],
-   "h": [
-    [
-     "470407c7f7a0c72f"
-    ],
-    [
-     "2b97d78cadbe05c9"
-    ],
-    [
-     "669f45bd44d4b693"
-    ],
-    [
-     "5a84de98fbff1761"
-    ],
-    [
-     "304bcd6d6c204821"
-    ],
-    [
-     "a331750f6999fb1c"
-    ],
-    [
-     "af02e33dfef41e45"
-    ],
-    [
-     "d79efc9d6f73f2de"
-    ],
-    [
-     "072d24ff798a675a"
-    ],
-    [
-     "b834dde4d4b3ffa6"
-    ]
-   ],
-   "hp": [
-    [
-     "7c32eb10319195b8"
-    ],
-    [
-     "c07466c63b18b5b0"
-    ],
-    [
-     "a31d20e0738db060"
-    ],
-    [
-     "8acc04e0b0526314"
-    ],
-    [
-     "f5f5662281b524cd"
-    ],
-    [
-     "2184072ec3d8e180"
-    ],
-    [
-     "1fcb0a75403b91c7"
-    ],
-    [
-     "ab3f5abb3f646ab9"
-    ],
-    [
-     "eadb90e26ef5c4d4"
-    ],
-    [
-     "d43fcf2c4a05028f"
-    ]
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11
    ]
   },
   {
    "type": "write",
-   "title": "<span class=\"on\">2<\/span>Contesta a las preguntas.",
-   "instr": "Ответь на вопросы одним словом. Подсказка: <i>fue<\/i> — был, <i>será<\/i> — будет, <i>si<\/i> — если.",
-   "lines": [
-    "Si hoy es lunes, ¿qué día fue ayer? ___",
-    "Si hoy es miércoles, ¿qué día es mañana? ___",
-    "Si hoy es jueves, ¿qué día será pasado mañana? ___",
-    "Si hoy es viernes, ¿qué día fue anteayer? ___"
-   ],
-   "theme": "oro",
-   "w": [
-    8,
-    7,
-    7,
-    10
-   ],
-   "h": [
-    [
-     "ed641b66b5c041c7"
-    ],
-    [
-     "52550221f44056be"
-    ],
-    [
-     "d6142d80d4a72526"
-    ],
-    [
-     "f014a8a016824090"
-    ]
-   ],
-   "hp": [
-    [
-     "3ff89cb36d49749e"
-    ],
-    [
-     "ccb5da7f873fadf1"
-    ],
-    [
-     "bec644b6779c882c"
-    ],
-    [
-     "6a04293b4dfd4c45"
-    ]
-   ]
-  },
-  {
-   "type": "write",
-   "title": "<span class=\"on\">3<\/span>Escribe el mes anterior y el posterior.",
+   "title": "<span class=\"on\">2<\/span>Escribe el mes anterior y el posterior.",
    "instr": "Напиши месяц до и месяц после.",
    "lines": [
     "___ <b class=\"mid\">mayo<\/b> ___",
@@ -812,87 +728,25 @@ const LESSONS = [
     "___ <b class=\"mid\">octubre<\/b> ___"
    ],
    "variant": "ant",
+   "sk": "2",
    "theme": "oro",
+   "noCheck": true,
    "w": [
-    6,
-    6,
-    8,
-    6,
-    10,
-    6,
-    7,
-    8,
     11,
-    10
-   ],
-   "h": [
-    [
-     "ba395290fb045ad7"
-    ],
-    [
-     "c6653f07457363d9"
-    ],
-    [
-     "319ef06b963f7a7b"
-    ],
-    [
-     "74cd38743d22211f"
-    ],
-    [
-     "bd370a0cada59a5d"
-    ],
-    [
-     "f41333a22f3e9b2b"
-    ],
-    [
-     "3860813e61e4d10f"
-    ],
-    [
-     "07511885a6a90d03"
-    ],
-    [
-     "2c22fe75dcc643a0"
-    ],
-    [
-     "c2876567129db1c0"
-    ]
-   ],
-   "hp": [
-    [
-     "502a17b00667b8bc"
-    ],
-    [
-     "2c77437d4dc8062b"
-    ],
-    [
-     "6695e09c3cd8f12e"
-    ],
-    [
-     "443ac93fd8afeb10"
-    ],
-    [
-     "6851c3ff2c934374"
-    ],
-    [
-     "e49680f976e8e353"
-    ],
-    [
-     "e3238d5d3ec48cd4"
-    ],
-    [
-     "b1c08386ea9dc791"
-    ],
-    [
-     "48dc8adc9dbd5067"
-    ],
-    [
-     "9ae7bfbe2b682d08"
-    ]
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11
    ]
   },
   {
    "type": "write",
-   "title": "<span class=\"on\">4<\/span>Ordena las letras para formar los meses del año y los días de la semana.",
+   "title": "<span class=\"on\">3<\/span>Ordena las letras para formar los meses del año y los días de la semana.",
    "instr": "Переставь буквы: получится месяц или день недели. Пример: seunl → <b>lunes<\/b>.",
    "lines": [
     "<span class=\"lt\">tcerbou<\/span> ___",
@@ -914,144 +768,34 @@ const LESSONS = [
     "<span class=\"lt\">meoenvrbi<\/span> ___",
     "<span class=\"lt\">cmdeeiibr<\/span> ___"
    ],
-   "variant": "cols",
+   "variant": "cols wide",
+   "sk": "3",
    "theme": "oro",
+   "noCheck": true,
    "w": [
-    8,
-    7,
-    6,
-    7,
-    7,
-    6,
-    8,
-    6,
-    6,
-    8,
-    8,
-    6,
-    7,
-    5,
-    10,
     11,
-    10,
-    10
-   ],
-   "h": [
-    [
-     "9d219d956cee4f3a"
-    ],
-    [
-     "82e2f1c70a481b93"
-    ],
-    [
-     "2ac23515b5690678"
-    ],
-    [
-     "c82473d52c43aacf"
-    ],
-    [
-     "3e57c8e8f5d84bde"
-    ],
-    [
-     "4e3a93cdb60365cd"
-    ],
-    [
-     "c318eef027da0126"
-    ],
-    [
-     "ecfb844d3831dca4"
-    ],
-    [
-     "c901a8baa9673b1c"
-    ],
-    [
-     "e4dbee3e12015905"
-    ],
-    [
-     "bae6cfd05be9813f"
-    ],
-    [
-     "f86c334a85ea56df"
-    ],
-    [
-     "2f2d775bd467c24d"
-    ],
-    [
-     "fee468fbfa4199a7"
-    ],
-    [
-     "a7af07e93ce4cabb"
-    ],
-    [
-     "0246da9b0652bef5"
-    ],
-    [
-     "969d35c488a48732"
-    ],
-    [
-     "60f759c8a1449b2e"
-    ]
-   ],
-   "hp": [
-    [
-     "5e85124e177b21d6"
-    ],
-    [
-     "23a5ba1af2a9536e"
-    ],
-    [
-     "00946868e7b2cfe6"
-    ],
-    [
-     "db717ed3a291df69"
-    ],
-    [
-     "7bf8257778e1658b"
-    ],
-    [
-     "1ab3fcc9305e1c21"
-    ],
-    [
-     "956f677cfdb71ae4"
-    ],
-    [
-     "dcbc63673167a713"
-    ],
-    [
-     "caaddf508cd13970"
-    ],
-    [
-     "89b22753d83ee286"
-    ],
-    [
-     "14d544f9fa2596b6"
-    ],
-    [
-     "37738370d6ac5079"
-    ],
-    [
-     "2942fd923a9b39e2"
-    ],
-    [
-     "1e2cab8433a89a55"
-    ],
-    [
-     "489697bd83ddd90b"
-    ],
-    [
-     "c136a0168817ec52"
-    ],
-    [
-     "ee9d34ed1b095d31"
-    ],
-    [
-     "51cf85886fbdee1d"
-    ]
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11
    ]
   },
   {
    "type": "write",
-   "title": "<span class=\"on\">5<\/span>Completa el texto.",
+   "title": "<span class=\"on\">4<\/span>Completa el texto.",
    "instr": "Перетащи слова в пропуски или впиши их сам. Некоторые слова нужны два раза.",
    "lines": [
     "El año tiene cuatro ___ que se llaman: la ___, el ___, el ___ y el ___. En cada estación las personas realizan distintas actividades. En ___ la gente lleva más ropa cuando sale a la calle y pasa más tiempo en casa, en ___ la gente se va de vacaciones a la playa o a la montaña, en ___ a la gente le gusta pasear por los parques y recoger hojas caídas de los árboles, y en ___ la gente está contenta porque la temperatura es muy agradable."
@@ -1065,93 +809,25 @@ const LESSONS = [
    ],
    "drag": true,
    "variant": "texto",
+   "sk": "4",
    "context": "<p class=\"ayuda\"><b>Помощь:<\/b> llevar ropa — носить одежду · la calle — улица · irse de vacaciones — уезжать в отпуск · la montaña — горы · recoger hojas caídas — собирать опавшие листья · el árbol — дерево · contento — довольный · agradable — приятный<\/p>",
    "theme": "oro",
+   "noCheck": true,
    "w": [
     11,
-    10,
-    9,
-    9,
-    9,
-    9,
-    7,
-    6,
-    10
-   ],
-   "h": [
-    [
-     "a1249039ab05e560"
-    ],
-    [
-     "a615dcde9cfc9040"
-    ],
-    [
-     "069ffca9d90a5e60",
-     "8c137756519a45c7",
-     "dc0087c11d1f108a"
-    ],
-    [
-     "89d5b273797e36bf",
-     "adf8ea3ae6971494",
-     "18bd16b3b5cad483"
-    ],
-    [
-     "c88278a41e9d0243",
-     "58baf468b2dd6685",
-     "6563c6caa25052c7"
-    ],
-    [
-     "02f2caff4931e819"
-    ],
-    [
-     "252fbccc49cd5712"
-    ],
-    [
-     "df051073da1973c3"
-    ],
-    [
-     "6353434432dd9995"
-    ]
-   ],
-   "hp": [
-    [
-     "a5c16cf39dda5c2f"
-    ],
-    [
-     "982cd09b57128ba3"
-    ],
-    [
-     "7a0e05a15ff18f39",
-     "2fd5dbb7ccc7bc47",
-     "5bf706eff383e49b"
-    ],
-    [
-     "b574fbd3cba7b9d3",
-     "5d61e5634d2925a1",
-     "96c86fb4f91e964e"
-    ],
-    [
-     "2b211183ec0d3186",
-     "b59aaf9a3d68b341",
-     "fe582f3fa02d34ef"
-    ],
-    [
-     "6c6c4e3597df022d"
-    ],
-    [
-     "97b5decbffbd4921"
-    ],
-    [
-     "40f6e04ffb10c291"
-    ],
-    [
-     "4988d48ed43336cb"
-    ]
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11
    ]
   },
   {
    "type": "write",
-   "title": "<span class=\"on\">6<\/span>Asocia cada estación con tres palabras del recuadro.",
+   "title": "<span class=\"on\">5<\/span>Asocia cada estación con tres palabras del recuadro.",
    "instr": "К каждому времени года подбери три слова. Перетащи их или впиши.",
    "lines": [
     "<b class=\"est\">Invierno:<\/b> ___ ___ ___",
@@ -1174,150 +850,30 @@ const LESSONS = [
     "agosto"
    ],
    "drag": true,
+   "sk": "5",
    "context": "<p class=\"ayuda\"><b>Помощь:<\/b> la hierba — трава · la hoja — лист · verde — зеленый · amarillo — желтый · blanco — белый<\/p>",
    "theme": "oro",
+   "noCheck": true,
    "w": [
-    7,
-    7,
-    7,
-    7,
-    7,
-    7,
-    7,
-    7,
-    7,
-    10,
-    10,
-    10
-   ],
-   "h": [
-    [
-     "fe612465b4cba4f0",
-     "ddcceca3622b2650",
-     "595bb60f66cf2c4d"
-    ],
-    [
-     "43a5484b28540928",
-     "e7c7677c3dc60cc8",
-     "077051561139b3ac"
-    ],
-    [
-     "ac50c20539eb1aa8",
-     "6eaae765059484fa",
-     "1ba9ea64359016d2"
-    ],
-    [
-     "9f4f6d42b82557b5",
-     "2c630f35bf5955a3",
-     "59e5225236fca036"
-    ],
-    [
-     "517b2581e2dff8ad",
-     "571ff0e3c48256fd",
-     "5efdff5577d232be"
-    ],
-    [
-     "dc0ecc46d8024457",
-     "c363b937d9fadb91",
-     "9e9ec49d2fce5b44"
-    ],
-    [
-     "fe6055655b92a735",
-     "6bc5a52d583c34f7",
-     "6419a76e4bb2ef86"
-    ],
-    [
-     "bc499687c7508f47",
-     "98b6a4056fbcd5a0",
-     "493ea6f363b70381"
-    ],
-    [
-     "f4aacb67ba15ad89",
-     "47351a5130ea8547",
-     "94f0de1b871794fc"
-    ],
-    [
-     "faea8ab95d5e7293",
-     "0cf536b6022c45b9",
-     "e28b2c8398fd188b"
-    ],
-    [
-     "925dbe1af027de5b",
-     "e0996aee1b8f5ed6",
-     "e195c1042f43f7c7"
-    ],
-    [
-     "db4a173dbb930820",
-     "72f06f5a3cf9ee72",
-     "e7057f41521a9f19"
-    ]
-   ],
-   "hp": [
-    [
-     "5e1047a4ac4ce552",
-     "e83f4367d00b5a41",
-     "86375e9d3235174e"
-    ],
-    [
-     "f3e90cd8818aeda6",
-     "bfecfa67232e380d",
-     "05b3815ab1976f2a"
-    ],
-    [
-     "1bfaec67e6dcc558",
-     "8e748d1b9c7a25b4",
-     "f24fc2a6305a68b8"
-    ],
-    [
-     "f934ae1f34ae2ad4",
-     "21c5bfe67a693944",
-     "81ec260ff398ae14"
-    ],
-    [
-     "a9b85085f9f76bff",
-     "07790e7503ff40f5",
-     "76eed814c2bd30ce"
-    ],
-    [
-     "66ff217da483d8ca",
-     "23d4670b6e4e899c",
-     "ae8a8ad3b87e7923"
-    ],
-    [
-     "7a3267132aa40055",
-     "243cff2d984152ec",
-     "ab3ae7a8e63cb168"
-    ],
-    [
-     "23a379280829845b",
-     "9c243cc323cc6c40",
-     "2a76a1bdaac64f15"
-    ],
-    [
-     "9a069500a091be4c",
-     "3074630806dea0ba",
-     "607d9414f5990bf5"
-    ],
-    [
-     "7c09424af6e58982",
-     "eb69f81a17e4f31a",
-     "9e0d1e4eaa8a23fc"
-    ],
-    [
-     "c4670ee4ce191288",
-     "b918059da99fc243",
-     "bafdcbbf195191d4"
-    ],
-    [
-     "a16adbfc3965f203",
-     "996510c73d946a8e",
-     "b0d0f4d58fb3e627"
-    ]
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11
    ]
   },
   {
    "type": "choice",
-   "title": "<span class=\"on\">7<\/span>Señala el intruso.",
+   "sk": "6",
+   "variant": "wide cols2",
+   "title": "<span class=\"on\">6<\/span>Señala el intruso.",
    "instr": "Найди лишнее слово.",
    "context": "<p class=\"ayuda\"><b>Помощь:<\/b> el satélite — спутник · la Luna — Луна · la Tierra — Земля · la estrella — звезда · el planeta — планета · el hemisferio — полушарие · el ecuador — экватор<\/p>",
    "items": [
@@ -1327,9 +883,7 @@ const LESSONS = [
       "Primavera",
       "satélite",
       "Luna"
-     ],
-     "correct": 0,
-     "why": "Correcto. Луна — это спутник, а primavera — время года."
+     ]
     },
     {
      "q": "",
@@ -1337,9 +891,7 @@ const LESSONS = [
       "Sol",
       "la Tierra",
       "estrella"
-     ],
-     "correct": 1,
-     "why": "Correcto. Солнце — это звезда, а Земля — планета."
+     ]
     },
     {
      "q": "",
@@ -1347,9 +899,7 @@ const LESSONS = [
       "Planeta",
       "otoño",
       "verano"
-     ],
-     "correct": 0,
-     "why": "Correcto. Otoño и verano — времена года."
+     ]
     },
     {
      "q": "",
@@ -1357,57 +907,54 @@ const LESSONS = [
       "Estrella",
       "Hemisferio",
       "Ecuador"
-     ],
-     "correct": 0,
-     "why": "Correcto. Полушарие и экватор есть на Земле, а звезда — в небе."
+     ]
     }
    ],
-   "theme": "oro"
+   "theme": "oro",
+   "noCheck": true
   },
   {
    "type": "match",
-   "title": "<span class=\"on\">8<\/span>Relaciona las columnas.",
+   "sk": "match",
+   "title": "<span class=\"on\">7<\/span>Relaciona las columnas.",
    "instr": "Соедини: выбери букву для каждой строки справа.",
    "left": [
     "Tormenta.",
     "Nubes.",
-    "Hielo.",
+    "Nieva.",
     "Hace mucho calor.",
     "Informe meteorológico."
    ],
    "right": [
     {
-     "t": "Cielo cubierto.",
-     "a": "b"
+     "t": "Está nublado."
     },
     {
-     "t": "0 °C.",
-     "a": "c"
+     "t": "0 °C."
     },
     {
-     "t": "Pronóstico del tiempo.",
-     "a": "e"
+     "t": "Pronóstico del tiempo."
     },
     {
-     "t": "40 °C.",
-     "a": "d"
+     "t": "40 °C."
     },
     {
-     "t": "Truenos y relámpagos.",
-     "a": "a"
+     "t": "Truenos y relámpagos."
     }
    ],
-   "theme": "oro"
+   "context": "<p class=\"ayuda\"><b>Помощь:<\/b> el informe meteorológico, el pronóstico del tiempo — прогноз погоды · el trueno — гром · el relámpago — молния<\/p>",
+   "theme": "oro",
+   "noCheck": true
   },
   {
    "type": "write",
-   "title": "<span class=\"on\">9<\/span>Completa las oraciones.",
+   "title": "<span class=\"on\">8<\/span>Completa las oraciones.",
    "instr": "Перетащи слова в пропуски или впиши их. Пример: Cuando hace mucho <b>calor<\/b>, el termómetro marca más de 35 °C.",
    "lines": [
     "Cuando hace un poco de ___, el termómetro marca menos de 15 °C.",
-    "Cuando está ___, el termómetro marca menos de 0 °C.",
+    "Cuando ___, el termómetro marca menos de 0 °C.",
     "Si ves relámpagos en el cielo, hay ___.",
-    "Si el cielo está cubierto, no se puede ver el ___.",
+    "Si hay muchas nubes, no se puede ver el ___.",
     "Cuando hay ___, no se puede ver bien."
    ],
    "opts": [
@@ -1415,62 +962,26 @@ const LESSONS = [
     "niebla",
     "frío",
     "tormenta",
-    "helando"
+    "nieva"
    ],
    "drag": true,
-   "context": "<p class=\"ayuda\"><b>Помощь:<\/b> marca más de / menos de — показывает больше / меньше · si ves — если видишь · no se puede ver — нельзя увидеть<\/p>",
+   "sk": "frases",
+   "context": "<p class=\"ayuda\"><b>Помощь:<\/b> marca más de / menos de — показывает больше / меньше · si ves — если видишь · el cielo — небо · no se puede ver — нельзя увидеть<\/p>",
    "theme": "oro",
+   "noCheck": true,
    "w": [
-    5,
-    8,
-    13,
-    4,
-    7
-   ],
-   "h": [
-    [
-     "5a9ca67881252a60"
-    ],
-    [
-     "58cd7e6db8cf961e",
-     "bf34ce542078101f"
-    ],
-    [
-     "b80afaa873a0aa74",
-     "56b3cfcde13ed3d2",
-     "803fcf6a3aa5f6cb"
-    ],
-    [
-     "e374d74151465cfe"
-    ],
-    [
-     "4898cadd42d1bb38"
-    ]
-   ],
-   "hp": [
-    [
-     "2f61f83a4cbc9c42"
-    ],
-    [
-     "8d4bbb69e99e4dc3",
-     "9b824e0746791a82"
-    ],
-    [
-     "a404244e1769bb3f",
-     "84cdafbd446711d5",
-     "31678b6a1e6eddc4"
-    ],
-    [
-     "346fa916fb3ae560"
-    ],
-    [
-     "78fb6381c6481603"
-    ]
+    11,
+    11,
+    11,
+    11,
+    11
    ]
   },
   {
    "type": "choice",
-   "title": "<span class=\"on\">10<\/span>¿Verdadero o falso?",
+   "sk": "vf",
+   "variant": "fila",
+   "title": "<span class=\"on\">9<\/span>¿Verdadero o falso?",
    "instr": "Верно или неверно?",
    "items": [
     {
@@ -1478,60 +989,82 @@ const LESSONS = [
      "options": [
       "Verdadero",
       "Falso"
-     ],
-     "correct": 1,
-     "why": "Correcto: es falso. Во время грозы тучи есть."
+     ]
     },
     {
-     "q": "Si el cielo está despejado, hace sol.",
+     "q": "Cuando hay muchas nubes, está nublado.",
      "options": [
       "Verdadero",
       "Falso"
-     ],
-     "correct": 0,
-     "why": "Correcto: es verdadero."
+     ]
     },
     {
-     "q": "Cuando hiela, hace calor.",
+     "q": "Cuando nieva, hace calor.",
      "options": [
       "Verdadero",
       "Falso"
-     ],
-     "correct": 1,
-     "why": "Correcto: es falso. Когда морозит, холодно: hace frío."
+     ]
     },
     {
      "q": "Cuando nieva, no llueve.",
      "options": [
       "Verdadero",
       "Falso"
-     ],
-     "correct": 0,
-     "why": "Correcto: es verdadero."
+     ]
     },
     {
-     "q": "Cuando hace buen tiempo, el cielo está despejado.",
+     "q": "Cuando hace buen tiempo, hace sol.",
      "options": [
       "Verdadero",
       "Falso"
-     ],
-     "correct": 0,
-     "why": "Correcto: es verdadero."
+     ]
     },
     {
      "q": "Si hace buen tiempo, la temperatura está baja.",
      "options": [
       "Verdadero",
       "Falso"
-     ],
-     "correct": 1,
-     "why": "Correcto: es falso. Baja — низкая."
+     ]
     }
    ],
-   "theme": "oro"
+   "theme": "oro",
+   "noCheck": true
+  },
+  {
+   "type": "write",
+   "title": "<span class=\"on\">10<\/span>Mira el mapa y completa.",
+   "instr": "Этих городов нет в тексте. Посмотри на карту и допиши, какая там погода.",
+   "lines": [
+    "En Tijuana hay ___.",
+    "En Villahermosa hay ___.",
+    "En Mérida hay ___.",
+    "En La Paz hace ___.",
+    "En Guadalajara hace buen ___."
+   ],
+   "opts": [
+    "sol",
+    "nubes",
+    "tiempo",
+    "niebla",
+    "tormenta"
+   ],
+   "drag": true,
+   "variant": "mx1",
+   "sk": "mapa",
+   "theme": "oro",
+   "noCheck": true,
+   "w": [
+    11,
+    11,
+    11,
+    11,
+    11
+   ]
   },
   {
    "type": "choice",
+   "sk": "mx",
+   "variant": "fila mx2",
    "title": "<span class=\"on\">11<\/span>Lee el texto y elige la respuesta.",
    "instr": "Прочитай текст и выбери ответ.",
    "items": [
@@ -1541,9 +1074,7 @@ const LESSONS = [
       "lunes",
       "miércoles",
       "viernes"
-     ],
-     "correct": 1,
-     "why": "Correcto."
+     ]
     },
     {
      "q": "¿Qué estación es?",
@@ -1551,9 +1082,7 @@ const LESSONS = [
       "verano",
       "otoño",
       "invierno"
-     ],
-     "correct": 2,
-     "why": "Correcto."
+     ]
     },
     {
      "q": "¿Qué tiempo hace en Cancún?",
@@ -1561,9 +1090,7 @@ const LESSONS = [
       "Hace calor.",
       "Hace frío.",
       "Llueve."
-     ],
-     "correct": 0,
-     "why": "Correcto."
+     ]
     },
     {
      "q": "¿Dónde nieva?",
@@ -1571,9 +1098,7 @@ const LESSONS = [
       "En Acapulco.",
       "En Chihuahua.",
       "En Veracruz."
-     ],
-     "correct": 1,
-     "why": "Correcto."
+     ]
     },
     {
      "q": "¿Dónde hace viento?",
@@ -1581,9 +1106,7 @@ const LESSONS = [
       "En Monterrey.",
       "En Cancún.",
       "En Ciudad de México."
-     ],
-     "correct": 0,
-     "why": "Correcto."
+     ]
     },
     {
      "q": "¿Qué tiempo hace en Veracruz?",
@@ -1591,106 +1114,34 @@ const LESSONS = [
       "Nieva.",
       "Hace sol.",
       "Llueve."
-     ],
-     "correct": 2,
-     "why": "Correcto."
+     ]
     }
    ],
-   "theme": "oro"
-  },
-  {
-   "type": "write",
-   "title": "<span class=\"on\">12<\/span>Mira el mapa y completa.",
-   "instr": "Этих городов нет в тексте. Посмотри на карту и допиши, какая там погода.",
-   "lines": [
-    "En Tijuana hay ___.",
-    "En Villahermosa hay ___.",
-    "En Mérida hay ___.",
-    "En La Paz hace ___.",
-    "En Guadalajara el cielo está ___."
-   ],
-   "opts": [
-    "sol",
-    "nubes",
-    "despejado",
-    "niebla",
-    "tormenta"
-   ],
-   "drag": true,
    "theme": "oro",
-   "w": [
-    7,
-    13,
-    6,
-    12,
-    10
-   ],
-   "h": [
-    [
-     "e2b06de4c541b128"
-    ],
-    [
-     "79933abb07acdb8f",
-     "125efa42ee6651f7"
-    ],
-    [
-     "e471af869599cdf1",
-     "ece6e94f72c250ad"
-    ],
-    [
-     "c8d835e1e0688281",
-     "41ce843b6e79fd63",
-     "4e39825d73811795"
-    ],
-    [
-     "29c5a74e9b78ab3b"
-    ]
-   ],
-   "hp": [
-    [
-     "fddcb67ebff40c89"
-    ],
-    [
-     "d89265a65259a5c9",
-     "8c2a2a5ff82212b8"
-    ],
-    [
-     "a17a148c19c51814",
-     "943acfd916b343ef"
-    ],
-    [
-     "868664c826358c15",
-     "f88d197e67281558",
-     "751ce3e425f12530"
-    ],
-    [
-     "cadf7f96f37e64c7"
-    ]
-   ]
+   "noCheck": true
   },
   {
    "type": "open",
-   "title": "<span class=\"on\">13<\/span>Ahora tú.",
+   "sk": "tu",
+   "variant": "wide dos",
+   "title": "<span class=\"on\">12<\/span>Ahora tú.",
    "instr": "Ответь о себе. Можно коротко.",
    "items": [
     {
-     "q": "¿Qué día es hoy?",
-     "model": "Hoy es miércoles, 23 de diciembre."
+     "q": "¿Qué día es hoy?"
     },
     {
-     "q": "¿Qué tiempo hace hoy en tu ciudad?",
-     "model": "Hoy hace frío y hay nubes."
+     "q": "¿Qué tiempo hace hoy en tu ciudad?"
     },
     {
-     "q": "¿Cuál es tu estación favorita?",
-     "model": "Mi estación favorita es el verano."
+     "q": "¿Cuál es tu estación favorita?"
     },
     {
-     "q": "¿Qué tiempo hace en Moscú en enero?",
-     "model": "En enero hace mucho frío y nieva."
+     "q": "¿Qué tiempo hace en Moscú en enero?"
     }
    ],
-   "theme": "oro"
+   "theme": "oro",
+   "noCheck": true
   }
  ],
  "vocab": [
@@ -1839,10 +1290,6 @@ const LESSONS = [
    "ru": "идет снег"
   },
   {
-   "term": "Hiela",
-   "ru": "морозит"
-  },
-  {
    "term": "hace buen tiempo",
    "ru": "хорошая погода"
   },
@@ -1851,16 +1298,8 @@ const LESSONS = [
    "ru": "плохая погода"
   },
   {
-   "term": "el cielo está despejado",
-   "ru": "небо ясное"
-  },
-  {
-   "term": "el cielo está cubierto",
-   "ru": "небо затянуто тучами"
-  },
-  {
-   "term": "el hielo",
-   "ru": "лед"
+   "term": "el cielo",
+   "ru": "небо"
   },
   {
    "term": "el trueno",
@@ -2031,6 +1470,7 @@ function renderLesson(l){
       ${l.themes && l.themes.length ? `<div class="meta"><span><b>Temas:</b> ${l.themes.join(", ")}</span></div>` : ""}
     </header>
     ${l._dr ? draftBar(l) : ""}
+    ${(l._claves||[]).filter(c=>!c.html && c._dr).map(claveBar).join("") || ((l.exercises||[]).some(e=>e.noCheck) && !(l._claves||[]).length ? `<p class="lnota">Ответы сохраняются. Проверим их вместе на уроке.</p>` : "")}
     <nav class="toc" aria-label="Secciones de la lección">${toc.map(([id,t])=>`<a href="#${l.id}" data-sec="${id}">${t}</a>`).join("")}</nav>
     ${body}
   </article>`;
@@ -2060,6 +1500,12 @@ function dlgLine(parts){
   return ps.map(p=>typeof p==="string" ? p
     : `<span style="white-space:nowrap">${p.pre||""}<span class="slot" data-s="${p.s}" tabindex="0" role="button" aria-label="Hueco ${p.s+1}"></span>${p.post||""}</span>`).join("");
 }
+/* noCheck: el alumno responde pero no ve si está bien. Con la clave (profesor, o abierta en clase) salen «Comprobar» y las respuestas */
+function chkBar(l,ei,e){
+  const c = chkOf(l,ei,e); if(!c) return "";
+  return `<div class="bar">${e.type==="open"?"":`<button class="btn" data-act="check">Comprobar</button>`}<span class="score" aria-live="polite"></span></div>
+    ${c.resp?`<details class="resp"><summary>Ответы</summary><ol>${c.resp.map(x=>`<li>${x}</li>`).join("")}</ol></details>`:""}`;
+}
 function renderExercise(l,e,ei){
   const key = (i) => `${l.id}:${e.sk||ei}:${i}`;
   const th = e.theme || "";
@@ -2074,17 +1520,17 @@ function renderExercise(l,e,ei){
     body = `<ol class="items">${body}</ol><div class="bar"><button class="btn" data-act="check">Comprobar</button><button class="btn ghost" data-act="reveal">Ver respuestas</button><span class="score" aria-live="polite"></span></div>`;
   } else if(e.type==="choice" || e.type==="check"){
     const multi = e.type==="check";
-    body = `<ol class="items">${e.items.map((it,i)=>`<li><div>${it.q}<div class="opts ${multi?"multi":""}">${it.options.map((o,oi)=>`<button class="opt" data-i="${i}" data-o="${oi}" aria-pressed="false">${o}</button>`).join("")}</div><span class="fb"></span></div></li>`).join("")}</ol><div class="bar"><span class="score" aria-live="polite"></span></div>`;
+    body = `<ol class="items">${e.items.map((it,i)=>`<li><div>${it.q}<div class="opts ${multi?"multi":""}" ${e.noCheck?`data-ckey="${key(i)}"`:""}>${it.options.map((o,oi)=>`<button class="opt" data-i="${i}" data-o="${oi}" aria-pressed="${!!e.noCheck && store.get(key(i))===String(oi)}">${o}</button>`).join("")}</div><span class="fb"></span></div></li>`).join("")}</ol>${e.noCheck ? chkBar(l,ei,e) : `<div class="bar"><span class="score" aria-live="polite"></span></div>`}`;
   } else if(e.type==="open"){
     const hasModel = e.items.some(it=>it.model);
-    body = `<ol class="items">${e.items.map((it,i)=>`<li${it.letter?` class="lt" data-l="${it.letter}"`:""}><div>${it.q}<textarea id="o-${l.id}-${ei}-${i}" data-key="${key(i)}" aria-label="Tu respuesta ${i+1}">${esc(store.get(key(i))||"")}</textarea>${it.model?`<div class="model" hidden><b>Modelo:</b> ${it.model}</div>`:""}</div></li>`).join("")}</ol>${hasModel?`<div class="bar"><button class="btn ghost" data-act="model">Ver modelos</button></div>`:""}`;
+    body = `<ol class="items">${e.items.map((it,i)=>`<li${it.letter?` class="lt" data-l="${it.letter}"`:""}><div>${it.q}<textarea id="o-${l.id}-${ei}-${i}" data-key="${key(i)}" aria-label="Tu respuesta ${i+1}">${esc(store.get(key(i))||"")}</textarea>${it.model?`<div class="model" hidden><b>Modelo:</b> ${it.model}</div>`:""}</div></li>`).join("")}</ol>${hasModel?`<div class="bar"><button class="btn ghost" data-act="model">Ver modelos</button></div>`:""}${e.noCheck ? chkBar(l,ei,e) : ""}`;
   } else if(e.type==="matchimg"){
     body = `<div class="panels">${e.panels.map((p,i)=>`<figure class="panel"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy"><select id="m-${l.id}-${ei}-${i}" data-key="${key(i)}" data-i="${i}" aria-label="Frase para el dibujo ${i+1}"><option value="">–</option>${e.sentences.map((_,si)=>`<option ${store.get(key(i))==String(si+1)?"selected":""}>${si+1}</option>`).join("")}</select></figure>`).join("")}</div>
       <ol class="sent">${e.sentences.map(s=>`<li>${s}</li>`).join("")}</ol><div class="bar"><button class="btn" data-act="check">Comprobar</button><span class="score" aria-live="polite"></span></div>`;
   } else if(e.type==="match"){
     body = `<div class="mtab"><div class="mleft">${e.left.map((w,i)=>`<span><b>${"abcdefgh"[i]}.</b> ${w}</span>`).join("")}</div>
       <ol class="mright">${e.right.map((d,i)=>`<li><select id="mt-${l.id}-${ei}-${i}" data-key="${key(i)}" data-i="${i}" aria-label="Letra para: ${esc(d.t)}"><option value=""></option>${e.left.map((_,li)=>`<option ${store.get(key(i))==="abcdefgh"[li]?"selected":""}>${"abcdefgh"[li]}</option>`).join("")}</select><span>${d.t}</span></li>`).join("")}</ol></div>
-      <div class="bar"><button class="btn" data-act="check">Comprobar</button>${l.noAnswers?"":`<button class="btn ghost" data-act="reveal">Ver respuestas</button>`}<span class="score" aria-live="polite"></span></div>`;
+      ${e.noCheck ? chkBar(l,ei,e) : `<div class="bar"><button class="btn" data-act="check">Comprobar</button>${l.noAnswers?"":`<button class="btn ghost" data-act="reveal">Ver respuestas</button>`}<span class="score" aria-live="polite"></span></div>`}`;
   } else if(e.type==="table3"){
     body = `<div class="tscroll t3"><table><thead><tr>${e.head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${e.rows.map((r,ri)=>`<tr>${r.cells.map((c,ci)=>c===null
       ? `<td class="in"><textarea id="t3-${l.id}-${ei}-${ri}" data-key="${key(ri)}" aria-label="${e.head[ci]}, fila ${ri+1}">${esc(store.get(key(ri))||"")}</textarea><div class="model" hidden>${r.model}</div></td>`
@@ -2095,7 +1541,7 @@ function renderExercise(l,e,ei){
     const inp = () => { const i = s++, v = store.get(key(i))||"", w = (e.w&&e.w[i])||10;
       return `<input class="gap wr" data-key="${key(i)}" data-i="${i}" value="${esc(v)}" style="width:${w+3}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Hueco ${i+1}">`; };
     body = `${e.opts?`<div class="wbank">${e.opts.map(o=>`<span>${o}</span>`).join("")}</div>`:""}<ol class="items wr">${e.lines.map(t=>`<li><div>${t.replace(/___/g, inp)}</div></li>`).join("")}</ol>
-      ${e.noCheck && !(drafts.isTeacher() && chkOf(l,ei,e)) ? `<div class="bar"><span class="score">Tus respuestas se guardan. Las revisaremos juntos en clase.</span></div>` : `<div class="bar"><button class="btn" data-act="check">Comprobar</button><span class="score" aria-live="polite"></span></div>`}`;
+      ${e.noCheck ? chkBar(l,ei,e) : `<div class="bar"><button class="btn" data-act="check">Comprobar</button><span class="score" aria-live="polite"></span></div>`}`;
   } else if(e.type==="dialog"){
     const d = dlgData(l,e,ei);
     body = `${e.scene?`<p class="dlg-scene">${e.scene.time?`<span class="time">${e.scene.time}</span>`:""}<span>${e.scene.text||""}</span></p>`:""}
@@ -2225,9 +1671,9 @@ function bindLesson(l, sub){
     }
     if(ex.type==="match"){
       const chk = () => { let ok = 0; block.querySelectorAll("select").forEach(sl=>{ sl.classList.remove("ok","bad"); if(!sl.value) return;
-        const r = sl.value === ex.right[+sl.dataset.i].a; sl.classList.add(r?"ok":"bad"); ok += r; }); score.textContent = `${ok} / ${ex.right.length} correctas`; };
+        const r = sl.value === (ex.noCheck ? chkOf(l,ei,ex).a : ex.right.map(x=>x.a))[+sl.dataset.i]; sl.classList.add(r?"ok":"bad"); ok += r; }); score.textContent = `${ok} / ${ex.right.length} correctas`; };
       block.addEventListener("change", e=>{ if(e.target.dataset.key){ store.set(e.target.dataset.key, e.target.value); e.target.classList.remove("ok","bad"); } });
-      block.querySelector('[data-act="check"]').addEventListener("click", chk);
+      const cb = block.querySelector('[data-act="check"]'); if(cb) cb.addEventListener("click", chk);
       const rv = block.querySelector('[data-act="reveal"]'); if(rv) rv.addEventListener("click", ()=>{ block.querySelectorAll("select").forEach(sl=>{ sl.value = ex.right[+sl.dataset.i].a; store.set(sl.dataset.key, sl.value); }); chk(); });
     }
     if(ex.type==="write"){
@@ -2240,7 +1686,7 @@ function bindLesson(l, sub){
         if(c.hp[i].includes(await sha16(salt + "~" + plain(wnorm(v))))){ inp.classList.add("warn"); inp.title = "Casi: revisa las tildes."; return 0; }
         inp.classList.add("bad"); return 0;
       };
-      block.addEventListener("input", e=>{ const t = e.target; if(!t.dataset.key) return; store.set(t.dataset.key, t.value); t.classList.remove("ok","bad","warn"); score.textContent = ""; });
+      block.addEventListener("input", e=>{ const t = e.target; if(!t.dataset.key) return; store.set(t.dataset.key, t.value); t.classList.remove("ok","bad","warn"); if(score) score.textContent = ""; });
       if(ex.drag){  /* palabras del banco arrastrables: se sueltan en un hueco; en el móvil, tocar la palabra y luego el hueco */
         const chips = [...block.querySelectorAll(".wbank span, .cbank span")];
         const scope = c => { const li = c.closest("li"); return li && li.querySelector("input.wr") ? li : block; };
@@ -2322,7 +1768,23 @@ function bindLesson(l, sub){
         ms.forEach(m=>m.hidden = !show); ev.target.textContent = show ? "Ocultar modelos" : "Ver modelos";
       });
     }
-    if(ex.type==="choice"){
+    if(ex.type==="choice" && ex.noCheck){
+      block.addEventListener("click", e=>{
+        const b = e.target.closest(".opt"); if(!b) return;
+        const box = b.closest(".opts"), on = b.getAttribute("aria-pressed")!=="true";
+        box.querySelectorAll(".opt").forEach(x=>{ x.classList.remove("ok","bad"); x.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed", String(on));
+        store.set(box.dataset.ckey, on ? b.dataset.o : "");
+      });
+      const cb = block.querySelector('[data-act="check"]');
+      if(cb) cb.addEventListener("click", ()=>{
+        const c = chkOf(l,ei,ex); let ok = 0;
+        block.querySelectorAll('.opt').forEach(x=>{ x.classList.remove("ok","bad"); if(x.getAttribute("aria-pressed")!=="true") return;
+          const r = +x.dataset.o === c.correct[+x.dataset.i]; x.classList.add(r?"ok":"bad"); ok += r; });
+        score.textContent = `${ok} / ${ex.items.length} correctas`;
+      });
+    }
+    else if(ex.type==="choice"){
       block.addEventListener("click", e=>{
         const b = e.target.closest(".opt"); if(!b) return;
         const i = +b.dataset.i, o = +b.dataset.o, it = ex.items[i];
@@ -2714,6 +2176,8 @@ store.onRemote(keys => {
       return;
     }
     if(/:words$/.test(k)){ if(window.__mwReload) window.__mwReload(k); return; }
+    document.querySelectorAll("[data-ckey]").forEach(el => { if(el.dataset.ckey!==k) return;
+      const v = store.get(k); el.querySelectorAll(".opt").forEach(x=>{ x.setAttribute("aria-pressed", String(x.dataset.o===v)); x.classList.remove("ok","bad"); }); });
     document.querySelectorAll("[data-key]").forEach(el => {
       if(el.dataset.key!==k || el===act) return;
       el.value = store.get(k) || ""; el.classList.remove("ok","bad");
@@ -2722,7 +2186,7 @@ store.onRemote(keys => {
 });
 /* Borradores: lecciones preparadas de antemano. Van cifradas; el alumno no las ve
    hasta que el profesor pulsa «Открыть». Ver common/borradores.js */
-/*BORRADORES*/const BORRADORES = {"check":null,"items":[]};/*FIN BORRADORES*/
+/*BORRADORES*/const BORRADORES = {"check": {"iv": "uXDHMyUGmjozCH9w", "ct": "Rm6poBpKrn3njIQ4/T0bGmxh"}, "items": [{"id": "leccion-2026-12-23-clave", "kind": "clave", "iv": "ViBaTaZ+YVL7JrJt", "ct": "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"}]};/*FIN BORRADORES*/
 const DR_WHO = "Родиона", DR_NOM = "Родион";
 function draftBar(l){
   return l._dr==="open"
