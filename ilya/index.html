@@ -542,18 +542,62 @@ details.home-mes > .cards{margin-top:12px}
 .gday summary em{color:var(--gl);font-weight:600}
 .trw{color:var(--muted)}
 .gsrc{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-family:var(--f-mono);background:var(--gl-soft);color:var(--gl-dk);vertical-align:middle;font-weight:500}
-/* Cartel de fiestas: siempre visible. Para quitarlo: borrar este bloque y .fiestas del body, y poner --fz:0px */
-:root{--fz:calc(44px + env(safe-area-inset-top,0px))}
+/* Cartel de fiestas: siempre visible. Para quitarlo: borrar este bloque y .fiestas y .fpop del body, y poner --fz:0px */
+:root{--fz:calc(66px + env(safe-area-inset-top,0px))}
 html{scroll-padding-top:var(--fz)}
-.fiestas{position:sticky;top:0;z-index:50;height:var(--fz);padding-top:env(safe-area-inset-top,0px);background:#12463A;color:#FFF6DF;display:flex;align-items:center;gap:18px;overflow:hidden}
-.fiestas b{flex:none;font-family:var(--f-display);font-size:22px;font-weight:700;line-height:44px}
-.fiestas i{flex:1;height:44px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='112' height='44'><path d='M0 9Q56 27 112 9' fill='none' stroke='%2389B7A0' stroke-width='1.5'/><g transform='translate(14 13) rotate(8)'><rect x='-2.5' y='-1' width='5' height='5' rx='1' fill='%2389B7A0'/><ellipse cy='10' rx='4.5' ry='6.5' fill='%23FFC94D'/></g><g transform='translate(42 17.5) rotate(3)'><rect x='-2.5' y='-1' width='5' height='5' rx='1' fill='%2389B7A0'/><ellipse cy='10' rx='4.5' ry='6.5' fill='%23FF7A66'/></g><g transform='translate(70 17.5) rotate(-3)'><rect x='-2.5' y='-1' width='5' height='5' rx='1' fill='%2389B7A0'/><ellipse cy='10' rx='4.5' ry='6.5' fill='%237FD6F2'/></g><g transform='translate(98 13) rotate(-8)'><rect x='-2.5' y='-1' width='5' height='5' rx='1' fill='%2389B7A0'/><ellipse cy='10' rx='4.5' ry='6.5' fill='%23FFF1C9'/></g></svg>") right top repeat-x}
+.fiestas{position:sticky;top:0;z-index:50;height:var(--fz);padding-top:env(safe-area-inset-top,0px);background:#12463A;color:#FFF6DF;display:flex;align-items:center;gap:10px;overflow:hidden}
+.fiestas button{flex:none;align-self:flex-end;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;margin:0;padding:0 4px 3px;border:0;background:none;color:inherit;font:600 12px/14px var(--f-body);cursor:pointer}
+.fiestas button svg{display:block;height:45px;width:auto;transition:transform .15s}
+.fiestas button:hover svg{transform:translateY(-2px) rotate(-3deg)}
+.fiestas button:hover span{text-decoration:underline}
+.fiestas button:focus-visible{outline-color:#FFC94D;outline-offset:-2px}
+.fpop{position:fixed;inset:calc(var(--fz) + 10px) 0 auto;margin:0 auto;width:min(420px,calc(100vw - 24px));max-height:calc(100vh - var(--fz) - 24px);overflow:auto;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.28);font-size:15px;line-height:1.55}
+.fpop h2{font-size:21px;padding-right:36px}
+.fpop p{margin:10px 0 0}
+.fpop button{position:absolute;top:12px;right:12px;width:32px;height:32px;border:0;border-radius:8px;background:var(--accent-soft);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.fiestas b{flex:none;font-family:var(--f-display);font-size:22px;font-weight:700;line-height:66px}
+.fiestas i{flex:1;height:66px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='112' height='44'><path d='M0 9Q56 27 112 9' fill='none' stroke='%2389B7A0' stroke-width='1.5'/><g transform='translate(14 13) rotate(8)'><rect x='-2.5' y='-1' width='5' height='5' rx='1' fill='%2389B7A0'/><ellipse cy='10' rx='4.5' ry='6.5' fill='%23FFC94D'/></g><g transform='translate(42 17.5) rotate(3)'><rect x='-2.5' y='-1' width='5' height='5' rx='1' fill='%2389B7A0'/><ellipse cy='10' rx='4.5' ry='6.5' fill='%23FF7A66'/></g><g transform='translate(70 17.5) rotate(-3)'><rect x='-2.5' y='-1' width='5' height='5' rx='1' fill='%2389B7A0'/><ellipse cy='10' rx='4.5' ry='6.5' fill='%237FD6F2'/></g><g transform='translate(98 13) rotate(-8)'><rect x='-2.5' y='-1' width='5' height='5' rx='1' fill='%2389B7A0'/><ellipse cy='10' rx='4.5' ry='6.5' fill='%23FFF1C9'/></g></svg>") right top repeat-x}
 .fiestas i:last-child{background-position:left top}
-@media print{.fiestas{position:static}}
+@media print{.fiestas{position:static}.fpop{display:none}}
 </style>
 </head>
 <body>
-<div class="fiestas" lang="es"><i></i><b>¡Felices fiestas!</b><i></i></div>
+<div class="fiestas" lang="es"><i></i>
+<button type="button" popovertarget="f-caganer"><svg viewBox="0 0 48 54" aria-hidden="true">
+<path d="M2 53q-1-4 3-4.500q-1-3.500 3-4q0-3 2.500-4.500q0 3 2 4.500q3 1 2 4q4 .5 3 4.500z" fill="#8A5A33"/><path d="M5.500 49.300q4 1.200 8 0M8 45.500q2 .8 4.500 0" fill="none" stroke="#6B4224" stroke-width="1"/>
+<circle cx="18" cy="37" r="7.500" fill="#F3BE94"/><path d="M14.500 41.500q3-1 3.500-4.500" fill="none" stroke="#C98B62" stroke-width="1.200" stroke-linecap="round"/>
+<path d="M23 38.500L35 34.500L31 49" fill="none" stroke="#2F4B7C" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M27 49.500h9q4 0 4 4H27z" fill="#3A2A20"/>
+<path d="M14.500 32Q16 19 24 18.500Q32 19 30 34Q22 36 14.500 32z" fill="#FFF"/>
+<path d="M14 30.500Q22 34.500 30.500 32.500L30 36.500Q21 37.500 13.500 34z" fill="#D9342B"/>
+<path d="M24 23.500L30.500 30L36 29.500" fill="none" stroke="#E3E6EA" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="29.500" r="2.500" fill="#F3BE94"/>
+<circle cx="27" cy="13.500" r="7" fill="#F3BE94"/><circle cx="34" cy="14.500" r="1.800" fill="#F3BE94"/>
+<circle cx="30.500" cy="13" r="1.100" fill="#2B1B12"/><circle cx="28" cy="16.500" r="1.600" fill="#EE8F78"/><path d="M29.500 17.600q1.800 .8 3-.6" fill="none" stroke="#2B1B12" stroke-width="1" stroke-linecap="round"/>
+<path d="M19.500 11Q20 1.500 28 2.500Q34 3.500 34 10z" fill="#D9342B"/><path d="M24 3Q14 1 12.500 12Q12.500 15 15 15Q17 15 17 12Q18 7.500 23 8z" fill="#D9342B"/>
+<path d="M19.500 11.500L34 10" stroke="#2B1B12" stroke-width="3" stroke-linecap="round"/></svg><span>Caganer</span></button>
+<b>¡Felices fiestas!</b>
+<button type="button" popovertarget="f-tio"><svg viewBox="0 0 66 54" aria-hidden="true">
+<path d="M15 40L11 53M25 41L28 53" stroke="#7A4B28" stroke-width="4" stroke-linecap="round"/>
+<path d="M19 18L58 28Q64 31 63 41Q62 51 55 52L19 44z" fill="#9A6236"/>
+<path d="M55 33q3 5 1 13" fill="none" stroke="#7A4B28" stroke-width="1.200"/>
+<path d="M29 17.500L52 23.500Q58 36 53 53L30 49Q36 34 29 17.500z" fill="#D9342B"/>
+<path d="M37 19.700Q43.500 34 38 50.200M45 21.700Q51 36 46 51.600M33 26L56 31.500M34 34L56.500 39.500M33 42L55.500 47" fill="none" stroke="#FFE3A8" stroke-width="1.400"/>
+<circle cx="19" cy="31" r="14" fill="#E9BE86" stroke="#9A6236" stroke-width="2.500"/>
+<circle cx="14" cy="28.500" r="3" fill="#FFF"/><circle cx="24" cy="28.500" r="3" fill="#FFF"/><circle cx="13.500" cy="29" r="1.600" fill="#2B1B12"/><circle cx="23.500" cy="29" r="1.600" fill="#2B1B12"/>
+<circle cx="18.800" cy="33" r="2.300" fill="#D9342B"/><path d="M12 36.500q7 6.500 14 0" fill="none" stroke="#2B1B12" stroke-width="1.600" stroke-linecap="round"/>
+<path d="M7.500 21Q8 6 20 6Q30 7 30.500 21z" fill="#D9342B"/><path d="M18 6Q34 1 37 13Q38 18 35 18.500Q32 18.500 31.500 15Q30 11 25 12z" fill="#D9342B"/>
+<path d="M7.500 21Q19 16.500 30.500 21" fill="none" stroke="#2B1B12" stroke-width="3.500" stroke-linecap="round"/></svg><span>Caga Tió</span></button>
+<i></i></div>
+<div class="fpop" id="f-caganer" popover lang="es"><button type="button" popovertarget="f-caganer" popovertargetaction="hide" aria-label="Cerrar">×</button>
+<h2>¿Quién es el caganer?</h2>
+<p>Es una figura del belén típica de Cataluña: un campesino con barretina, el gorro rojo catalán, que está… haciendo caca. Aparece en los belenes desde finales del siglo XVII o principios del XVIII.</p>
+<p><b>¿Y por qué?</b> Nadie lo sabe con seguridad. Según una explicación muy popular, abona la tierra y por eso simboliza la fertilidad. Otros creen que es simplemente una broma en medio de una escena muy seria.</p>
+<p>En muchas casas lo esconden en el belén para que los niños lo busquen. Hoy también hay caganers de famosos: futbolistas, políticos y hasta el papa.</p></div>
+<div class="fpop" id="f-tio" popover lang="es"><button type="button" popovertarget="f-tio" popovertargetaction="hide" aria-label="Cerrar">×</button>
+<h2>¿Quién es el Caga Tió?</h2>
+<p>Es un tronco navideño con cara, barretina y manta, típico de Cataluña y Aragón. «Tió» significa «tronco» en catalán.</p>
+<p>Desde el 8 de diciembre, los niños le dan de comer cada noche y lo tapan con una manta para que no pase frío.</p>
+<p>En Nochebuena o en Navidad le pegan con palos y le cantan para que «cague» regalos: dulces, turrón y juguetes pequeños. Los regalos grandes los traen los Reyes Magos.</p></div>
 <div class="shell">
   <aside class="side">
     <a class="brand" href="#inicio"><b>Clases de Español</b><span>Lecciones de Ilya</span></a>
