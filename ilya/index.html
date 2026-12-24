@@ -41,7 +41,7 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 
 .shell{display:grid;grid-template-columns:270px minmax(0,1fr);gap:0;min-height:100vh;max-width:1760px;margin:0 auto}
-.side{border-right:1px solid var(--line);padding-block:28px;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:20px;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
+.side{border-right:1px solid var(--line);padding-block:28px;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:20px;position:sticky;top:var(--fz);align-self:start;max-height:calc(100vh - var(--fz));overflow:auto}
 .brand{display:block;text-decoration:none;color:var(--ink);margin-bottom:24px}
 .brand b{display:block;font-family:var(--f-display);font-size:22px;letter-spacing:-.01em}
 .brand span{font-size:13px;color:var(--muted)}
@@ -81,7 +81,7 @@ main{padding-block:32px 80px;padding-left:max(16px, 3vw);padding-right:max(16px,
 .lhead h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.02em;margin:10px 0 10px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted);margin-top:14px}
 .meta b{color:var(--ink);font-weight:600}
-.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding:10px 0;margin:24px 0 8px;border-bottom:1px solid var(--line)}
+.toc{position:sticky;top:var(--fz);z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding:10px 0;margin:24px 0 8px;border-bottom:1px solid var(--line)}
 .toc a{flex:none;font-size:14px;padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--muted)}
 .toc a:hover{color:var(--ink);background:var(--accent-soft)}
 section.blk{padding-top:36px;scroll-margin-top:64px}
@@ -381,7 +381,7 @@ table.fverbs{font-size:14px;border-collapse:collapse;width:100%}
 /* Bloc de notas */
 #nb-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:60;writing-mode:vertical-rl;background:var(--accent);color:var(--surface);border:0;border-radius:10px 0 0 10px;padding:16px 9px;font:inherit;font-size:14px;font-weight:600;letter-spacing:.06em;cursor:pointer;box-shadow:-2px 2px 10px rgba(0,0,0,.18);display:flex;align-items:center;gap:8px}
 #nb-tab svg{transform:rotate(90deg)}
-#nb{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(400px,92vw);background:#FFFBEA;color:#2b2b2b;color-scheme:light;box-shadow:-6px 0 24px rgba(0,0,0,.22);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s ease;visibility:hidden}
+#nb{position:fixed;top:var(--fz);right:0;bottom:0;z-index:70;width:min(400px,92vw);background:#FFFBEA;color:#2b2b2b;color-scheme:light;box-shadow:-6px 0 24px rgba(0,0,0,.22);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s ease;visibility:hidden}
 #nb.open{transform:none;visibility:visible}
 #nb header{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid #eadfb0;background:#FCEFB4}
 #nb header b{font-family:var(--f-display);font-size:20px;margin-right:auto}
@@ -418,13 +418,13 @@ table.fverbs{font-size:14px;border-collapse:collapse;width:100%}
 .ex-block[data-drag] .wbank span.sel,.ex-block[data-drag] .cbank span.sel{outline:2px solid #2F5FA7;outline-offset:1px}
 .ex-block[data-drag] .wbank span.used,.ex-block[data-drag] .cbank span.used{opacity:.4}
 .ex-block[data-drag] input.wr.over{outline:2px dashed #2F5FA7;outline-offset:1px}
-@media (min-width:700px){.ex-block[data-drag]{overflow:clip!important}.ex-block[data-drag] .cbank{position:sticky;top:64px;z-index:4;background:var(--au-bg,#fff);padding:8px 0 10px;margin-bottom:4px}}
+@media (min-width:700px){.ex-block[data-drag]{overflow:clip!important}.ex-block[data-drag] .cbank{position:sticky;top:calc(var(--fz) + 64px);z-index:4;background:var(--au-bg,#fff);padding:8px 0 10px;margin-bottom:4px}}
 .debhead + .blk.deb-ex{margin-top:8px}
 /* Banco de palabras arriba, y se queda a la vista al bajar por las frases */
 .ex-block:has(> .bank),.mbox:has(> .bank){display:flex;flex-direction:column}
 .ex-block:has(> .bank)>h3,.ex-block:has(> .bank)>.instr,.ex-block:has(> .bank)>.mband,.ex-block:has(> .bank)>.dlg-scene{order:-2}
 .ex-block>.bank,.mbox>.bank{order:-1;margin-bottom:16px}
-@media (min-width:700px){.ex-block:has(.bank){overflow:clip!important}.ex-block>.bank,.mbox>.bank{position:sticky;top:64px;z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.08)}}
+@media (min-width:700px){.ex-block:has(.bank){overflow:clip!important}.ex-block>.bank,.mbox>.bank{position:sticky;top:calc(var(--fz) + 64px);z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.08)}}
 .dlg .dn{font-weight:700;color:var(--accent);margin-right:8px}
 .mas .dlg .dn{color:var(--m-red)}
 .ex-block.campus{background:#fff;color:#2b2b2b;border:0;border-left:7px solid #7E97E2;border-radius:0;color-scheme:light;font-family:"Inter",var(--f-body);padding:20px clamp(16px,3vw,28px) 22px;display:flex;flex-direction:column}
@@ -542,9 +542,18 @@ details.home-mes > .cards{margin-top:12px}
 .gday summary em{color:var(--gl);font-weight:600}
 .trw{color:var(--muted)}
 .gsrc{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-family:var(--f-mono);background:var(--gl-soft);color:var(--gl-dk);vertical-align:middle;font-weight:500}
+/* Cartel de fiestas: siempre visible. Para quitarlo: borrar este bloque y .fiestas del body, y poner --fz:0px */
+:root{--fz:calc(44px + env(safe-area-inset-top,0px))}
+html{scroll-padding-top:var(--fz)}
+.fiestas{position:sticky;top:0;z-index:50;height:var(--fz);padding-top:env(safe-area-inset-top,0px);background:#12463A;color:#FFF6DF;display:flex;align-items:center;gap:18px;overflow:hidden}
+.fiestas b{flex:none;font-family:var(--f-display);font-size:22px;font-weight:700;line-height:44px}
+.fiestas i{flex:1;height:44px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='112' height='44'><path d='M0 9Q56 27 112 9' fill='none' stroke='%2389B7A0' stroke-width='1.5'/><g transform='translate(14 13) rotate(8)'><rect x='-2.5' y='-1' width='5' height='5' rx='1' fill='%2389B7A0'/><ellipse cy='10' rx='4.5' ry='6.5' fill='%23FFC94D'/></g><g transform='translate(42 17.5) rotate(3)'><rect x='-2.5' y='-1' width='5' height='5' rx='1' fill='%2389B7A0'/><ellipse cy='10' rx='4.5' ry='6.5' fill='%23FF7A66'/></g><g transform='translate(70 17.5) rotate(-3)'><rect x='-2.5' y='-1' width='5' height='5' rx='1' fill='%2389B7A0'/><ellipse cy='10' rx='4.5' ry='6.5' fill='%237FD6F2'/></g><g transform='translate(98 13) rotate(-8)'><rect x='-2.5' y='-1' width='5' height='5' rx='1' fill='%2389B7A0'/><ellipse cy='10' rx='4.5' ry='6.5' fill='%23FFF1C9'/></g></svg>") right top repeat-x}
+.fiestas i:last-child{background-position:left top}
+@media print{.fiestas{position:static}}
 </style>
 </head>
 <body>
+<div class="fiestas" lang="es"><i></i><b>¡Felices fiestas!</b><i></i></div>
 <div class="shell">
   <aside class="side">
     <a class="brand" href="#inicio"><b>Clases de Español</b><span>Lecciones de Ilya</span></a>
