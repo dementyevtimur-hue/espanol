@@ -24,8 +24,8 @@ function initVoz({ student, store, isTeacher }){
     if(!m) return btn("rec", "main", `<i class="dot"></i>Grabar`) + msg;
     const on = playing === k;
     return btn(on ? "pause" : "play", "main", on ? `<i class="sq"></i>Parar` : `<i class="tri"></i>Escuchar <span class="vz-t">${mmss(m.dur || 0)}</span>`)
-      + (isTeacher() ? "" : btn("rec", "", "Grabar de nuevo"))     // el profesor no pisa sin querer la voz del alumno
-      + btn("del", s.mode === "del" ? "warn" : "", s.mode === "del" ? "¿Borrar?" : "Borrar") + msg;
+      + btn("again", s.mode === "again" ? "warn" : "redo", s.mode === "again" ? "¿Grabar encima?" : `<i class="dot"></i>Grabar de nuevo`)
+      + btn("del", s.mode === "del" ? "warn" : "vz-d", s.mode === "del" ? "¿Borrar?" : "Borrar") + msg;
   }
   const html = k => `<div class="vz" data-vk="${k}">${inner(k)}</div>`;
   function draw(k){
@@ -101,8 +101,16 @@ function initVoz({ student, store, isTeacher }){
       set(k, null);
     }catch(e){ set(k, { mode: "fail", msg: "No se ha podido guardar. Comprueba la conexión.", blob, dur }); }
   }
+  /* primer clic: el botón pregunta; segundo clic, antes de 3 s: se hace */
+  function sure(k, mode){
+    if((ui[k] || {}).mode === mode) return true;
+    set(k, { mode }); setTimeout(() => { if((ui[k] || {}).mode === mode) set(k, null); }, 3000);
+    return false;
+  }
+  /* el alumno regraba al momento; al profesor se le pregunta, porque la voz grabada puede ser la del alumno */
+  function again(k){ if(!isTeacher() || sure(k, "again")) record(k); }
   async function del(k){
-    if((ui[k] || {}).mode !== "del"){ set(k, { mode: "del" }); setTimeout(() => { if((ui[k] || {}).mode === "del") set(k, null); }, 3000); return; }
+    if(!sure(k, "del")) return;
     if(playing === k) quiet();
     set(k, { mode: "save" });
     try{ await post({ k, borrar: true }); store.set(k, ""); set(k, null); }
@@ -112,7 +120,7 @@ function initVoz({ student, store, isTeacher }){
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-vz]"); if(!b) return;
     const k = b.closest(".vz").dataset.vk, a = b.dataset.vz;
-    if(a === "rec") record(k); else if(a === "stop") stop(); else if(a === "play") play(k); else if(a === "pause") quiet();
+    if(a === "rec") record(k); else if(a === "again") again(k); else if(a === "stop") stop(); else if(a === "play") play(k); else if(a === "pause") quiet();
     else if(a === "del") del(k); else if(a === "retry"){ const s = ui[k]; if(s && s.blob) save(k, s.blob, s.dur); }
   });
   store.onRemote(keys => keys.forEach(k => { if(k.startsWith("voz:")){ if(playing === k) quiet(); draw(k); } }));
