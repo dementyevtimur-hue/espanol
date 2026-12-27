@@ -3,7 +3,7 @@
 // y aquí se comprueba además la firma del token de Access.
 // Necesita una base de datos D1 vinculada al proyecto con el nombre DB.
 
-const STUDENTS = ["ilya", "rodion"];
+export const STUDENTS = ["ilya", "rodion"];
 const TEAM = "https://clases-espanol-pages.cloudflareaccess.com";
 const MAX_VALUE = 200000;
 const MAX_PIZARRA = 1000000;   /* una pizarra llena de trazos ocupa más que unas notas */
@@ -29,7 +29,7 @@ async function getKeys() {
   return certs;
 }
 const b64u = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
-async function verifyAccess(req) {
+export async function verifyAccess(req) {
   const jwt = req.headers.get("Cf-Access-Jwt-Assertion");
   if (!jwt) return false;
   const [h, p, s] = jwt.split(".");
@@ -124,7 +124,7 @@ async function translate(env, words) {
   return { tr, error: "ai failed" };
 }
 
-const json = (data, status = 200) => new Response(JSON.stringify(data), {
+export const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
 });
 
