@@ -178,6 +178,9 @@ tr.drag:active{cursor:grabbing}
 .profe form{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .profe input{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);flex:1;min-width:0}
 .profe ul{padding-left:18px}
+.pfv{margin:0 0 8px;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--surface)}
+.pfv summary{cursor:pointer}
+.pfv pre{white-space:pre-wrap;font:inherit;font-size:15px;margin:10px 0;max-height:50vh;overflow:auto}
 .navempty{font-size:14px;color:var(--muted);padding:6px 10px}
 .story p{margin:0 0 14px;line-height:2.3;max-width:70ch}
 .story .tm{color:var(--es);font-weight:600}
@@ -2245,8 +2248,15 @@ let goTo = null;   /* sección a la que saltar después de pintar (enlaces antig
     return parts.join("\n\n");
   }
   txt.value = clean(store.get("notas") || "");
-  store.set("notas", txt.value);
+  /* aquí no se guarda nada: en un navegador nuevo el texto está vacío hasta que responde el servidor */
   paint();
+  /* junta dos versiones de Notas día por día, sin repetir líneas (recuperación en #profe) */
+  window.__nbMerge = (a, b) => {
+    const seen = new Set(); let day = "";
+    return clean(newestFirst(a.trim() + "\n\n" + b.trim()).split("\n").filter(l=>{
+      const t = l.trim(); if(isDay(t)) day = t; if(!t) return true;
+      const id = day + "|" + t; if(seen.has(id)) return false; seen.add(id); return true; }).join("\n"));
+  };
   window.__nbReload = () => {
     const a = txt.selectionStart, b = txt.selectionEnd, top = txt.scrollTop;
     txt.value = clean(store.get("notas") || "");
@@ -2322,12 +2332,26 @@ function renderProfe(){
   return `<div class="wrap profe"><div class="eyebrow">Режим преподавателя</div><h1 style="font-size:clamp(28px,5vw,40px);margin:10px 0">${t?"Режим преподавателя включен":"Вход для преподавателя"}</h1>
     ${t ? `<p class="lead">В этом браузере видны черновики (с пометкой «черновик» в меню). Чтобы ученик увидел урок, открой его и нажми «Открыть для ${DR_WHO}».</p>
       ${list.length ? `<ul>${list.map(x=>`<li><a href="#${x.id}">${x.title}</a> · ${x._dr==="open"?"открыт":"скрыт"}</li>`).join("")}</ul>` : `<p>Черновиков пока нет.</p>`}
-      <p><button class="btn ghost" type="button" id="pf-out">Выйти из режима преподавателя</button></p>`
+      <p><button class="btn ghost" type="button" id="pf-out">Выйти из режима преподавателя</button></p><div id="pf-notas"></div>`
     : `<p class="lead">Введи пароль преподавателя. Он запомнится только в этом браузере.</p>
       <form id="pf-form" autocomplete="off"><input id="pf-pw" type="password" aria-label="Пароль" placeholder="Пароль"><button class="btn" type="submit">Войти</button></form><p class="score" id="pf-msg" aria-live="polite"></p>`}
   </div>`;
 }
+async function fillVersions(){
+  const box = document.getElementById("pf-notas"); if(!box) return;
+  let list = [];
+  try{ const r = await fetch("/" + location.pathname.split("/")[1] + "/api?historial=1", { credentials:"same-origin", redirect:"manual", cache:"no-store" }); if(r.ok) list = (await r.json()).versiones || []; }catch(e){}
+  let tr = {}; try{ tr = JSON.parse(store.get("glosario:tr2")||"{}"); }catch(e){}
+  const words = Object.keys(tr).map(w=>w + (tr[w] && tr[w].ru ? " - " + tr[w].ru : ""));
+  if(!document.getElementById("pf-notas")) return;
+  box.innerHTML = `<h2 style="font-size:22px;margin:28px 0 8px">Копии Notas</h2>`
+    + (list.length ? list.map((x,i)=>`<details class="pfv"><summary>${new Date(x.ts).toLocaleString("ru-RU",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})} · строк: ${x.v.split("\n").filter(l=>l.trim()).length}</summary><pre>${esc(x.v)}</pre><button class="btn" type="button" data-nv="${i}">Вернуть в Notas</button></details>`).join("") : `<p>Копий пока нет.</p>`)
+    + (words.length ? `<details class="pfv"><summary>Слова из Notas, которые переводил глоссарий: ${words.length}</summary><pre>${esc(words.join("\n"))}</pre></details>` : "");
+  box.onclick = e => { const b = e.target.closest("[data-nv]"); if(!b) return;
+    store.set("notas", window.__nbMerge(store.get("notas")||"", list[+b.dataset.nv].v)); window.__nbReload(); b.textContent = "Готово, слова в Notas"; b.disabled = true; };
+}
 function bindProfe(){
+  fillVersions();
   const f = document.getElementById("pf-form");
   if(f) f.addEventListener("submit", async e=>{
     e.preventDefault(); const m = $("#pf-msg"); m.textContent = "Проверяю…";

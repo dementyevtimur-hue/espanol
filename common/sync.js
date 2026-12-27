@@ -28,6 +28,11 @@ function makeStore(student){
     return remote;
   };
 
+  /* Notas es un texto único para todos los dispositivos: si el servidor lo tiene vacío y aquí hay texto,
+     vale el de aquí y se vuelve a enviar; si son distintos, el de aquí se guarda antes como versión anterior. */
+  const keepNotes = (k, local, remote) => k==="notas" && !!(local||"").trim() && !(remote||"").trim();
+  const backup = v => fetch(API, { method:"POST", credentials:"same-origin", redirect:"manual", headers:{ "content-type":"application/json" }, body: JSON.stringify({ respaldo: v }) }).catch(()=>{});
+
   async function get(since){
     const r = await fetch(API + "?since=" + since, { credentials:"same-origin", redirect:"manual", cache:"no-store" });
     if(!r.ok) throw new Error("sync " + r.status);
@@ -61,8 +66,11 @@ function makeStore(student){
       const data = await get(0), first = !lsGet(meta("synced")), changed = [], remote = {};
       data.items.forEach(it=>{
         remote[it.k] = it.v; known[it.k] = it.ts;
-        if(it.k in dirty) return;
-        const local = lsGet(it.k), v = first ? merge(it.k, local, it.v) : it.v;
+        if(it.k in dirty && !(first && it.k==="notas")) return;
+        const local = lsGet(it.k);
+        if(keepNotes(it.k, local, it.v)){ dirty[it.k] = local; return; }
+        if(it.k==="notas" && (local||"").trim() && local !== it.v) backup(local);
+        const v = first ? merge(it.k, local, it.v) : it.v;
         if(v !== it.v) dirty[it.k] = v;
         if(v !== local){ lsSet(it.k, v); changed.push(it.k); }
       });
@@ -95,6 +103,7 @@ function makeStore(student){
           if((known[it.k]||0) >= it.ts) return;
           known[it.k] = it.ts;
           if(it.k in dirty || it.k in inflight) return;
+          if(keepNotes(it.k, lsGet(it.k), it.v)){ dirty[it.k] = lsGet(it.k); schedule(); return; }
           if(lsGet(it.k) !== it.v){ lsSet(it.k, it.v); changed.push(it.k); }
         });
         cursor = Math.max(cursor, data.now - 10000); fails = 0; status("on");

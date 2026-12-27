@@ -13,7 +13,8 @@ let ready = null;
 function setup(db) {
   if (!ready) ready = db.batch([
     db.prepare("CREATE TABLE IF NOT EXISTS kv (student TEXT NOT NULL, k TEXT NOT NULL, v TEXT NOT NULL, ts INTEGER NOT NULL, PRIMARY KEY (student, k))"),
-    db.prepare("CREATE INDEX IF NOT EXISTS kv_ts ON kv (student, ts)")
+    db.prepare("CREATE INDEX IF NOT EXISTS kv_ts ON kv (student, ts)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS historial (student TEXT NOT NULL, v TEXT NOT NULL, ts INTEGER NOT NULL)")
   ]).catch(e => { ready = null; throw e; });
   return ready;
 }
@@ -124,6 +125,21 @@ async function translate(env, words) {
   return { tr, error: "ai failed" };
 }
 
+/* Versiones anteriores de Notas, para poder recuperarlas (página #profe). Se guarda la que se va a sustituir
+   si la última copia tiene más de 10 minutos o si el texto nuevo es bastante más corto. */
+async function respaldar(db, student, v, ts) {
+  if (typeof v !== "string" || !v.trim() || v.length > MAX_VALUE) return;
+  await db.prepare("INSERT INTO historial (student, v, ts) SELECT ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM historial WHERE student = ? AND v = ?)")
+    .bind(student, v, ts, student, v).run();
+}
+async function antesDeNotas(db, student, nuevo) {
+  const old = await db.prepare("SELECT v, ts FROM kv WHERE student = ? AND k = 'notas'").bind(student).first();
+  if (!old || !old.v.trim() || old.v === nuevo) return true;
+  const last = await db.prepare("SELECT MAX(ts) AS ts FROM historial WHERE student = ?").bind(student).first();
+  if (!last || !last.ts || Date.now() - last.ts > 600e3 || nuevo.length < old.v.length * 0.7) await respaldar(db, student, old.v, Date.now());
+  return !!nuevo.trim();   /* un texto vacío nunca borra las notas de todos */
+}
+
 export const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
 });
@@ -136,6 +152,10 @@ export async function onRequest({ request, env, params }) {
   await setup(env.DB);
 
   if (request.method === "GET") {
+    if (new URL(request.url).searchParams.has("historial")) {
+      const { results } = await env.DB.prepare("SELECT v, ts FROM historial WHERE student = ? ORDER BY ts DESC LIMIT 60").bind(student).all();
+      return json({ versiones: results || [] });
+    }
     const since = Number(new URL(request.url).searchParams.get("since")) || 0;
     const { results } = await env.DB.prepare("SELECT k, v, ts FROM kv WHERE student = ? AND ts > ?")
       .bind(student, since).all();
@@ -146,8 +166,10 @@ export async function onRequest({ request, env, params }) {
     let data;
     try { data = await request.json(); } catch (e) { return json({ error: "bad json" }, 400); }
     if (data && Array.isArray(data.traducir)) return json(await translate(env, data.traducir));
+    if (data && typeof data.respaldo === "string") { await respaldar(env.DB, student, data.respaldo, Date.now()); return json({ ok: true }); }
     const set = data && typeof data.set === "object" ? data.set : {};
     const keys = Object.keys(set).filter(k => k.length <= 200 && typeof set[k] === "string" && set[k].length <= maxFor(k)).slice(0, 500);
+    if (keys.includes("notas") && !(await antesDeNotas(env.DB, student, set.notas))) keys.splice(keys.indexOf("notas"), 1);
     const ts = Date.now();
     if (keys.length) await env.DB.batch(keys.map(k =>
       env.DB.prepare("INSERT INTO kv (student, k, v, ts) VALUES (?, ?, ?, ?) ON CONFLICT (student, k) DO UPDATE SET v = excluded.v, ts = excluded.ts")
