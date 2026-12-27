@@ -14,7 +14,9 @@ function setup(db) {
   if (!ready) ready = db.batch([
     db.prepare("CREATE TABLE IF NOT EXISTS kv (student TEXT NOT NULL, k TEXT NOT NULL, v TEXT NOT NULL, ts INTEGER NOT NULL, PRIMARY KEY (student, k))"),
     db.prepare("CREATE INDEX IF NOT EXISTS kv_ts ON kv (student, ts)"),
-    db.prepare("CREATE TABLE IF NOT EXISTS historial (student TEXT NOT NULL, v TEXT NOT NULL, ts INTEGER NOT NULL)")
+    db.prepare("CREATE TABLE IF NOT EXISTS historial (student TEXT NOT NULL, v TEXT NOT NULL, ts INTEGER NOT NULL)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS copias (student TEXT NOT NULL, k TEXT NOT NULL, v TEXT NOT NULL, ts INTEGER NOT NULL)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS copias_k ON copias (student, k, ts)")
   ]).catch(e => { ready = null; throw e; });
   return ready;
 }
@@ -125,19 +127,93 @@ async function translate(env, words) {
   return { tr, error: "ai failed" };
 }
 
-/* Versiones anteriores de Notas, para poder recuperarlas (página #profe). Se guarda la que se va a sustituir
-   si la última copia tiene más de 10 minutos o si el texto nuevo es bastante más corto. */
+/* Nada de lo escrito se pierde al sustituirlo:
+   - Notas: versiones anteriores en "historial" (se recuperan en la página #profe);
+   - lo demás (respuestas, palabras del glosario, pizarras…): versiones anteriores en "copias".
+   Se guarda la versión que se va a sustituir si hace más de 10 minutos de la última copia o si se quita bastante texto. */
+const lineas = t => t.split("\n").map(l => l.trim()).filter(Boolean);
 async function respaldar(db, student, v, ts) {
   if (typeof v !== "string" || !v.trim() || v.length > MAX_VALUE) return;
   await db.prepare("INSERT INTO historial (student, v, ts) SELECT ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM historial WHERE student = ? AND v = ?)")
     .bind(student, v, ts, student, v).run();
 }
-async function antesDeNotas(db, student, nuevo) {
-  const old = await db.prepare("SELECT v, ts FROM kv WHERE student = ? AND k = 'notas'").bind(student).first();
-  if (!old || !old.v.trim() || old.v === nuevo) return true;
+const DIA = /^\d{1,2} de [a-záéíóú]+$/;
+/* Líneas de Notas con su día: [{ d: "27 de diciembre", l: "la marea - прилив" }] */
+function porDias(t) {
+  let d = "";
+  return lineas(t).flatMap(l => { if (DIA.test(l)) { d = l; return []; } return [{ d, l }]; });
+}
+/* Dos personas escriben a la vez: al texto nuevo se le añaden las líneas que otro dispositivo
+   guardó mientras tanto (están en el servidor, pero no en lo último que este dispositivo había recibido). */
+export function unirNotas(base, actual, nuevo) {
+  const id = x => x.d + "|" + x.l, enBase = new Set(porDias(base).map(id)), enNuevo = new Set(porDias(nuevo).map(id));
+  const faltan = porDias(actual).filter(x => !enBase.has(id(x)) && !enNuevo.has(id(x)));
+  if (!faltan.length) return nuevo;
+  const out = nuevo.split("\n");
+  faltan.forEach(({ d, l }) => {
+    if (!d) { out.push(l); return; }
+    let i = out.findIndex(x => x.trim() === d);
+    if (i < 0) { out.unshift(d, l, ""); return; }
+    let fin = i + 1;
+    while (fin < out.length && !DIA.test(out[fin].trim())) fin++;
+    while (fin > i + 1 && !out[fin - 1].trim()) fin--;
+    out.splice(fin, 0, l);
+  });
+  return out.join("\n");
+}
+/* Devuelve el texto de Notas que hay que guardar, o null si no hay que guardar nada */
+async function prepararNotas(db, student, nuevo, base) {
+  const old = await db.prepare("SELECT v FROM kv WHERE student = ? AND k = 'notas'").bind(student).first();
+  if (!old || !old.v.trim()) return nuevo;
+  if (!nuevo.trim()) return null;              /* un texto vacío nunca borra las notas de todos */
+  if (old.v === nuevo) return nuevo;
+  const v = typeof base === "string" ? unirNotas(base, old.v, nuevo) : nuevo, quedan = new Set(lineas(v));
   const last = await db.prepare("SELECT MAX(ts) AS ts FROM historial WHERE student = ?").bind(student).first();
-  if (!last || !last.ts || Date.now() - last.ts > 600e3 || nuevo.length < old.v.length * 0.7) await respaldar(db, student, old.v, Date.now());
-  return !!nuevo.trim();   /* un texto vacío nunca borra las notas de todos */
+  if (!last || !last.ts || Date.now() - last.ts > 600e3 || lineas(old.v).filter(l => !quedan.has(l)).length >= 2) await respaldar(db, student, old.v, Date.now());
+  return v;
+}
+async function copiar(db, student, set, keys) {
+  const ks = keys.filter(k => k !== "notas" && !k.startsWith("voz:"));
+  if (!ks.length) return;
+  for (let i = 0; i < ks.length; i += 40) {
+    const part = ks.slice(i, i + 40), q = part.map(() => "?").join(",");
+    const { results: olds } = await db.prepare(`SELECT k, v FROM kv WHERE student = ? AND k IN (${q})`).bind(student, ...part).all();
+    const { results: lasts } = await db.prepare(`SELECT k, MAX(ts) AS ts FROM copias WHERE student = ? AND k IN (${q}) GROUP BY k`).bind(student, ...part).all();
+    const at = Object.fromEntries((lasts || []).map(r => [r.k, r.ts])), now = Date.now();
+    const go = (olds || []).filter(r => r.v && r.v !== "[]" && r.v !== set[r.k]
+      && (set[r.k].length < r.v.length * 0.7 || (!r.k.startsWith("pizarra:") && now - (at[r.k] || 0) > 600e3)));
+    if (go.length) await db.batch(go.map(r => db.prepare("INSERT INTO copias (student, k, v, ts) VALUES (?, ?, ?, ?)").bind(student, r.k, r.v, now)));
+  }
+}
+
+/* 27-12-2026: las Notas de Ilya se borraron por un error. Las palabras que el glosario había traducido siguen en
+   "_tr" y "_tr2" con su fecha; se reúnen una sola vez en "glosario:rescate" y el glosario las vuelve a mostrar. */
+async function rescatar(db, student) {
+  if (student !== "ilya") return;
+  if (await db.prepare("SELECT 1 AS x FROM kv WHERE student = ? AND k = 'glosario:rescate'").bind(student).first()) return;
+  const { results: trs } = await db.prepare("SELECT k, v, ts FROM kv WHERE student IN ('_tr', '_tr2') ORDER BY ts").all();
+  const { results: mias } = await db.prepare("SELECT student, k, v FROM kv WHERE k IN ('glosario:tr2', 'notas')").all();
+  const deIlya = {}, deOtros = new Set();
+  (mias || []).forEach(r => {
+    if (r.k === "notas") { if (r.student !== student) lineas(r.v).forEach(l => deOtros.add(trKey(l.split(/\s+-\s+|\s*[–—=]\s*/)[0]))); return; }
+    let o = {}; try { o = JSON.parse(r.v) || {}; } catch (e) {}
+    Object.keys(o).forEach(w => { if (r.student === student) deIlya[trKey(w)] = { w, ...(o[w] || {}) }; else deOtros.add(trKey(w)); });
+  });
+  const out = {};
+  (trs || []).forEach(r => {
+    if (deOtros.has(r.k) && !deIlya[r.k]) return;
+    let t = null; try { t = JSON.parse(r.v); } catch (e) {}
+    const x = t && typeof t === "object" ? t : { ru: r.v };
+    const o = out[r.k] = out[r.k] || { w: (deIlya[r.k] || {}).w || r.k, ts: r.ts };
+    if (x.es) o.es = x.es; if (x.ru) o.ru = x.ru;
+  });
+  Object.keys(deIlya).forEach(k => { if (!out[k]) out[k] = { ...deIlya[k], ts: 0 }; });
+  /* Se quitan las palabras a medio escribir ("la mar" → "la marea" en los dos minutos siguientes) */
+  const todas = Object.entries(out), medias = ([k, a]) => todas.some(([q, b]) =>
+    q.length > k.length && q.startsWith(k) && /\p{L}/u.test(q[k.length]) && b.ts >= a.ts && b.ts - a.ts < 120e3);
+  const list = todas.filter(x => !medias(x)).map(x => x[1]);
+  if (!list.length) return;
+  await db.prepare("INSERT INTO kv (student, k, v, ts) VALUES (?, 'glosario:rescate', ?, ?) ON CONFLICT (student, k) DO NOTHING").bind(student, JSON.stringify(list), Date.now()).run();
 }
 
 export const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -157,6 +233,7 @@ export async function onRequest({ request, env, params }) {
       return json({ versiones: results || [] });
     }
     const since = Number(new URL(request.url).searchParams.get("since")) || 0;
+    if (!since) await rescatar(env.DB, student).catch(() => {});
     const { results } = await env.DB.prepare("SELECT k, v, ts FROM kv WHERE student = ? AND ts > ?")
       .bind(student, since).all();
     return json({ now: Date.now(), items: results });
@@ -169,12 +246,18 @@ export async function onRequest({ request, env, params }) {
     if (data && typeof data.respaldo === "string") { await respaldar(env.DB, student, data.respaldo, Date.now()); return json({ ok: true }); }
     const set = data && typeof data.set === "object" ? data.set : {};
     const keys = Object.keys(set).filter(k => k.length <= 200 && typeof set[k] === "string" && set[k].length <= maxFor(k)).slice(0, 500);
-    if (keys.includes("notas") && !(await antesDeNotas(env.DB, student, set.notas))) keys.splice(keys.indexOf("notas"), 1);
+    const merged = {};
+    if (keys.includes("notas")) {
+      const v = await prepararNotas(env.DB, student, set.notas, data.base && data.base.notas);
+      if (v === null) keys.splice(keys.indexOf("notas"), 1);
+      else if (v !== set.notas) merged.notas = set.notas = v;
+    }
+    await copiar(env.DB, student, set, keys);
     const ts = Date.now();
     if (keys.length) await env.DB.batch(keys.map(k =>
       env.DB.prepare("INSERT INTO kv (student, k, v, ts) VALUES (?, ?, ?, ?) ON CONFLICT (student, k) DO UPDATE SET v = excluded.v, ts = excluded.ts")
         .bind(student, k, set[k], ts)));
-    return json({ ts, saved: keys });
+    return json({ ts, saved: keys, merged });
   }
 
   return json({ error: "method" }, 405);
