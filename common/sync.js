@@ -31,6 +31,9 @@ function makeStore(student){
   /* Notas es un texto único para todos los dispositivos: si el servidor lo tiene vacío y aquí hay texto,
      vale el de aquí y se vuelve a enviar; si son distintos, el de aquí se guarda antes como versión anterior. */
   const keepNotes = (k, local, remote) => k==="notas" && !!(local||"").trim() && !(remote||"").trim();
+  /* Último texto de Notas en el que este dispositivo y el servidor estaban de acuerdo: con él, el servidor
+     sabe qué líneas ha escrito otro mientras tanto y las conserva */
+  const BASE = meta("base:notas"), setBase = v => lsSet(BASE, v);
   const backup = v => fetch(API, { method:"POST", credentials:"same-origin", redirect:"manual", headers:{ "content-type":"application/json" }, body: JSON.stringify({ respaldo: v }) }).catch(()=>{});
 
   async function get(since){
@@ -47,10 +50,15 @@ function makeStore(student){
     Object.keys(batch).forEach(k=>{ inflight[k] = batch[k]; delete dirty[k]; });
     try{
       const r = await fetch(API, { method:"POST", credentials:"same-origin", redirect:"manual", keepalive: !!keepalive,
-        headers:{ "content-type":"application/json" }, body: JSON.stringify({ set: batch }) });
+        headers:{ "content-type":"application/json" }, body: JSON.stringify("notas" in batch && lsGet(BASE) !== null ? { set: batch, base: { notas: lsGet(BASE) } } : { set: batch }) });
       if(!r.ok) throw new Error("sync " + r.status);
-      const { ts } = await r.json();
+      const { ts, saved, merged } = await r.json();
       Object.keys(batch).forEach(k=>{ known[k] = ts; delete inflight[k]; });
+      if("notas" in batch && (!saved || saved.includes("notas"))){
+        const m = merged && merged.notas;
+        if(m !== undefined && !("notas" in dirty) && lsGet("notas") === batch.notas){ setBase(m); lsSet("notas", m); emit(["notas"]); }
+        else setBase(batch.notas);
+      }
       fails = 0; status("on");
     }catch(e){
       Object.keys(batch).forEach(k=>{ if(!(k in dirty)) dirty[k] = batch[k]; delete inflight[k]; });
@@ -71,6 +79,7 @@ function makeStore(student){
         if(keepNotes(it.k, local, it.v)){ dirty[it.k] = local; return; }
         if(it.k==="notas" && (local||"").trim() && local !== it.v) backup(local);
         const v = first ? merge(it.k, local, it.v) : it.v;
+        if(it.k==="notas") setBase(it.v);
         if(v !== it.v) dirty[it.k] = v;
         if(v !== local){ lsSet(it.k, v); changed.push(it.k); }
       });
@@ -104,6 +113,7 @@ function makeStore(student){
           known[it.k] = it.ts;
           if(it.k in dirty || it.k in inflight) return;
           if(keepNotes(it.k, lsGet(it.k), it.v)){ dirty[it.k] = lsGet(it.k); schedule(); return; }
+          if(it.k==="notas") setBase(it.v);
           if(lsGet(it.k) !== it.v){ lsSet(it.k, it.v); changed.push(it.k); }
         });
         cursor = Math.max(cursor, data.now - 10000); fails = 0; status("on");
