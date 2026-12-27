@@ -1895,13 +1895,14 @@ function renderProfe(){
 }
 async function fillVersions(){
   const box = document.getElementById("pf-notas"); if(!box) return;
-  let list = [];
-  try{ const r = await fetch("/" + location.pathname.split("/")[1] + "/api?historial=1", { credentials:"same-origin", redirect:"manual", cache:"no-store" }); if(r.ok) list = (await r.json()).versiones || []; }catch(e){}
+  let list = [], est = null;
+  try{ const r = await fetch("/" + location.pathname.split("/")[1] + "/api?historial=1", { credentials:"same-origin", redirect:"manual", cache:"no-store" }); if(r.ok){ const d = await r.json(); list = d.versiones || []; est = d.estado; } }catch(e){}
   let tr = {}; try{ tr = JSON.parse(store.get("glosario:tr2")||"{}"); }catch(e){}
   const words = Object.keys(tr).map(w=>w + (tr[w] && tr[w].ru ? " - " + tr[w].ru : ""));
   if(!document.getElementById("pf-notas")) return;
   box.innerHTML = `<h2 style="font-size:22px;margin:28px 0 8px">Копии Notas</h2>`
     + (list.length ? list.map((x,i)=>`<details class="pfv"><summary>${new Date(x.ts).toLocaleString("ru-RU",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})} · строк: ${x.v.split("\n").filter(l=>l.trim()).length}</summary><pre>${esc(x.v)}</pre><button class="btn" type="button" data-nv="${i}">Вернуть в Notas</button></details>`).join("") : `<p>Копий пока нет.</p>`)
+    + (est ? `<p>Слов, найденных в сохраненных переводах: ${est.rescate} (${est.tr} / ${est.tr2})${est.error ? ". Ошибка: " + esc(est.error) : ""}</p>` : "")
     + (words.length ? `<details class="pfv"><summary>Слова из Notas, которые переводил глоссарий: ${words.length}</summary><pre>${esc(words.join("\n"))}</pre></details>` : "");
   box.onclick = e => { const b = e.target.closest("[data-nv]"); if(!b) return;
     store.set("notas", window.__nbMerge(store.get("notas")||"", list[+b.dataset.nv].v)); window.__nbReload(); b.textContent = "Готово, слова в Notas"; b.disabled = true; };

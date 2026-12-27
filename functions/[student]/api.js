@@ -209,11 +209,44 @@ async function rescatar(db, student) {
   });
   Object.keys(deIlya).forEach(k => { if (!out[k]) out[k] = { ...deIlya[k], ts: 0 }; });
   /* Se quitan las palabras a medio escribir ("la mar" → "la marea" en los dos minutos siguientes) */
-  const todas = Object.entries(out), medias = ([k, a]) => todas.some(([q, b]) =>
-    q.length > k.length && q.startsWith(k) && /\p{L}/u.test(q[k.length]) && b.ts >= a.ts && b.ts - a.ts < 120e3);
-  const list = todas.filter(x => !medias(x)).map(x => x[1]);
+  const ks = Object.keys(out).sort(), medias = new Set();
+  ks.forEach((k, i) => {
+    for (let j = i + 1; j < ks.length && j < i + 20 && ks[j].startsWith(k); j++)
+      if (/\p{L}/u.test(ks[j][k.length]) && out[ks[j]].ts >= out[k].ts && out[ks[j]].ts - out[k].ts < 120e3) { medias.add(k); break; }
+  });
+  const list = Object.keys(out).filter(k => !medias.has(k)).map(k => out[k]);
   if (!list.length) return;
   await db.prepare("INSERT INTO kv (student, k, v, ts) VALUES (?, 'glosario:rescate', ?, ?) ON CONFLICT (student, k) DO NOTHING").bind(student, JSON.stringify(list), Date.now()).run();
+}
+
+/* Las mismas palabras vuelven también al propio texto de Notas, cada una en su día ("la marea - прилив"). Una sola vez:
+   después, lo que se borre a mano se queda borrado. */
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const palabraDe = l => trKey(l.split(/\s+-\s+|\s*[–—=]\s*/)[0]).replace(ART, "").replace(/\s*\((?:f|m)\.?\)$/, "");
+async function volverANotas(db, student) {
+  if (student !== "ilya") return;
+  if (await db.prepare("SELECT 1 AS x FROM kv WHERE student = '_hecho' AND k = ?").bind("notas:" + student).first()) return;
+  const row = await db.prepare("SELECT v FROM kv WHERE student = ? AND k = 'glosario:rescate'").bind(student).first();
+  if (!row) return;
+  const old = await db.prepare("SELECT v FROM kv WHERE student = ? AND k = 'notas'").bind(student).first(), actual = old ? old.v : "";
+  const hay = new Set(lineas(actual).map(palabraDe)), dias = {};
+  const f = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Madrid" });
+  JSON.parse(row.v).forEach(x => {
+    const es = x.es && x.es.replace(ART, "").toLowerCase().startsWith(x.w.replace(ART, "").toLowerCase()) ? x.es : x.w, k = palabraDe(es);
+    if (!k || hay.has(k)) return;
+    hay.add(k);
+    const d = f.format(new Date(x.ts || Date.UTC(2026, 11, 16)));
+    (dias[d] = dias[d] || []).push(x.ru ? es + " - " + x.ru : es);
+  });
+  const cab = d => Number(d.slice(8)) + " de " + MESES[Number(d.slice(5, 7)) - 1];
+  const vuelven = Object.keys(dias).sort().reverse().map(d => [cab(d), ...dias[d]].join("\n")).join("\n\n");
+  const ts = Date.now(), pasos = [db.prepare("INSERT INTO kv (student, k, v, ts) VALUES ('_hecho', ?, '1', ?) ON CONFLICT (student, k) DO NOTHING").bind("notas:" + student, ts)];
+  if (vuelven) {
+    await respaldar(db, student, actual, ts);
+    pasos.push(db.prepare("INSERT INTO kv (student, k, v, ts) VALUES (?, 'notas', ?, ?) ON CONFLICT (student, k) DO UPDATE SET v = excluded.v, ts = excluded.ts")
+      .bind(student, actual.trim() ? unirNotas("", vuelven, actual) : vuelven, ts));
+  }
+  await db.batch(pasos);
 }
 
 export const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -230,10 +263,14 @@ export async function onRequest({ request, env, params }) {
   if (request.method === "GET") {
     if (new URL(request.url).searchParams.has("historial")) {
       const { results } = await env.DB.prepare("SELECT v, ts FROM historial WHERE student = ? ORDER BY ts DESC LIMIT 60").bind(student).all();
-      return json({ versiones: results || [] });
+      let error = "";
+      try { await rescatar(env.DB, student); await volverANotas(env.DB, student); } catch (e) { error = String(e && e.message || e); }
+      const cuenta = await env.DB.prepare("SELECT (SELECT COUNT(*) FROM kv WHERE student = '_tr') AS tr, (SELECT COUNT(*) FROM kv WHERE student = '_tr2') AS tr2").first();
+      const res = await env.DB.prepare("SELECT v FROM kv WHERE student = ? AND k = 'glosario:rescate'").bind(student).first();
+      return json({ versiones: results || [], estado: { ...cuenta, rescate: res ? JSON.parse(res.v).length : 0, error } });
     }
     const since = Number(new URL(request.url).searchParams.get("since")) || 0;
-    if (!since) await rescatar(env.DB, student).catch(() => {});
+    if (!since) try { await rescatar(env.DB, student); await volverANotas(env.DB, student); } catch (e) { console.error(e); }
     const { results } = await env.DB.prepare("SELECT k, v, ts FROM kv WHERE student = ? AND ts > ?")
       .bind(student, since).all();
     return json({ now: Date.now(), items: results });
